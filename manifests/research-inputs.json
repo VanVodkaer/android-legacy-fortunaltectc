@@ -1,0 +1,90 @@
+{
+  "SM-G5309W-Android13-Lab/Source/android13-5.15-e6654bf2f6c2c3c7b6af8897baa2a86991d3b5ac.tar.gz": {
+    "sha256": "78385e6df3387955dacdea8f4f88523b43398b66ecadd0600f587565a14d51e0",
+    "size": 201555437
+  },
+  "SM-G5309W-Android13-Lab/Source/sepolicy13.tar.gz": {
+    "sha256": "aac2f83b2e16cc299487a65250a421aad56beb1ef8d0bff0a61be8e4a4306a1f",
+    "size": 2449979
+  },
+  "SM-G5309W-Lab/ARM64/Source/linux-6.18.71.tar.xz": {
+    "sha256": "d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536",
+    "size": 155635300
+  },
+  "SM-G5309W-Lab/Boot64-R11/Source/lk2nd-23.1-msm8916-source.tar.xz": {
+    "sha256": "94e35081192c104d9591593d475ac502a7a9feac1abcce99643f526caf0c380c",
+    "size": 1129384
+  },
+  "SM-G5309W-Lab/Mobile64/Source/QEMU/ubuntu-sources.tar": {
+    "sha256": "496ddb2997955489822eac9d191fd50713a6c33cfc82cfabf8a6dd248a5d5d76",
+    "size": 71249920
+  },
+  "SM-G5309W-Lab/Native64-Rev11/Kernel/ctc-baseline.tar.xz": {
+    "sha256": "889d11c30199f4f7808c38873141c4e865090f1b417bea7a089c15beb2404589",
+    "size": 107909192
+  },
+  "SM-G5309W-R11.4-Lite-HW1/Source/Fcitx5/org.fcitx.fcitx5.android_111_src.tar.gz": {
+    "sha256": "6b4d2afb1ea9cab0152f8f1be209c835f0a1c03692f260c2f6e1d6460808cdf8",
+    "size": 21058998
+  },
+  "SM-G5309W-R11.4-Lite-HW1/Source/SM-G5309W-R11.2-source.tar.gz": {
+    "sha256": "b7ce8775cf57323ea6746bed1a32e0499cf6177c3e5f898cd9ce916347322355",
+    "size": 139695410
+  },
+  "SM-G5309W-TWRP-FB1/Source/SM-G5309W-R11.2-source.tar.gz": {
+    "sha256": "b7ce8775cf57323ea6746bed1a32e0499cf6177c3e5f898cd9ce916347322355",
+    "size": 139695410
+  },
+  "SM-G5309W-TWRP-FB1/Source/inputs/R11.2-recovery.bin": {
+    "sha256": "f4ffd5e37e233f7efa956baaf1ee2d79572b32269d8977c82101a113486756c6",
+    "size": 12810256
+  },
+  "hardware/build.prop": {
+    "sha256": "c2c644536ff306734a08da34fd6c5f5ab273c39220457e6eb9749c2f20b1138d",
+    "size": 5510
+  },
+  "hardware/ramdisk/default.prop": {
+    "sha256": "569653bbe1d80b18ae416e74d8a2612a96164e464e45c55f3a8ce64173423cd0",
+    "size": 260
+  },
+  "hardware/ramdisk/ueventd.qcom.rc": {
+    "sha256": "041d8588ee45f1cb9037adb6e2205d63d16fb0ed7544d2925c84842510bf4e2d",
+    "size": 9991
+  },
+  "hardware/stock-system/etc/audio_policy.conf": {
+    "sha256": "9e8e9ffb9a962efdd88f31695b637aed6e46313edf846a6ba13bff1f570ed419",
+    "size": 5257
+  },
+  "hardware/stock-system/etc/firmware/wlan/prima/WCNSS_qcom_cfg.ini": {
+    "sha256": "3c0445455d058e91503543380d52e0f9dc2e5b1814776bf8a6204916c8157e6d",
+    "size": 8116
+  },
+  "hardware/stock-system/etc/libnfc-brcm.conf": {
+    "sha256": "37e6c6f2cf654169ca26b70f1f8e1b83d91cbbb00480b390275702f46f0b6bf5",
+    "size": 940
+  },
+  "hardware/stock-system/etc/libnfc-nxp.conf": {
+    "sha256": "8686b0e8a80dc9c936e20fcf70734084e643b79cfd64192f66899e00db9975af",
+    "size": 3987
+  },
+  "hardware/stock-system/etc/mixer_paths.xml": {
+    "sha256": "beaba80a62ef33c72ac47429f7ae5e0a8d631fe49c13c7d1b3c6aec096995a18",
+    "size": 57816
+  },
+  "hardware/stock-system/etc/thermal-engine-8916.conf": {
+    "sha256": "492601ba583ab154aa7dc30526fcda97a4b128abff9f4db2bb252efb4c1ce053",
+    "size": 842
+  },
+  "hardware/stock-system/usr/keylayout/gpio-keys.kl": {
+    "sha256": "c655316ab4cd228f46a1926d6507f611e285c85505c759bd90ea558e0cd0a04b",
+    "size": 1718
+  },
+  "sources/twrp-zh/DroidSansFallback.ttf": {
+    "sha256": "f63694f2d0910e2f31d00a818e23b13c8e3a24af04672789c19c1fb1c9da24ce",
+    "size": 3725920
+  },
+  "tools/next/ctc_audio12/isolated.delta.gz": {
+    "sha256": "3c0040a73dca583e05812e7cb07ae1e8c7b47bc021d934360e4972047ec473c3",
+    "size": 933324
+  }
+}

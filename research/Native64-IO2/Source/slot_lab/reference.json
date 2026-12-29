@@ -1,0 +1,20 @@
+{
+  "arch": "arm64",
+  "base": {
+    "compile.sh": "44f017904cdcf1b0e568d3447296b13d765d85e263b81c9d5728444b31d4ed16",
+    "edits.json": "65a14c3800652dbfbc18b2dcfe4b5e85324c5eb56c747c4c72cc5155d890e9d0",
+    "io1.patch": "a934896bc99b3da95b22e0605c8bb242211ffbd22fbbf7b7aaee99ba8b6a5c07"
+  },
+  "build": {
+    ".config": "fd1b21e2e4b8a1c53d3e8c15b62120f0492d9045f2e522bb7591f89929499699",
+    "arch/arm64/boot/Image": "252b63dbd12578ce0559f28a29e995c274790cf31ec07e3f7f14f0f79867f47c",
+    "arch/arm64/boot/Image.gz": "9a846101c04a501eb98dcf264ae5367b3429fd4523f0ab4be4bd0f3b8cd2b469",
+    "vmlinux": "f40b73702c02f9e33451799b197185048514e3943ca2c8b51868eb980b69e552"
+  },
+  "files": {
+    "Kconfig": "b9fc17ffea8e45afa53047a03a188d34ac93d013a08f29ecfcb3fb6ee48e1b3a",
+    "Makefile": "ff1a8c5a6fa46ca96c7093f7465979ffa14302b08f0ca1499c1d595fa8885b7b",
+    "ctc_slot.c": "623ec4de73dd74aacc1ebf9bff0ee3a8da06d079cdf6a37f5f907aa8ce2b7611"
+  },
+  "localversion": "-ctc64-rev11-io2"
+}

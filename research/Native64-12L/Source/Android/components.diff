@@ -1,0 +1,105 @@
+--- a/system/bpf/libbpf_android/include/bpf/CtcTarget.h
++++ b/system/bpf/libbpf_android/include/bpf/CtcTarget.h
+@@ -9,6 +9,8 @@
+ // model and a distinct release. Never select it from ro.product.device alone.
+ inline bool isVirtualTarget(const std::string& device, const std::string& release,
+                             const std::string& hardware) {
++    if (device == "ctcvirt64" && release == "3.10.28-ctc64-rev11-virt" &&
++        hardware == "ctcvirt") return true;
+     return device == "fortunaltectc" && release == "3.10.28-ctc32-virt" &&
+            hardware == "ctcvirt";
+ }
+--- a/system/bpf/bpfloader/BpfLoader.cpp
++++ b/system/bpf/bpfloader/BpfLoader.cpp
+@@ -114,7 +114,7 @@
+ 
+ int main() {
+     if (ctc_legacy::useQtaguid()) {
+-        ALOGI("SM-G5309W: XT_QTAGUID and iptables will be initialized by netd");
++        ALOGI("CTC legacy network policy: XT_QTAGUID and iptables will be initialized by netd");
+         return 0;
+     }
+     // Load all ELF objects, create programs and maps, and pin them
+--- a/system/netd/server/main.cpp
++++ b/system/netd/server/main.cpp
+@@ -125,8 +125,12 @@
+     }
+ 
+     // Make sure BPF programs are loaded before doing anything
+-    if (!ctc_legacy::useQtaguid()) android::bpf::waitForProgsLoaded();
+-    gLog.info("BPF programs are loaded");
++    if (ctc_legacy::useQtaguid()) {
++        gLog.info("CTC kernel network backend: xt_qtaguid and iptables");
++    } else {
++        android::bpf::waitForProgsLoaded();
++        gLog.info("BPF programs are loaded");
++    }
+ 
+     NetlinkManager *nm = NetlinkManager::Instance();
+     if (nm == nullptr) {
+--- a/art/libartbase/base/memfd.cc
++++ b/art/libartbase/base/memfd.cc
+@@ -48,10 +48,15 @@
+ 
+ #if defined(__NR_memfd_create)
+ 
+-// Both named AArch32 trees carry the complete shmem memfd + sealing backport.
+-// Do not infer the feature on any other pre-3.17 kernel.
++// The 3.10 guest has working memfd and sealing on both ABIs.
+ static bool HasCtcMemfdBackport(const struct utsname& uts) {
+-#if defined(__BIONIC__) && defined(__arm__) && __NR_memfd_create == 385
++#if defined(__BIONIC__) && defined(__aarch64__) && __NR_memfd_create == 279
++  return strcmp(uts.machine, "aarch64") == 0 &&
++         strcmp(uts.release, "3.10.28-ctc64-rev11-virt") == 0;
++#elif defined(__BIONIC__) && defined(__arm__) && __NR_memfd_create == 385
++  if (strcmp(uts.release, "3.10.28-ctc64-rev11-virt") == 0) {
++    return strcmp(uts.machine, "armv8l") == 0 || strcmp(uts.machine, "aarch64") == 0;
++  }
+   return strcmp(uts.machine, "armv7l") == 0 &&
+          (strcmp(uts.release, "3.10.28-g5309w-r") == 0 ||
+           strcmp(uts.release, "3.10.28-ctc32-virt") == 0);
+--- a/system/core/libprocessgroup/setup/cgroup_map_write.cpp
++++ b/system/core/libprocessgroup/setup/cgroup_map_write.cpp
+@@ -179,7 +179,13 @@
+ }
+ 
+ static bool CtcLegacyCgroupBoard() {
+-#if defined(__BIONIC__) && defined(__arm__)
++#if defined(__BIONIC__) && defined(__aarch64__)
++    struct utsname kernel = {};
++    return uname(&kernel) == 0 && strcmp(kernel.machine, "aarch64") == 0 &&
++           strcmp(kernel.release, "3.10.28-ctc64-rev11-virt") == 0 &&
++           android::base::GetProperty("ro.hardware", "") == "ctcvirt" &&
++           android::base::GetProperty("ro.product.device", "") == "ctcvirt64";
++#elif defined(__BIONIC__) && defined(__arm__)
+     struct utsname ctc_kernel = {};
+     return uname(&ctc_kernel) == 0 && strcmp(ctc_kernel.machine, "armv7l") == 0 &&
+         android::base::GetProperty("ro.product.device", "") == "fortunaltectc" &&
+--- a/system/core/init/service_utils.cpp
++++ b/system/core/init/service_utils.cpp
+@@ -20,6 +20,7 @@
+ #include <grp.h>
+ #include <sys/mount.h>
+ #include <sys/prctl.h>
++#include <sys/utsname.h>
+ #include <sys/wait.h>
+ #include <unistd.h>
+ 
+@@ -304,8 +305,15 @@
+                         StringPrintf("%s%stasks", cpuset_path.c_str(), default_cpuset.c_str()));
+             }
+         }
+-    } else if (GetProperty("ro.ctc.board", "") == "G5309W-A12L-AOI1" &&
+-               GetProperty("ro.product.device", "") == "fortunaltectc") {
++    } else if ((GetProperty("ro.ctc.board", "") == "G5309W-A12L-AOI1" &&
++                GetProperty("ro.product.device", "") == "fortunaltectc") ||
++               ([]() {
++                   struct utsname k = {};
++                   return uname(&k) == 0 && strcmp(k.machine, "aarch64") == 0 &&
++                          strcmp(k.release, "3.10.28-ctc64-rev11-virt") == 0 &&
++                          GetProperty("ro.hardware", "") == "ctcvirt" &&
++                          GetProperty("ro.product.device", "") == "ctcvirt64";
++               })()) {
+         // The Samsung kernel has CPU shares on four identical A53 cores.
+         // Translate only the two existing legacy service classes. Leave
+         // arbitrary writepid paths alone, and fail on a missing hierarchy.

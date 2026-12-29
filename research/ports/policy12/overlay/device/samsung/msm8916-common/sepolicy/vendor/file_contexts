@@ -1,0 +1,19 @@
+# rootfs
+/firmware(/.*)?        u:object_r:firmware_file:s0
+/persist(/.*)?         u:object_r:persist_file:s0
+/fsg(/.*)?             u:object_r:fsg_file:s0
+/firmware-modem                                         u:object_r:firmware_file:s0
+/tombstones                                             u:object_r:rootfs:s0
+
+# HIDLs
+/(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software u:object_r:hal_gatekeeper_default_exec:s0
+
+# SM-G5309W Rev.11 service entry points, single-slot non-Treble paths.
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.msm8916 u:object_r:hal_light_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power\.stats@1\.0-service\.mock u:object_r:hal_power_stats_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.touch@1\.0-service\.samsungfake u:object_r:hal_lineage_touch_default_exec:s0
+/(vendor|system/vendor)/bin/init\.link_ril_db\.sh u:object_r:qti_init_shell_exec:s0
+/(vendor|system/vendor)/bin/init\.qcom\.fm\.sh u:object_r:qti_init_shell_exec:s0
+/(vendor|system/vendor)/bin/init\.qcom\.uicc\.sh u:object_r:qti_init_shell_exec:s0
+/system/bin/wcnss_service u:object_r:wcnss_service_exec:s0
+/sys/devices/soc\.0/1a00000\.qcom,mdss_mdp/qcom,mdss_fb_primary\.[0-9]+/leds/lcd-backlight(/.*)? u:object_r:sysfs_leds:s0

@@ -1,0 +1,34 @@
+{
+  "changed_header_indexes": [
+    1,
+    13
+  ],
+  "cmdline": "console=null androidboot.hardware=qcom user_debug=23 msm_rtb.filter=0x3F ehci-hcd.park=3 androidboot.bootdevice=7824900.sdhci buildvariant=userdebug",
+  "free": 6653936,
+  "header_id": "9971bb4177867aa121e6826aad3851080a0f9500",
+  "init_sha256": "634c9e739563ffb9778b5b9efbe499797565084160a10dff8ff9d7d7ce650640",
+  "lab_only": true,
+  "os_version_word": 402653587,
+  "qcdt": "76f92de7d50d0b707777a232f7f1a4eb0df7eaaee2261b27faf8b21f0fa93baa",
+  "ramdisk": "4b3e8a31549bea0b4e04dfff8f6de333e4ccf4ed9303b0f7f2e64f5e373f3b1c",
+  "ramdisk_files": [
+    "TRAILER!!!",
+    "debug_ramdisk",
+    "dev",
+    "fstab.qcom",
+    "init",
+    "metadata",
+    "mnt",
+    "proc",
+    "second_stage_resources",
+    "sys",
+    "system",
+    "system/etc",
+    "system/etc/ramdisk",
+    "system/etc/ramdisk/build.prop"
+  ],
+  "sha256": "c2e98363b80c9733f807559bc3cc2d8513588cab3d20c2a10fc1e41ae2238355",
+  "size": 6977552,
+  "source": "bbef3bf53eb882b5fa6ed1b54fb342cdd0024241baf62a1ace410e466d6a362a",
+  "zImage": "5651f62911d87e62971dfb5b3713e55c78005038a3c9d7831af0c7d690afdeed"
+}

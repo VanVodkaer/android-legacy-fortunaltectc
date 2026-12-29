@@ -1,0 +1,20 @@
+#include "drivers/staging/android/ashmem.c"
+const unsigned int ctc_layout[] __attribute__((used,section(".ctc_layout"))) = {
+  (unsigned int)(ASHMEM_SET_NAME),
+  (unsigned int)(ASHMEM_GET_NAME),
+  (unsigned int)(ASHMEM_GET_SIZE),
+  (unsigned int)(ASHMEM_GET_PROT_MASK),
+  (unsigned int)(ASHMEM_PIN),
+  (unsigned int)(ASHMEM_UNPIN),
+  (unsigned int)(ASHMEM_GET_PIN_STATUS),
+  (unsigned int)(ASHMEM_CACHE_FLUSH_RANGE),
+  (unsigned int)(ASHMEM_CACHE_CLEAN_RANGE),
+  (unsigned int)(ASHMEM_CACHE_INV_RANGE),
+  (unsigned int)(COMPAT_ASHMEM_SET_SIZE),
+  (unsigned int)(COMPAT_ASHMEM_SET_PROT_MASK),
+  (unsigned int)(sizeof(struct ashmem_pin)),
+  (unsigned int)(__builtin_offsetof(struct ashmem_pin,offset)),
+  (unsigned int)(sizeof(((struct ashmem_pin*)0)->offset)),
+  (unsigned int)(__builtin_offsetof(struct ashmem_pin,len)),
+  (unsigned int)(sizeof(((struct ashmem_pin*)0)->len)),
+};

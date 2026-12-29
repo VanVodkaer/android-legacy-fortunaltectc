@@ -1,0 +1,6 @@
+@echo off
+cd /d "%~dp0"
+wsl.exe -d Ubuntu --cd "%CD%" --exec python3 -IBu replay.py --ram-work --mode plain
+set result=%ERRORLEVEL%
+pause
+exit /b %result%

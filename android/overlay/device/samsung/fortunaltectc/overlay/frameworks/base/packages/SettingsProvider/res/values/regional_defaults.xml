@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="def_oem_captive_portal_http_url" translatable="false">http://connect.rom.miui.com/generate_204</string>
+    <string name="def_oem_captive_portal_https_url" translatable="false">https://connect.rom.miui.com/generate_204</string>
+    <string name="def_oem_captive_portal_fallback_url" translatable="false">http://connectivitycheck.platform.hicloud.com/generate_204</string>
+    <string name="def_oem_captive_portal_other_fallback_urls" translatable="false">https://connectivitycheck.platform.hicloud.com/generate_204</string>
+    <string name="def_oem_ntp_server" translatable="false">ntp.aliyun.com</string>
+</resources>

@@ -1,0 +1,88 @@
+--- a/system/core/init/first_stage_mount.cpp
++++ b/system/core/init/first_stage_mount.cpp
+@@ -71,6 +71,9 @@
+ 
+ using namespace std::literals;
+ 
++#include "reboot_utils.h"
++#include "trial.h"
++
+ namespace android {
+ namespace init {
+ 
+@@ -280,6 +283,7 @@
+     }
+ 
+     if (!MountPartitions()) return false;
++    if (!ctc_trial::retire()) return false;
+ 
+     return true;
+ }
+@@ -291,7 +295,9 @@
+     if (!GetDmVerityDevices(&devices)) {
+         return false;
+     }
++    ctc_disk::needed(devices);
+     if (!InitRequiredDevices(std::move(devices))) {
++        LOG(ERROR)<<"CTC_TRIAL refuse partition-nodes errno="<<errno;
+         return false;
+     }
+ 
+@@ -352,34 +358,9 @@
+ }
+ 
+ bool FirstStageMount::CreateLogicalPartitions() {
+-    if (!IsDmLinearEnabled()) {
+-        return true;
+-    }
+-    if (super_path_.empty()) {
+-        LOG(ERROR) << "Could not locate logical partition tables in partition "
+-                   << super_partition_name_;
+-        return false;
+-    }
+-
+-    if (SnapshotManager::IsSnapshotManagerNeeded()) {
+-        auto sm = SnapshotManager::NewForFirstStageMount();
+-        if (!sm) {
+-            return false;
+-        }
+-        if (sm->NeedSnapshotsInFirstStageMount()) {
+-            return CreateSnapshotPartitions(sm.get());
+-        }
+-    }
+-
+-    auto metadata = android::fs_mgr::ReadCurrentMetadata(super_path_);
+-    if (!metadata) {
+-        LOG(ERROR) << "Could not read logical partition metadata from " << super_path_;
+-        return false;
+-    }
+-    if (!InitDmLinearBackingDevices(*metadata.get())) {
+-        return false;
+-    }
+-    return android::fs_mgr::CreateLogicalPartitions(*metadata.get(), super_path_);
++    if (!IsDmLinearEnabled()) return true;
++    LOG(ERROR) << "CTC_TRIAL refuse unexpected logical partition";
++    return false;
+ }
+ 
+ bool FirstStageMount::CreateSnapshotPartitions(SnapshotManager* sm) {
+@@ -507,6 +488,10 @@
+ // we are effectively identical to a system-as-root device.
+ bool FirstStageMount::TrySwitchSystemAsRoot() {
+     UseDsuIfPresent();
++    if (!ctc_trial::prepare(fstab_)) {
++        LOG(ERROR) << "CTC_TRIAL stop preflight";
++        return false;
++    }
+     // Preloading all AVB keys from the ramdisk before switching root to /system.
+     PreloadAvbKeys();
+ 
+@@ -875,6 +860,8 @@
+ 
+ // Mounts partitions specified by fstab in device tree.
+ bool DoFirstStageMount(bool create_devices) {
++    SetFatalRebootTarget(std::string("recovery"));
++    LOG(INFO) << "CTC_TRIAL early failure target recovery";
+     // Skips first stage mount if we're in recovery mode.
+     if (IsRecoveryMode()) {
+         LOG(INFO) << "First stage mount skipped (recovery mode)";

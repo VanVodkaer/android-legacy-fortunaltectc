@@ -1,0 +1,9 @@
+--- a/system/vendor/build.prop
++++ b/system/vendor/build.prop
+@@ -32,5 +32,5 @@
+ # from out/target/product/fortunaltectc/obj/ETC/android_info_prop_intermediates/android_info.prop
+ ####################################
+ # Auto-added by post_process_props.py
+-persist.sys.usb.config=none
++persist.sys.usb.config=adb
+ # end of file

@@ -1,0 +1,29 @@
+# Isolated virt machine, serial monitor is output only. No hardware is forwarded.
+on post-fs && property:ro.hardware=ctcvirt
+    start ctc-virt-log
+
+on property:ro.hardware=ctcvirt && property:init.svc.logd=running
+    start ctc-virt-log
+
+service ctc-virt-log /system/bin/sh -c "exec /system/bin/logcat -b main -b system -b crash -v brief '*:E' Zygote:I SurfaceFlinger:I EGL:I ActivityManager:I SystemServer:I SystemServerTiming:I ActivityTaskManager:I PackageManager:I Watchdog:I AndroidRuntime:I BootReceiver:I keystore2:I hwservicemanager:W ServiceManager:W vold:I netd:I"
+    class core
+    disabled
+    console console
+    user shell
+    group shell log readproc
+    seclabel u:r:shell:s0
+    oneshot
+
+on property:ro.hardware=ctcvirt && property:sys.boot_completed=1
+    write /dev/kmsg "CTC_BOOTCOMPLETE=1\n"
+    start ctc-lab-post
+
+service ctc-lab-post /system/bin/sh /system/etc/ctc-postboot.sh
+    class late_start
+    disabled
+    console console
+    user shell
+    group shell log readproc
+    seclabel u:r:shell:s0
+    oneshot
+

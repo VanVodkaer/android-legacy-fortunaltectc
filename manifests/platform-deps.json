@@ -1,0 +1,30 @@
+{
+  "archive/android_device_samsung_gprimelte-common-17675a05c566.tar.gz": {
+    "sha256": "4a8b2161e06dbb8422fde0c18a83c13cc02a89544dac5cc073ade1d926ff862c",
+    "size": 66505
+  },
+  "archive/android_device_samsung_gprimeltexx-fba04f01f2d4.tar.gz": {
+    "sha256": "1667778b5d8477261d3474d7a52531aba199b607755d5c7ba071195cc54aaa74",
+    "size": 12934
+  },
+  "archive/android_device_samsung_msm8916-common-65da6fa65885.tar.gz": {
+    "sha256": "b18ec6ef4359188d2b6f545c9b857b160f7a4fd308b7ecd58e267dc1f6149a8d",
+    "size": 212763
+  },
+  "archive/android_kernel_samsung_msm8916-8e443930f193.tar.gz": {
+    "sha256": "8bd126037d53d3f3db681cdff2abc4efe4de9ea2c9209ffb06ebe14cc6ca8bc2",
+    "size": 138748814
+  },
+  "archive/proprietary_vendor_samsung-a743d6117423.tar.gz": {
+    "sha256": "e2f6901e8dd3745c2bdbfb7897a2a487d52cd3ba556cf0e1e2d47a37a646870a",
+    "size": 167676498
+  },
+  "external/chromium-webview/prebuilt/arm/webview.apk": {
+    "sha256": "4f37e021ad4e3e193a108a2f19e76f7258731c93dcc400477f2ff61739a78eb1",
+    "size": 98156871
+  },
+  "external/chromium-webview/prebuilt/arm64/webview.apk": {
+    "sha256": "8085dc8b3504bb739e11637c634d9a7a05e2d74ce8468cee28d73bb21f858e7c",
+    "size": 263033527
+  }
+}

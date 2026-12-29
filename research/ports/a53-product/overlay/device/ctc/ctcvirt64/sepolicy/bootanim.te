@@ -1,0 +1,2 @@
+# QEMU SwiftShader only. From device/generic/goldfish/sepolicy/common/bootanim.te
+allow bootanim self:process execmem;

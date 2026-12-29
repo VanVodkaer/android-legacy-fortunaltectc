@@ -1,0 +1,14 @@
+# Service starts when PackageManager and SettingsProvider are coming up.
+service ctc-region /system/bin/sh /system/bin/ctc-regional.sh
+    class late_start
+    user shell
+    group shell
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on property:init.svc.zygote=running
+    start ctc-region
+
+on property:sys.boot_completed=1
+    start ctc-region

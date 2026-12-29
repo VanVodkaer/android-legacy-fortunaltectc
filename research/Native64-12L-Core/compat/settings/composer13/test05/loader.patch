@@ -1,0 +1,19 @@
+--- a/composer-passthrough/2.1/HwcLoader.h
++++ b/composer-passthrough/2.1/HwcLoader.h
+@@ -32,6 +32,8 @@
+ #include <hwc2on1adapter/HWC2On1Adapter.h>
+ #include <hwc2onfbadapter/HWC2OnFbAdapter.h>
+ #include <log/log.h>
++
++extern "C" hwc2_device_t* ctc_fb_adapter(const hw_module_t*,framebuffer_device_t*);
+ 
+ namespace android {
+ namespace hardware {
+@@ -129,6 +131,7 @@
+             return nullptr;
+         }
+ 
++        if (auto* accelerated = ::ctc_fb_adapter(module,device)) return accelerated;
+         return new HWC2OnFbAdapter(device);
+     }
+ 

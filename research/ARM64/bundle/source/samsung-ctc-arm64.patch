@@ -1,0 +1,204 @@
+--- a/arch/arm64/kernel/Makefile
++++ b/arch/arm64/kernel/Makefile
+@@ -28,3 +28,5 @@
+ # vDSO - this must be built first to generate the symbol offsets
+ $(call objectify,$(arm64-obj-y)): $(obj)/vdso/vdso-offsets.h
+ $(obj)/vdso/vdso-offsets.h: $(obj)/vdso
++
++obj-$(CONFIG_ARCH_MSM8916) += fortuna-ctc.o
+--- a/arch/arm64/kernel/fortuna-ctc.c
++++ b/arch/arm64/kernel/fortuna-ctc.c
+@@ -0,0 +1,20 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Samsung msm8916 generic class. See arch/arm/mach-msm/board-8916.c. */
++#include <linux/init.h>
++#include <linux/module.h>
++#include <linux/device.h>
++#include <linux/err.h>
++struct class *sec_class;
++EXPORT_SYMBOL(sec_class);
++
++static int __init fortuna_class_init(void)
++{
++    sec_class = class_create(THIS_MODULE, "sec");
++    if (IS_ERR(sec_class)) {
++        int err = PTR_ERR(sec_class);
++        sec_class = NULL;
++        return err;
++    }
++    return 0;
++}
++postcore_initcall(fortuna_class_init);
+--- a/drivers/input/keyboard/gpio_keys.c
++++ b/drivers/input/keyboard/gpio_keys.c
+@@ -38,6 +38,7 @@
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/syscore_ops.h>
+ 
++extern struct class *sec_class;
+ struct device *sec_key;
+ EXPORT_SYMBOL(sec_key);
+ 
+@@ -972,9 +973,14 @@
+ 		goto fail3;
+ 	}
+ 
++#ifdef CONFIG_ARCH_MSM8916
++	if (!sec_class || IS_ERR(sec_class))
++		return 0;
+ 	sec_key = device_create(sec_class, NULL, 0, NULL, "sec_key");
+-	if (IS_ERR(sec_key))
++	if (IS_ERR(sec_key)) {
+ 		pr_err("Failed to create device(sec_key)!\n");
++		return 0;
++	}
+ 
+ 	error = device_create_file(sec_key, &dev_attr_sec_key_pressed);
+ 	if (error) {
+@@ -988,6 +994,7 @@
+ 				dev_attr_wakeup_keys.attr.name, error);
+ 	}
+ 	dev_set_drvdata(sec_key, ddata);
++#endif
+ 	device_init_wakeup(&pdev->dev, wakeup);
+ 	register_syscore_ops(&gpio_keys_pm_ops);
+ 
+--- a/drivers/mfd/wcd9xxx-irq.c
++++ b/drivers/mfd/wcd9xxx-irq.c
+@@ -371,10 +371,10 @@
+ 		/* Map OF irq */
+ 		virq = wcd9xxx_map_irq(wcd9xxx_res, irq);
+ 		pr_debug("%s: irq %d -> %d\n", __func__, irq, virq);
+-		if (virq == NO_IRQ) {
++		if (!virq) {
+ 			pr_err("%s, No interrupt specifier for irq %d\n",
+ 			       __func__, irq);
+-			return NO_IRQ;
++			return 0;
+ 		}
+ 
+ 		ret = irq_set_chip_data(virq, wcd9xxx_res);
+@@ -501,7 +501,7 @@
+ #ifdef CONFIG_ARM
+ 	set_irq_flags(virq, IRQF_VALID);
+ #else
+-	set_irq_noprobe(virq);
++	irq_set_noprobe(virq);
+ #endif
+ 
+ 	return request_threaded_irq(virq, NULL, handler, IRQF_TRIGGER_RISING,
+--- a/drivers/power/Makefile
++++ b/drivers/power/Makefile
+@@ -67,4 +67,4 @@
+ obj-$(CONFIG_CHARGER_TPS65090)	+= tps65090-charger.o
+ obj-$(CONFIG_BATTERY_BCL)	+= battery_current_limit.o
+ obj-$(CONFIG_POWER_RESET)	+= reset/
+-obj-y				+= qcom/
++obj-$(CONFIG_ARCH_MSM) += qcom/
+--- a/drivers/soc/qcom/watchdog_v2.c
++++ b/drivers/soc/qcom/watchdog_v2.c
+@@ -690,7 +690,9 @@
+ 	return platform_driver_register(&msm_watchdog_driver);
+ }
+ 
++#ifdef EXPORT_COMPAT
+ EXPORT_COMPAT("qcom,msm-watchdog");
++#endif
+ pure_initcall(init_watchdog);
+ MODULE_DESCRIPTION("MSM Watchdog Driver");
+ MODULE_LICENSE("GPL v2");
+--- a/include/asm-generic/pgtable.h
++++ b/include/asm-generic/pgtable.h
+@@ -6,9 +6,9 @@
+ 
+ #include <linux/mm_types.h>
+ #include <linux/bug.h>
+-#include <linux/slab.h>
+ 
+ #ifdef CONFIG_TIMA_RKP_L2_GROUP
++#include <linux/slab.h>
+ /* Structure of a grouped entry */
+ typedef struct tima_l2group_entry {
+ 	unsigned long addr;
+--- a/kernel/printk.c
++++ b/kernel/printk.c
+@@ -460,14 +460,10 @@
+ }
+ #endif
+ 
+-#if defined(CONFIG_SEC_DEBUG)
+-#if defined(CONFIG_SEC_DEBUG_PRINTK_NOCACHE)
++#ifdef CONFIG_SEC_DEBUG_PRINTK_NOCACHE
+ static bool printk_process = 1;
+-#else
+-static bool printk_process;
+-#endif
+-#endif
+ module_param_named(process, printk_process, bool, S_IRUGO | S_IWUSR);
++#endif
+ 
+ /* insert record into the buffer, discard old ones, update heads */
+ static void log_store(int facility, int level,
+@@ -528,12 +524,14 @@
+ 	memset(log_dict(msg) + dict_len, 0, pad_len);
+ 	msg->len = sizeof(struct log) + text_len + dict_len + pad_len;
+ 
++#ifdef CONFIG_SEC_DEBUG_PRINTK_NOCACHE
+ 	if (printk_process) {
+ 		strlcpy(msg->process, current->comm, sizeof(msg->process));
+ 		msg->pid = task_pid_nr(current);
+ 		msg->cpu = smp_processor_id();
+ 		msg->in_interrupt = in_interrupt() ? 1 : 0;
+ 	}
++#endif
+ 
+ #ifdef CONFIG_SEC_DEBUG
+ 	/* Save the log here,using "msg".*/
+@@ -1111,6 +1109,7 @@
+ 
+ static size_t print_process(const struct log *msg, char *buf)
+ {
++#ifdef CONFIG_SEC_DEBUG_PRINTK_NOCACHE
+ 	if (!printk_process)
+ 		return 0;
+ 
+@@ -1122,6 +1121,9 @@
+ 					msg->cpu,
+ 					msg->process,
+ 					msg->pid);
++#else
++	return 0;
++#endif
+ }
+ 
+ static size_t print_prefix(const struct log *msg, bool syslog, char *buf)
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -4667,7 +4667,7 @@
+ #ifdef CONFIG_HUGETLB_PAGE_SIZE_VARIABLE
+ 
+ /* Initialise the number of pages represented by NR_PAGEBLOCK_BITS */
+-void __init set_pageblock_order(void)
++void __paginginit set_pageblock_order(void)
+ {
+ 	unsigned int order;
+ 
+@@ -4695,7 +4695,7 @@
+  * include/linux/pageblock-flags.h for the values of pageblock_order based on
+  * the kernel config
+  */
+-void __init set_pageblock_order(void)
++void __paginginit set_pageblock_order(void)
+ {
+ }
+ 
+--- a/sound/soc/msm/msm8x16.c
++++ b/sound/soc/msm/msm8x16.c
+@@ -112,7 +112,6 @@
+ 		pr_err("%s: out of memory\n", __func__);
+ 		return NULL;
+ 	}
+-}
+ 
+ #define S(X, Y) ((WCD9XXX_MBHC_CAL_GENERAL_PTR(tapan_cal)->X) = (Y))
+ 	S(t_ldoh, 100);

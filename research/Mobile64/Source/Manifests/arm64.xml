@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ctclab.bits" android:versionCode="1" android:versionName="1.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="32"/>
+  <application android:label="位尺 64" android:icon="@drawable/mark" android:allowBackup="false"
+     android:extractNativeLibs="true" android:usesCleartextTraffic="false"
+     android:theme="@android:style/Theme.Material.Light.NoActionBar">
+   <activity android:name="org.ctclab.bits.Main" android:exported="true"
+      android:screenOrientation="portrait" android:windowSoftInputMode="adjustResize|stateAlwaysHidden">
+    <intent-filter>
+     <action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/>
+    </intent-filter>
+   </activity>
+  </application>
+</manifest>

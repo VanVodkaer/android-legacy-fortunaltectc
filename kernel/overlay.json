@@ -1,0 +1,3276 @@
+{
+  "overlays": {
+    "common": {
+      "after": "b31aaa7ac02a3f4c0c58fad10a394bc9cf979311978e184e82324f61adb60ecf",
+      "before": "2e54ff371911de4a5448b2bb91404fb8d1ef1b9cd82c178e10b640ee6a97f4ee",
+      "count": 636,
+      "files": {
+        ".ctc-prepare": {
+          "before": null,
+          "executable": false,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "arch/Kconfig": {
+          "before": "4a200bfe5c7f777029bf17f41736d7996aa36fa743eba846457cc74e5632dcae",
+          "executable": false,
+          "sha256": "810a43bd7d3b92b564a48e9f9e7894419e10912c09a5ec381bf94ab878879fe6"
+        },
+        "arch/arm/Kconfig": {
+          "before": "e98923b147392a76104c00a89d83c285660cdf2a110221896fb84fe0544fbd56",
+          "executable": false,
+          "sha256": "2941f042bce23e46e615fc841b729a0fb631efa4b26f616d4014ab8cfee192da"
+        },
+        "arch/arm/configs/msm8916_sec_defconfig": {
+          "before": "74649ce1ec22159d979fc8b3a1a0141903c5369b8b3935834430a980964a4365",
+          "executable": true,
+          "sha256": "6b5c245f3c98b1f1ffd7445cded5b9d2aa36fc26af5d891931340152ce1d1e80"
+        },
+        "arch/arm/configs/msm8916_sec_fortuna_ctc_defconfig": {
+          "before": null,
+          "executable": false,
+          "sha256": "6de48fca8f1868143365c1d1761f776c35ba82a63fe6d04f8538d1c661dc5d56"
+        },
+        "arch/arm/include/asm/uaccess.h": {
+          "before": "bc6370408c416ad2ef024bcf56c64821b0ad4b716d5c9a63fd5fbd9962197bed",
+          "executable": false,
+          "sha256": "2c607b781bd85822370b3a723381430ed7727b15ea26abfa4b3ba009b9721d30"
+        },
+        "arch/arm/include/asm/unistd.h": {
+          "before": "262f4c84fc3a05e96c17029b1fe4476dc131750e2b3d3680faef66e838edc698",
+          "executable": false,
+          "sha256": "ce13ace066d7ee689e773021e5287b05b365a99d6bbf11f8f6631f0ae12597b1"
+        },
+        "arch/arm/include/uapi/asm/unistd.h": {
+          "before": "3411bcefdce8333624720379f54935c37d41ec68285a2b86e313f414dc9bc7b0",
+          "executable": false,
+          "sha256": "e43c067b51f0a4d02bbce68e0519c648b04b8d432f144921f19562e8e2afacbb"
+        },
+        "arch/arm/kernel/calls.S": {
+          "before": "acca0e056a62244639d50fd9a20aa6380c43b62beb2cb2fb1509c827ee4455ec",
+          "executable": false,
+          "sha256": "4c54a3c8713e6a18d1123095076c85f15283cd6b789efe6043568825f5e0f923"
+        },
+        "arch/arm/lib/getuser.S": {
+          "before": "d370ce928edbac0106e3555df3d3903c51a52485a47cc269be94492d2f221fef",
+          "executable": false,
+          "sha256": "633cb4297dd25d077eb1018654f4ec85b5fb00cd15b6d1a88e9f07ed41d67fdd"
+        },
+        "arch/arm/mach-msm/sec_debug.c": {
+          "before": "fb628335fa5fa2bba7afe57719ad65c1d0fcd51143d6e9ab067339f7132ecbb4",
+          "executable": true,
+          "sha256": "fdc10d1cf06c23e9b869049159d65d87370539719b84c2d51be22a1cb05ae220"
+        },
+        "arch/arm/mm/mmap.c": {
+          "before": "40d7807d809aa976f77ea4c9c9a3c185c08cf4d805d6b25b0bd047bb8d2d1a9c",
+          "executable": false,
+          "sha256": "1c627a2f4b56828779ee9364258e6ea7b2c39c7936e978fe42399277d32cc57c"
+        },
+        "drivers/battery/fortuna_battery_data.h": {
+          "before": "0bac1354d6aea34b4d53804d35fd1917893c59f260688a1da639de08214413ae",
+          "executable": false,
+          "sha256": "77423a0a39de957db2dc8e9f60d6cfba90e641a6917ad6d9b8499b535daf17cc"
+        },
+        "drivers/char/random.c": {
+          "before": "addb358329008654a506b6ba4394e16fb4cb22187c26f559cb87e6152635faf4",
+          "executable": false,
+          "sha256": "9bb6abfc5f498d59d0f60e07784ad98ac86cf538de5c1752a9f8926d9b791ced"
+        },
+        "drivers/gpu/msm/Makefile": {
+          "before": "75f3fc03727f646e57f003460064dbd48508c23e3b78ff91004a61f20c69c51d",
+          "executable": false,
+          "sha256": "4896dd4e660780ebd2918bc3e4e6d81996a39c8cfc01b0a99758abf9ad6238fa"
+        },
+        "drivers/gpu/msm/a3xx_reg.h": {
+          "before": "a732e46f33f550bb8556ddbb615fd50192b263fe4396dc26ea5b44db74d62c1b",
+          "executable": false,
+          "sha256": "e476caf1f9b8aa45f88f4b648685f5f6357f69b531b4d074269e70f3593c6971"
+        },
+        "drivers/gpu/msm/a4xx_reg.h": {
+          "before": "5d88c609d69e330ff17d090e2d949b5ae1a393575b4489937a0ccf26c5e85d27",
+          "executable": false,
+          "sha256": "a5e9e6ae9b830c19704e610a4f03c5a113ff77aadccded7ae4a5522268ae5244"
+        },
+        "drivers/gpu/msm/adreno-gpulist.h": {
+          "before": "b58cb03e542ec3e99ca8e29fc1c0ff16b87fb238348dd92cae1059f48c451fa2",
+          "executable": false,
+          "sha256": "dfb59e50eafaa444875676adf76db4012457b7d966e3bb0d7fb7cb4c84572ca2"
+        },
+        "drivers/gpu/msm/adreno.c": {
+          "before": "b996139000b39e2d3baddcdf1eb60403b152e80981587ba4b2aaca77d4ecd6f5",
+          "executable": true,
+          "sha256": "b6435b2f95f999234dbe1520c48360df8a47c71c70cd4f6922d976c3ec06f41b"
+        },
+        "drivers/gpu/msm/adreno.h": {
+          "before": "c5623f6459b75565b679329e5b4092a339454ed8df407145980023a99075234d",
+          "executable": false,
+          "sha256": "0ff63f3d101eadba136020b1fe7d2a3f993a0235368c4c2cf6ca334c134baa8c"
+        },
+        "drivers/gpu/msm/adreno_a3xx.c": {
+          "before": "7c26ddb5408b209b0ce13bd5abf82cf3fc44f4a757c4e7adbedbea52f8caef79",
+          "executable": false,
+          "sha256": "2a98903728f1a7cafa0805c36e00e78d6e4578670f7c492dc3cc682fa845825e"
+        },
+        "drivers/gpu/msm/adreno_a3xx.h": {
+          "before": "7f97371ea7b153a0cb93b125fb4eab7fc414cc452359e247ae9e954b4bf6121d",
+          "executable": false,
+          "sha256": "cea3ea0f8c434ed6ad289d515b29db2350c7e4c219de5c3a03fc458187078c48"
+        },
+        "drivers/gpu/msm/adreno_a3xx_snapshot.c": {
+          "before": "c2252fc62fc35a96fb4395ba06f01c3753a56c9ccf5da688bd64d7c283c2a0aa",
+          "executable": false,
+          "sha256": "84a1b271ac5b8090500772aab11be4bbd503c14052e2e8c791c1eefcbbbbe91d"
+        },
+        "drivers/gpu/msm/adreno_a3xx_snapshot.h": {
+          "before": "d983b34c0993889cf2e42f369bb9b1b3616cbf1b9e349d6c4919ba2c57098189",
+          "executable": false,
+          "sha256": "271df5b577c047f82a392e668489b3eaa6d6f491b4f0731470aa9120666e8678"
+        },
+        "drivers/gpu/msm/adreno_a4xx.c": {
+          "before": "467e64bd6551374e8c237fa319fe2019abdd2d1b3d6c5bb7b8d48e2632f4fdf7",
+          "executable": false,
+          "sha256": "0bc17c2980dc4f3c44ca5ea8dc8eb743685123c6611ac598dae57094f26e2799"
+        },
+        "drivers/gpu/msm/adreno_a4xx.h": {
+          "before": "9427042c2b51ec7fdd730cb4e6719d4d314500acc2c33194f622a4975a47b849",
+          "executable": false,
+          "sha256": "b509ae9da94ce42940cbf59ba35ff1fac03fd63cde062bdab27458f8d729092d"
+        },
+        "drivers/gpu/msm/adreno_a4xx_snapshot.c": {
+          "before": "7e75f762ff811d17e36cb3d1e0abd803c311b706eefcc80bf6398d5018a4ed74",
+          "executable": false,
+          "sha256": "e1b1ef8611229de3b67c03a11b14696b86f7ef1a140662578bf844e669f05f78"
+        },
+        "drivers/gpu/msm/adreno_compat.c": {
+          "before": "bc3b26e50a91c0fb63800f34906d118ff2d7eba4023f434c101e6e21c31140c9",
+          "executable": false,
+          "sha256": "80e83d36b557d4e73c2771f9b7477b571eedf2029635a29f39ea9f9e749fc06b"
+        },
+        "drivers/gpu/msm/adreno_coresight.c": {
+          "before": "b2ae12617f43ab9da48b0a9c7011bbebcdb957607c03c0d8b39fd21132914abb",
+          "executable": false,
+          "sha256": "8888d88dab52b857db06392ec17780ad10e93670ee1d5e74c7917967f2549185"
+        },
+        "drivers/gpu/msm/adreno_cp_parser.c": {
+          "before": "9a927e541616314a0c57ae370bf0773adb361217e8dd1cbd62df76868ef5460a",
+          "executable": false,
+          "sha256": "0cdb314a2c621b0e7ad442526f32a8d528543da929bf6e8ad5deaa5a65564ad3"
+        },
+        "drivers/gpu/msm/adreno_cp_parser.h": {
+          "before": "ccd135be1f4281bc8d3263ec38c477e69ed3e8706b36e0a0fa065be1fa317143",
+          "executable": false,
+          "sha256": "c6a9525e27ebde645da3f867bfad25c2c320bb5875b0ee6ce5cd9412ccc0cd96"
+        },
+        "drivers/gpu/msm/adreno_debugfs.c": {
+          "before": "00796a2ee49db16a651925a8b389998792a633ed5951e24358b8959de3e9c4d8",
+          "executable": false,
+          "sha256": "17df742463dbb898b185e5be01fd74b8ad53d07b7de4347ee01461f175ca38f3"
+        },
+        "drivers/gpu/msm/adreno_dispatch.c": {
+          "before": "72a6a10c06ad8f63be47e9d175554d47925965073c7453bd7d289f9f2ae1b46d",
+          "executable": false,
+          "sha256": "e430d2c9e9ab667204bd9f89afb424a65a6755837a596715f6c4abd46d8c3d06"
+        },
+        "drivers/gpu/msm/adreno_dispatch.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f5016f33a769d0fdc4d27f7e1c1ccb5884fba008a902a46495a39bd9f02ead53"
+        },
+        "drivers/gpu/msm/adreno_drawctxt.c": {
+          "before": "05b69adb4bf3f9c30f7e078c2e7453e3b1cb7c373ad377c36f5068cd1e3a8203",
+          "executable": false,
+          "sha256": "784844968d9d17c0aae089588a6459ad46db5b617de87211974fce30b294184d"
+        },
+        "drivers/gpu/msm/adreno_drawctxt.h": {
+          "before": "595842ce703aeb505b24da13b4328da8e44a98d59afc7386acc707eb45a6f197",
+          "executable": false,
+          "sha256": "4b2e43a205c746e09122462e1c2a101b020f8157f3fe0903c42e8aefbffb7009"
+        },
+        "drivers/gpu/msm/adreno_iommu.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "0daf3b800a6abf70ff9debfc4290d3b2e3be5a5338e85ded0bb0b96c9a70ab32"
+        },
+        "drivers/gpu/msm/adreno_perfcounter.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "e35459449e6abce0cd4428aea7b33b7620c12fd7de950658df31e99196df9336"
+        },
+        "drivers/gpu/msm/adreno_pm4types.h": {
+          "before": "8489670d20a52f35faa308700a8fe6306fe6544c00d1fbd36ae90051b2c8aeb3",
+          "executable": false,
+          "sha256": "7d0199736bb2ed8d726bfd9927119c5fbf425153b7ae6c9fefb2d323175113c4"
+        },
+        "drivers/gpu/msm/adreno_profile.c": {
+          "before": "ac5e6e7366f3f26d2a3debd9ddd104a8dd93a7f1f9bb56b32875073f9401e7fc",
+          "executable": false,
+          "sha256": "e2cbab72ed740aedea7bb0dfc862e4c7bcb3712f21635c08f7717761204a8f7b"
+        },
+        "drivers/gpu/msm/adreno_profile.h": {
+          "before": "4b00e8c8609af12b54eddcbb615d28c888ef1e9ec6743e187817be37fd0b0f0f",
+          "executable": false,
+          "sha256": "5dd6d2617968f725d0d35e11d2a31c3f68d0bb1c070fc18e800385cdb4f614d2"
+        },
+        "drivers/gpu/msm/adreno_ringbuffer.c": {
+          "before": "9076b07fa33e7acc608047b68ff7268ed2558c06b9f73b82c4a982c91189e389",
+          "executable": false,
+          "sha256": "5f162cd0713fd1bd720bb206fd24dc8a3a034bac087fd4f10085bf53e4430ace"
+        },
+        "drivers/gpu/msm/adreno_ringbuffer.h": {
+          "before": "62e0f51c75dc87af8ff896a7aacf7e14d9b3795cf642832ebe533a7bdaec7bd5",
+          "executable": false,
+          "sha256": "b89c7dd27422a2178d6e6e64c75f333f87198e943aec02457e04829e3aa5e643"
+        },
+        "drivers/gpu/msm/adreno_snapshot.c": {
+          "before": "6f1b786b5558e793f92d0cbc2fe431a2745917c15ed5933863999dc7c7793377",
+          "executable": false,
+          "sha256": "f4ad39b3d4a990a578fd7a055b36cb5c633863d33e535e0bb11e30ce2a202edf"
+        },
+        "drivers/gpu/msm/adreno_trace.c": {
+          "before": "a28dd20ea62a3c6db248324dc36971ee0840d889a39279e3f5f05bf8af87cadd",
+          "executable": false,
+          "sha256": "c8ddb76c6fff396325cf364fe5d945cd1920d9035d8859435cf900e4b726d297"
+        },
+        "drivers/gpu/msm/adreno_trace.h": {
+          "before": "5d551ba4a2e6e64823027ea85bddbe1dc22be2cf4c6a59aaa5d857da447a06a1",
+          "executable": false,
+          "sha256": "f099ab558216c3b02e53aec655ddd3d142d83d83e752e1011f758992be83243b"
+        },
+        "drivers/gpu/msm/kgsl.c": {
+          "before": "f4ad062cf6d89fc677955b264bc3eb1f3eb2550f4118c9110ac27ac982a47cc8",
+          "executable": false,
+          "sha256": "c18fd3aea7c7adea443a46713200cc3fcb4b447bb89c075b375fc515dc6e25eb"
+        },
+        "drivers/gpu/msm/kgsl.h": {
+          "before": "71933a3032f40e7e2d841a28bd95f63aae5ed4e10721b768e8024f443f34bcb6",
+          "executable": false,
+          "sha256": "f5b89e611731214b9fcc3087ad64de2198704af63ffbdcb680c19c9456b6385d"
+        },
+        "drivers/gpu/msm/kgsl_cffdump.c": {
+          "before": "1b2e01931a919bb3e6a7662284afdcf7b99054fae705327db7637dd78f005f21",
+          "executable": false,
+          "sha256": "b56dbc1f34763adfd68bfdd6fa0a93698b9f2866b711439bc8868c570cd174d9"
+        },
+        "drivers/gpu/msm/kgsl_cffdump.h": {
+          "before": "b9722878ec767346b92898eecc9467b8ee578db70b7c58ea9d92c0aa429f04f3",
+          "executable": false,
+          "sha256": "19c8efcfad7b3ed04ea1776540ab1c89d906a5b66e5c59e77492d042888f00a2"
+        },
+        "drivers/gpu/msm/kgsl_compat.c": {
+          "before": "b97a12a49d07151daac9ece3d2b16cf042fadc062283f38835eaf1a99042e735",
+          "executable": false,
+          "sha256": "4c8ad95223880b088354c7f34f5e6e1f4aa5a4241c14b21200bbceadaf9a4ef7"
+        },
+        "drivers/gpu/msm/kgsl_compat.h": {
+          "before": "201dd7a28ea9ab1aa8a5255e3adf5294cc3b9cad1f5f7584cb272ba8a710dcdd",
+          "executable": false,
+          "sha256": "3d2accd4c38aeae3fed67484419b2b1b9c978d0c3e95cbc9cf43177b0b46c4a5"
+        },
+        "drivers/gpu/msm/kgsl_debugfs.c": {
+          "before": "02dece94bd2f7646599b9d56267c6affc9d3315a688c9a921dd58fa5c1b7c7ce",
+          "executable": false,
+          "sha256": "16aa9e8a366bbeba957c523e75b04db26916891a99519910dfa918126cdeae8b"
+        },
+        "drivers/gpu/msm/kgsl_device.h": {
+          "before": "7bec1e56235fadea9fa50f76f4e5cdd3d802301b2be84c2fe6f41ce1005c6158",
+          "executable": false,
+          "sha256": "162d2e45a84b57c1a4a578cfa8ab88571716626827a8c77cd32d47d3790a3005"
+        },
+        "drivers/gpu/msm/kgsl_drm.c": {
+          "before": "0cc281145ed17ddf073e42c6ba23a4840de6bb9a9a3ad9cfdc24edc09dbcd9f5",
+          "executable": false,
+          "sha256": "2cebdb62b572888974c229d65004f89565cde689de84dc1fb734ee6a19d9239c"
+        },
+        "drivers/gpu/msm/kgsl_events.c": {
+          "before": "c7c0d5c32b01faa2092840774ee3aeaa1d7ea8cb553edcdd55f3eab594b0ab81",
+          "executable": false,
+          "sha256": "2ec6a7e180ea9407add36c2783df28c11ade91df384e036067287d257c2acc38"
+        },
+        "drivers/gpu/msm/kgsl_iommu.c": {
+          "before": "08e51aacd27d593f341447601784a82c663827535f01a50da7d2546857e6a228",
+          "executable": false,
+          "sha256": "3ae5b95cc1e3584e939a8b584c848ec96e923cb6b1b560c425c5d38f5f919c5c"
+        },
+        "drivers/gpu/msm/kgsl_iommu.h": {
+          "before": "02a590094d00b5bc144aea5bcbc8928209700ff73ee1a5699f44845c18c13dfc",
+          "executable": false,
+          "sha256": "3a98f138f2451a328730d95ab74a367d72fdc5ce518c2559d648d30aabe9721d"
+        },
+        "drivers/gpu/msm/kgsl_log.h": {
+          "before": "1f760a13802c098286eb993072bd5871857f6513d07ae173b30ab29d1757649e",
+          "executable": false,
+          "sha256": "5181f7db00a11a0648e766f7631737d409f129a347a0458a2bc5e642e787d1a7"
+        },
+        "drivers/gpu/msm/kgsl_mmu.c": {
+          "before": "9d21d490980251e22d468fdb047093de9a6a84e17f233a99e02588462e1a533c",
+          "executable": false,
+          "sha256": "e9ecbc70a11e835bbdcbe8618f6e6c002b1ac730efacfbaf40f477fc98f99ad5"
+        },
+        "drivers/gpu/msm/kgsl_mmu.h": {
+          "before": "2aa59c3bba95c25ae6fa08fce8a6eafa52e0dada051cd7025d0ce2e93e1f68ed",
+          "executable": false,
+          "sha256": "e67a78e89295bd1a2654615339dc7490e28cc6cf78d6985ce1efdd18b1b5ac41"
+        },
+        "drivers/gpu/msm/kgsl_pwrctrl.c": {
+          "before": "be3ffd03a218d179589168a6915d643c3bc1af4a9f1dc7692b32016b1ad064ef",
+          "executable": false,
+          "sha256": "6118e97103c7f32445d4cb5885a60b73fbdd9eeccd943e94d3a22a7e4240e89c"
+        },
+        "drivers/gpu/msm/kgsl_pwrctrl.h": {
+          "before": "4967335d1c8be7820c36d7e7f5a55cc712dd16c3fb5e903cfe8d4ca3eaebb3bb",
+          "executable": false,
+          "sha256": "d3d3f361d8cf008e62ae446de48f512150fafee54c22c2e72edab19416451e08"
+        },
+        "drivers/gpu/msm/kgsl_pwrscale.c": {
+          "before": "0d9084fbe1397d974178286aee2e055161189bc58d027d947a80055a43518548",
+          "executable": false,
+          "sha256": "c50f5e9e3c02a45711a5109f310d1002affed70340bb06a7ee19117429d3e0bc"
+        },
+        "drivers/gpu/msm/kgsl_pwrscale.h": {
+          "before": "0d9c8a451faca872ba01df5c0eee10c36617d2f67c470fcc830c85b32378941c",
+          "executable": false,
+          "sha256": "a478e03c22bdd4c6e9f01fcf1415daafd0c99ccb2b99c19265e8194b17a485a9"
+        },
+        "drivers/gpu/msm/kgsl_sharedmem.c": {
+          "before": "6d9e5dea21dc4bdefdf4b7ba1e8aaf378a634a3e7aa56af26932ac326801f0a5",
+          "executable": false,
+          "sha256": "f3ad68a107986ff6aa2af519f4dbefccd0908b39bce1d3fd693c80d672743743"
+        },
+        "drivers/gpu/msm/kgsl_sharedmem.h": {
+          "before": "6fb599c0f488348f5b5af044740b7333d156fcc06813f4435d2aed0549c6a5cf",
+          "executable": false,
+          "sha256": "93439f69026dc39b03994dc5c4494f15f7d6f8f1f1b3f2ebdd2e5654b2c9b50b"
+        },
+        "drivers/gpu/msm/kgsl_snapshot.c": {
+          "before": "d988c9de79989641e1cabe938e5274ac5995314640cef086f6d83b9d00ed5277",
+          "executable": false,
+          "sha256": "2e43a993b73bc04c24a31da36e31254d84f15a3ff9de7b51cae8ec2c44082e7f"
+        },
+        "drivers/gpu/msm/kgsl_snapshot.h": {
+          "before": "648dc1efd8ff6745a2f43bb45d23c99b7d822ab584f8c22f12e64bb0aa100214",
+          "executable": false,
+          "sha256": "f902cc6eddf2696970f203eced2375830ba74db21f639e04422d21787b1bc60a"
+        },
+        "drivers/gpu/msm/kgsl_sync.c": {
+          "before": "ac9f7a77cef760cbb5e141eba8e34456e88b181730dc81b879bef4e625fec31f",
+          "executable": false,
+          "sha256": "ec7877cd1d7562467d900d6147ee06a0118c6499f376caa859e50aeed8e9a832"
+        },
+        "drivers/gpu/msm/kgsl_sync.h": {
+          "before": "6d048cca5f3f29f163cd452a092af657ac4179ab1b785ab70ef0bcd7a2fb8eab",
+          "executable": false,
+          "sha256": "49bca3ef84af451cad8abfbc25ac610a20410b2c526f0c78f78829de7f3c507c"
+        },
+        "drivers/gpu/msm/kgsl_trace.h": {
+          "before": "5857c9de0b13def787b44d720dd12192d5cca1c644300f20f467d726fcd12ef7",
+          "executable": false,
+          "sha256": "829cbf477cee26edcc706675690a99e10379bfb39ddb4ac3eeb373e8c44b8e24"
+        },
+        "drivers/input/touchscreen/zinitix/zinitix_bt541_ts.c": {
+          "before": "deaf463e11a694d2788f3076b15d73d33ac0c7b70e9d3c1c04042910bd27a9b6",
+          "executable": false,
+          "sha256": "ac61182929259d16557a9d0f75566a13a342dbacbbf4b9acabc05df1cca0f72c"
+        },
+        "drivers/iommu/msm_iommu_pagetable.c": {
+          "before": "2c7c09f1e41afba5720963fd20c326726b5c84fac07ba49494fd88e7593cdc06",
+          "executable": false,
+          "sha256": "bb10bccdd0a1dcce5669b99b5904a53f727f1e5b8ac725b838cfdb0f3ef19ca5"
+        },
+        "drivers/iommu/msm_iommu_pagetable_lpae.c": {
+          "before": "19ea30862475835735a7479abd36105825aca8fdb5aad61a52628652ca1c1a2c",
+          "executable": false,
+          "sha256": "dd506452050496186374a0cbf5fa2d20728e8599194673ade28a7d8606f9ed44"
+        },
+        "drivers/media/platform/msm/camera_v2/camera/camera.c": {
+          "before": "146099d6d6042b3af0e97ca242e6561cfb4580ed27726ed2cbee9eb492bfe5b8",
+          "executable": false,
+          "sha256": "43d77ebe011149b7b77a8d8b66b39241716ec999f5cc53dc09e17d778b2df210"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_buf_mgr.c": {
+          "before": "74a876cc53c2a8a9a862045e9b7859dc452ef5e71aa16bdb1265f088a68df550",
+          "executable": false,
+          "sha256": "24bb14effce402be0a0e051f5adc8042d524481e510c5bb7b2071ea86c56451d"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_isp.c": {
+          "before": "0de0e1be9f04097e3c636afae510517571da677d6a59cb4311cb324c9ee342fa",
+          "executable": false,
+          "sha256": "17d99ee1885e79c79eff5c271b1c215879283b96cbd6c345a8ecf8939fba64d9"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_isp.h": {
+          "before": "8e22f4b906d6dce3db24e7574b6bc9aab22f779d6313e598fd4e5c39dcaf8673",
+          "executable": false,
+          "sha256": "04b90eb2b8c0aed846afe1f6af45361ef239d202cb96549440093fd7f140b71d"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_isp32.c": {
+          "before": "61c28002fbd370a14c3b8d7304e62c306bb1a138d78fa42c2f68dcdb12237384",
+          "executable": false,
+          "sha256": "e397adfed745905133cdf4810fb3affae9e5cf7891edd8bf9580caebe0325432"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_isp40.c": {
+          "before": "9e9e5b63f62c3fa4cc2815e11ec24be4048f55447ee446bff8573d33334e9df9",
+          "executable": false,
+          "sha256": "10a9cf31357242bf953b62056fb36bc68c2e48dab4852dd0d82326ccb85d34cd"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_isp44.c": {
+          "before": "cfffbf04322ba1b983ea9689e700a763c4b422ecb6df783da7a70bc1187db08c",
+          "executable": false,
+          "sha256": "85cafb9065f5cecb5c5d48bbb0185e4e83b59a938b5c2433c21ad63fae7d399d"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_isp_axi_util.c": {
+          "before": "487c16d11f54c67d1b1cb1ef21b1e353ec0fa25dfbf621b6e5a6fd344e82eff5",
+          "executable": false,
+          "sha256": "51e9709e8051e53ed4a70f6cc5c8b345a1d77890b0106444b22c85920ec44589"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_isp_axi_util.h": {
+          "before": "59ec69ef4d765c21c9c89f8ead2b727665d823bfac1fff031478c18aa440c52c",
+          "executable": false,
+          "sha256": "1a440ad5be2bf85d2e77190bc1d2d7186953d2c997b8d671dcb80b182bae93a7"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_isp_util.c": {
+          "before": "1f423ff7d7902032ee86177a5d18620e37d8cdb29a07a541e2ce17ea4874e57e",
+          "executable": false,
+          "sha256": "ceed39bc5e1ee315a7648fa53afe6b355ddd783fd6affbcb7dfe896313afa607"
+        },
+        "drivers/media/platform/msm/camera_v2/msm.c": {
+          "before": "fdcd42403c1dbcc08901034e508c805a941a8b7f226f96f50ed959311ecf8ca7",
+          "executable": false,
+          "sha256": "04121d686bf7d8cfd8e3ced23d3c9d23002f3f3d8527639544c9306242083a26"
+        },
+        "drivers/media/platform/msm/camera_v2/msm.h": {
+          "before": "bc01b3c123f6a41d8b2fa81ecf5760b99ae1ff18b10cdb706f2987e8a1e799a7",
+          "executable": false,
+          "sha256": "11655eae22ee47e60222beb8370fc0e7ec2f9a279883298656f58b23dcfa468f"
+        },
+        "drivers/media/platform/msm/camera_v2/sensor/cci/msm_cci.c": {
+          "before": "8488d1bbd955f9bb0a5e438690f847551dcc3578ba1734c3fb623a39735c17d3",
+          "executable": false,
+          "sha256": "31ff3191f30280abaf47b2202bcdd933eed6bfc21f9cece2fb8393940de60e81"
+        },
+        "drivers/media/platform/msm/camera_v2/sensor/io/msm_camera_dt_util.c": {
+          "before": "f4c5b31f1de1673622cca544d6e335ed6544d97e5d44b6a77e0b2acb3f639625",
+          "executable": false,
+          "sha256": "ebff20044acbea9a1c6529f700d40cf85fd1ff4204200901d80c62616d20ba0f"
+        },
+        "drivers/media/platform/msm/camera_v2/sensor/io/msm_camera_io_util.c": {
+          "before": "5fc870a7f2b9b9cc89ec04c891e54492b92ad35afe72cc11d8281c6a06426af2",
+          "executable": false,
+          "sha256": "a1390454b1e3e9aec35393050b02b0e18ded37b01f5494a7ee14a3554fbda6bc"
+        },
+        "drivers/media/platform/msm/camera_v2/sensor/io/msm_camera_io_util.h": {
+          "before": "422423961f279f2aeab3724863f0449ce18aea04533cabd20686924ae9e051e8",
+          "executable": false,
+          "sha256": "4a9cb88d44ffc4ee361fec20df41e5849af3bfd65745fd8c05f48db10e0ac04e"
+        },
+        "drivers/media/platform/msm/camera_v2/sensor/msm_sensor_driver.c": {
+          "before": "c3bfaa9b98e8c6a7be493ab0b49d1778500b393d571c37bbc41fcac47c07165f",
+          "executable": false,
+          "sha256": "310b8fb4d8a567eaa3cc73e1a942c15f9ff356c070b4d27edab6ae63ffe40dd7"
+        },
+        "drivers/misc/pn547.c": {
+          "before": "558ac99c45fa9affa710adfa1b952c249bf510d11595fa3036493e066a0d10f9",
+          "executable": false,
+          "sha256": "41268252440c6562585881ec1b77b0c3d0b206d1138be07616ce78acbafe2520"
+        },
+        "drivers/net/wireless/wcnss/wcnss_vreg.c": {
+          "before": "098d67219a6900a4b145385786b6b9d94b24e61ee273d6cded6aa0ce57d1fd6a",
+          "executable": false,
+          "sha256": "61a81f182793d41e9d1be0aa24db4aefbea2888196bd4502aa0cbd4383d3c873"
+        },
+        "drivers/net/wireless/wcnss/wcnss_wlan.c": {
+          "before": "f4487f0f6c043fd1ec44f40dd375d14db54f11fe0b4128fb1f59efafffbf74d2",
+          "executable": false,
+          "sha256": "5a27f3c3c2e87acdf65ac5761cf9b57c1953f5590af15d8cc78305bc023d8ad2"
+        },
+        "drivers/soc/qcom/mpm-of.c": {
+          "before": "76d7ed934598b8a262149684af9bccd8959d1da376502326415114804f216b35",
+          "executable": false,
+          "sha256": "12028c493edb4df9734ab979feeb76b31bee8c4458c2eb59f8dda8ca4ce8037a"
+        },
+        "drivers/staging/Kconfig": {
+          "before": "c421b652c1463c727dae384865cdd4f991504f9a05d224ed7ffe8865751cd57a",
+          "executable": false,
+          "sha256": "a218b2ce781abd08a3a42a787313fd8c0afbd53e2a3d4a58399f73b16bd093b4"
+        },
+        "drivers/staging/Makefile": {
+          "before": "31b2f8898c7ecca8ec1ea380b3442964145c26bda0866f1b2952f6874b628e92",
+          "executable": false,
+          "sha256": "fd0a28d4e710cbc3fd217a29235b8376a940a793c2e5cd6b1c738650df18f665"
+        },
+        "drivers/staging/android/Kconfig": {
+          "before": "847d0b864ae7932cc2c910b2b0a6deb7f7e535f934b741726d79b5170aeb99a2",
+          "executable": false,
+          "sha256": "c5475fa34ede4de3f583d33d61c6bb60091423be04d182480a1f9d725fc57a70"
+        },
+        "drivers/staging/android/Makefile": {
+          "before": "a040650a482fa03425da7f98eca42f66daf38c3499b763a11792d2fc51005f30",
+          "executable": false,
+          "sha256": "311555e10e7c6b51b6bf3e4eee8631aac1f8a00d113c825f60cdb4e75ec56ad2"
+        },
+        "drivers/staging/android/binder.c": {
+          "before": "f663b55c00b0bb8cad6528c3fefb69c9867538510dcf6cb60404023db521b346",
+          "executable": false,
+          "sha256": "ab78cebc1c8f606a549b51fd8fb9c517ad342d251ca2df0b3bbfe5156d2bc37e"
+        },
+        "drivers/staging/android/binder_alloc.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "6cba9b2785c7c5e04e85d160bb0d66e8659ba8305e88200900388cdcfb21bfd9"
+        },
+        "drivers/staging/android/binder_alloc.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "bb45cc08642b05c49392f864d6efd38545e2cdb8bfbd8ab9cca5644b6acc60bf"
+        },
+        "drivers/staging/android/binder_alloc_selftest.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "973872ff57a8d1d32b874b5a4abccd1f4ab799f132eb2dcb55440bb07d75ba39"
+        },
+        "drivers/staging/android/binder_trace.h": {
+          "before": "0746eb130666275f205d67de4abe513947f531d178205ef31894a5b0a5af0db4",
+          "executable": false,
+          "sha256": "06c99391207e5e415c885afcc4f0d3adfa9fde99cf23f7e837573fbabfcd4b83"
+        },
+        "drivers/staging/android/oneshot_sync.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "0daa854bcbfc67eb608f8da9bcb0dc58a248683cbbbd1da17d22ec988a0fa98d"
+        },
+        "drivers/staging/android/sync.c": {
+          "before": "6632b7479aeb67d76ab8724205e86b4e09d1485356e0884715f59af9f5ad9761",
+          "executable": false,
+          "sha256": "bd4c1a2e1445adbb65be36e2830b2a3b0a65926e43f382295b83c20e8dd89407"
+        },
+        "drivers/staging/android/uapi/binder.h": {
+          "before": "feb84bb4433383553ac77f87287ef79aeaf901676857a9d681dffc53c95027b5",
+          "executable": true,
+          "sha256": "18a13726c6e73981cb4f90d55e38c4ff1aa60f11262f04a6cebe204ae04911a1"
+        },
+        "drivers/staging/prima/CORE/BAP/inc/bapApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "430b3835ccf7cb76c22836b2e19509afa2f739804b26370824913bf2d6256172"
+        },
+        "drivers/staging/prima/CORE/BAP/inc/btampHCI.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "363768e86e52b77b4ceaff5d12725a5d0dfe939751f2a40327b93736fdaf9daf"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiData.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "09cd88b333f5ffd5614b1cf5bf8b119f3ec0b4baf0265ce901cb859f14b8377f"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiDebug.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "a10027d957a5b9e84aacfaedce84d53f8cb4b0acb022de908353419b38770b48"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiExt.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "4480dce90900d5382651117110154b246ba0b629ba05d28053b4c1fdfa1c85dc"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiExt.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f938316411f80e6fa4c9f4b5184d07c06c5426eb5b00d37f9752b94b9c81eb26"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiHCBB.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "1a942051d0dc0249fec1fce1b627c1c95c4ea2870d93d5e2629fcb4ad3ff89a6"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiInfo.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "d209e7d72d8b369c71cef9f7ed39ea0882ed0d92bdabea4b7325c12a90daa881"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiLinkCntl.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "8d5450c023da78d8d2acc94b3326f9fa5092471cb6c35f6709cd8f950a3ce023"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiLinkSupervision.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "2ba85616fe68c403d7d59845e4bae1a1bf521a15a6c42d917c4b48b64ce79526"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiStatus.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "956362a07980fc7ed9196e8c2fad13cdcaac68e8345ad77fd37828195483f7f5"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiTimer.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "c674f35208255d5152c77202264fdfb4139e4b3021f0d1c2bd793121be902acf"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapApiTimer.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "407623211c421886f4b69c1ee47aeeab42941db897e4d6dab4b1ed7f31ac5bd6"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapInternal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "61bffaaefd9bf3a3f06735426a89fc531f671a4ef9b4810f83d5cad19793e324"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapModule.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "4541e94d82afd4293aee39b8d6f626000ffbe1e5a849cdab82a885a5a4f11f4b"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsn8021xAuthFsm.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "9f2b363a96fee76ca6f11a33bfdc41ae0734227f2bb5ea38c4970f1b5c24eacf"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsn8021xAuthFsm.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "fa0702ddbc34f666adf942b517621e3f44ab89fa810d302a9d24716eabc0ed87"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsn8021xFsm.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f6f0337e720ff8f5c6442d462ecb2337e402f6a332efc3e217a275f300cd4db7"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsn8021xPrf.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "071744582a85175dc7dbdd7c30be9003cb4be722a933f204cab5e48937a0e7a1"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsn8021xPrf.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "1406bae1fd648a77c44240d80e67f2b6e8c0e75023145acca15dacc71e0dceb8"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsn8021xSuppRsnFsm.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "49b0abd62ca9dffaa32026b2658127dcda20bd317564af0f2bab1ce0e014a5eb"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsn8021xSuppRsnFsm.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "1b63f0ec5d52a249d7da4c7c547449f26739f9bf9600f521b96cada52c4b96b1"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnAsfPacket.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "e35518ad7378ae68b1da6e79a6e73ae88afcdc20a0f448f5f1bba8103911ad60"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnAsfPacket.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "79ff2786c7aaefa1fc3f0f410cb0d5114879a499c3ef100cd16c014388cfd28d"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnErrors.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "17bc7000a631b8de6ecebb84db3f2d695ea5582236a0a4abf07380c7987e9483"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnSsmAesKeyWrap.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "c29a49e71b587f388e153939a521e18e58a7c623a897fd56c60f4b022c35d569"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnSsmAesKeyWrap.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "5553a08414a2d219da46221caa9e28837210da59c6fe83a77c35c0335372b16c"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnSsmEapol.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "7b1929f195b47c8ff3aedae54fdd6ffd22e44acc08a32e16c625aeaa50aaaa9b"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnSsmEapol.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "68dfda612ec443726707dbcdf3e58ac5c9189ebd8ec4f45ea53351129c1cb485"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnSsmReplayCtr.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "f97c6b1bc1d4cbac5afe9a519f032cda5b17218fac31d096bd5a13d7b427226d"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnSsmReplayCtr.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "54635aaf2066003e937bc9fbfd8a72213d7e200c19cdf3a7d400f4b33db9e218"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnSsmServices.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "94cbed58a1ec5c3d92471cbd5dc817b9101553ea1237fab754b40de2e622ade7"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnTxRx.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "5e00f09fb09ef5c718a2305dae2e884d87c2b9050cc50815e615abbfd3881925"
+        },
+        "drivers/staging/prima/CORE/BAP/src/bapRsnTxRx.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "e42617f237903c6130e03b7cfd3ed55d8437b5e00031695d6198ed438a36220d"
+        },
+        "drivers/staging/prima/CORE/BAP/src/btampFsm.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "a6275c3cc9f97148d9bc6021681be4bb1943d61444f5c6ffa32a48467cc37220"
+        },
+        "drivers/staging/prima/CORE/BAP/src/btampFsm.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "11c14afafb14e605af943dd8769818fc097fdf0710f1be2175050f625e911460"
+        },
+        "drivers/staging/prima/CORE/BAP/src/btampFsm_ext.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "155a2a40599a92db4899a1f2505675267987129cb3ea78743b5563efea8cc5a9"
+        },
+        "drivers/staging/prima/CORE/BAP/src/btampHCI.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "9a8fe0f8bd8fd1d80a70e2747c852b6ec38c6468118b431e9d9f0f17edb25003"
+        },
+        "drivers/staging/prima/CORE/BAP/src/fsmDefs.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7abf701b2405bd275aace30031faeda766b3f304dd677a5ef7798d7212ebcf30"
+        },
+        "drivers/staging/prima/CORE/DXE/inc/wlan_qct_dxe.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d80a78542d645cc949a4e7e59362bd03edb9462b55dd7430a469d7d7184a1112"
+        },
+        "drivers/staging/prima/CORE/DXE/src/wlan_qct_dxe.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "e22ed394d4730270d6a88cfc4ee8f987ec19ed7d953f36ad59437bd4b76f0a03"
+        },
+        "drivers/staging/prima/CORE/DXE/src/wlan_qct_dxe_cfg_i.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "c566d87af69db325d4cba0cdb5173eb27794729556fb16aeeda6be50ff90a1a8"
+        },
+        "drivers/staging/prima/CORE/DXE/src/wlan_qct_dxe_i.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "35773b4f7875cb8e339ff6549bf9e506fee3fe4c4c1c1d6df08b65cab81a0ef1"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/bap_hdd_main.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "5d8b8fc2873d40d25c921223e15895b0f889dfee1ca113c9aeb9e26e09eb37d6"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/bap_hdd_misc.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "025722eb8e4dd3214c2920a44651731d5e518ee1258fcf26a992a18f45056cd7"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/qc_sap_ioctl.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7a77815c1fea78dcc22e23f502c20a9bd5eed1b18846771d071e666da5f252fc"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_assoc.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "0a37c7d7f858bea8e4df830219909c00dc8d76338983c5fa23743dc87176d37c"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_cfg.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "1aae79b78ae44f5cdd0fb86e06280bdcc7ba3fa8fa00aee8ea456fde6f96ab31"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_cfg80211.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7ed6e7580fa44eab43138761d6311de16054dec4e4942bd14f29e1462eec9047"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_debugfs.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "5a0652f40f6ea577d0627f30e03a75cab5349dd2004e96a662b9941cf4ffafae"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_dev_pwr.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "b8803e11eaf78b6ac5dd36b27185d7f385819330f55ac9e0b2d1eda3e6dfacda"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_dp_utils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6cc061b9a66d5a773af81e296e4755d5e5dd4295104ad2a887efeb750f611ab7"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_ether.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "0fe0e2fc6b5ddaaa6b1c53ee901962c6bc440120a04f092d8494c8aa7fc7ff19"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_ftm.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "75dbecb8ff89d3d6bdbce71694f699438bbf7c5e18913ab5228b82355c6a0251"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_host_offload.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "b43a6fa95464c549909e5aedb6de6d1e9ee0b91391168f23691889a67aa844ae"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_hostapd.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "47d92d345166bb48b61c2c6795a5a100553e9249200dbdb0bd9b19e2b342bd4e"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_includes.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "fe3ff0053fb06b4d3fc3588d236c29893ac70423ba0443c6ac919ae2c58a3f14"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_keep_alive.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "70e40d91729c36c591436858c7b94ca0418adeae112f3d990b718616434557a4"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_main.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "da9d23a91ba4e8b52efd883dba0b77b6fe59e03bcffc927c04402e0700334c77"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_mib.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "2ce9315793d53b1245f4f51575b5e07290592dbccc478854e8787c450be14a42"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_oemdata.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6ad934582e8a38b8ce76bf2b0212bfe7937f3aea7a4009f8e8b6eaaf322cb920"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_p2p.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "67974b9d3aa78a0ccd9ffceac9bccc3851984f8878113f52ca634e03ba1c796e"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_packet_filtering.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "935c625594ea6c52ad44fe485e23d33131490fdf34a07c00c974060bb2f8847f"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_power.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "262787cfb3fd36c858ad79d04aa65bfb98ca04e13e8caafd1a1d8668cd4762c7"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_softap_tx_rx.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a1f8f491a320846cfdb7e845d6c0289c620c387e489f1af28ddfe38342291739"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_tdls.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "937c2b6e5bca9a507fca94e61c78207c32661891738bc3047f9857ea545731ca"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_trace.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "61d4f514d23498a981f5c2f40ad83917e61b88477c345bdead0a20a8c8af30d4"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_tx_rx.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f27393b402579dbaaa189bf8b2ab6516ddc10d0ba064c0370093f57398c24993"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_version.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "3e7595188732d24cada2cbbe2ac109de1e086c90bb701dbea0e53ba78bdfd601"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_wext.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "24adbd3db59d47d3cd59482fc7eeab48f58441d794eabd5be80a1caa6de3cdc1"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_wmm.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a7b0ddfc20e54dd36acb6732433870478bd4758ff3ce962c7aaca2936a93891d"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_hdd_wowl.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "8ba959c2f5837656a332a778ebf02ed7fb3cb8db3904a1eb0927a83589e2a86d"
+        },
+        "drivers/staging/prima/CORE/HDD/inc/wlan_qct_driver.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "8da133a8cc83d806f44cecb107398a2fa02daa58422fe8c6e86d9e2b7a8d314d"
+        },
+        "drivers/staging/prima/CORE/HDD/src/bap_hdd_main.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "50d14800427e1d21f5e2c022c036ba2374172b2af5c5eb6d0b72040090adc154"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_assoc.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "bcabf419cd3bb960b965336330ebebf1d30a8a5b806de7e6a81afede615dfb76"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_cfg.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "54b3e8bcdaaa6c6335e766435ca3f71b4a5f0552a8c248dc7e454e7f612a4727"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_cfg80211.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "d31cf2be9919368083431ed497e34baaaecd05a4da116d9eaa2fa77e4fce2258"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_debugfs.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "388353f6c60188b5241af3443626131f58397159c2b339b5479cb4dcee23fc0e"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_dev_pwr.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "bd9eb81be299ae97ac9759d3f731fefa4bf3e48440ebfaf7ccc7e7301e0d8d55"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_dp_utils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "df35f465a79acbd49064581a6a3d961bbfe119d3d123cbaf714beccbbf4f4e73"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_early_suspend.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "f9380c672441978d2000e54a481decfa99ad157f8e6b8fb06927ba61cdd53e3b"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_ftm.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "54f834d64c7a22df839c8777f92faa6d9246776296753f4f95758db510a5b5f1"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_hostapd.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "63f6fbef5960c218c4f1571d2708cfebe1b0013fa694fb1c5c72cfe819254797"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_main.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "2bc96e82fad81de82b63767cad21be918c8e67e8f398b2f6d3db5b1d41690056"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_mib.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "967cb034160130eaed3593e45ebd5cb815852a99c8ce835537fbd83d19f3ea43"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_oemdata.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "ef053577211690ad7feda808c2e51766f30ca3fc220f0dc2c93b9ca570bcb5e8"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_p2p.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "b550c1eb53eaf22af58c370a4346b5f295b1a434195dabb5aa4304c0cb4ac0ca"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_scan.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "81c46bd08a3511a74bb44a4db2ea1d436d811689e82895438240ffa33a76aa96"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_softap_tx_rx.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "7b198d6140015ea3e1dfc04c6ee539ef9bce5df66635da3079bdc089935dda65"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_tdls.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "f1f59965c9693469a83e8ab209ea10f78d56fd57829e0248cf2d6b9c79e329bd"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_trace.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "f50f4de75ade8e53357164c50475e795ce6df7472e1de28655cb24c9cdf0ac9a"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_tx_rx.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "9e74860e97440b0114d6a83d39a9c6dffccfc55dc1bca043b59b86367dae7abf"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_wext.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "79d61c1846d65fba57fde14dabad63e20f3c5dc83cd58fc8c2b6fb6e18d81213"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_wmm.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "d15be92a0b294642dd247e704c6832127a9f9f00c46141f682cfe6b23bf8ac41"
+        },
+        "drivers/staging/prima/CORE/HDD/src/wlan_hdd_wowl.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "d3499b2ddd907d64e9a0bef1ead772f83ee92384d8bd267035274400b9686dfc"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/aniCompiler.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "850a130a392123255a53d03dd7421ef87cce77117657e98eaedd4caa16eb276d"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/aniDbgTest.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "2bec13add591a78aa6df99d2e1a47d506efc5e4124ed0f2f24a75a3e03913182"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/aniGlobal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "8c1718a6c6122339a0cc552871cb1c674cae3fa05edd7aab65847d60be940d9c"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/aniParam.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f2a2e24614c070bc10cdda43c43efd7bec30d9f0b6d9d1e834ca20d1d802a23f"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/aniSystemDefs.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7fe3505fb3e315684596d57ed9d845499d97a2406cbce610c09197408413b21f"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/logDump.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "2464c43f1f498bfbb9ce8cbd47f5299f5844f6808850b7a9006e8c30e8bb9d7e"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/macInitApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f0604d209fa0abca9a6654f3b57b4d885c05963ba74382320bda6bc1ac2a5d5e"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/macTrace.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "0fe32413feeec5ba7ee28ca6d2f6f35b0f2825a0ca7953d11c1eeff8a2636924"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/qwlan_version.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "fd9aea0d46853c2fa4cc2926af8ee613638ee6b9aeb390dd8941830941495b2b"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/sirApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "324b9582e6ab0a78792ebd700b451aaacd8f058f796ba2f28d4582f364b66240"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/sirMacPropExts.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "21e88c6d6ed7dcf8813f1e2bc9ced8341638206cdd1ca4c05b1f9fb5a9e1cbb9"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/sirMacProtDef.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a827d17f98573da06cf045f26a62010bdb09757c3462b76635ed0f79e16c1600"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/sirTypes.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d544bc36a38eda7810dc517ba50f0381b578b6acb960b8c379d45c171e8d48db"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/wniApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "29a50987880a6316bde169934ff27f92bd35286733e34a1082b73b351b09da08"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/wniCfg.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ac4f57292aa6d0d5876d34f417535d7d1a15c57b2673955cd1657f72fed1bc02"
+        },
+        "drivers/staging/prima/CORE/MAC/inc/wniStat.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "4853bd27a88d6e2f52582ef77fc6e79f3dd07d00f693eb37ec4aba5519c39029"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/cfgApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "03578cb7af34f3eb4d4abad291c8f270eea7f767aaa81e2c75c4f2c020ae5291"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/cfgDebug.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "d3e7a552fa3320950cf351bb5c05488934e3844027dd3875fe408687e59713d2"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/cfgDebug.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "617a89983f557b7e696a805095bc8654b9b98441e744b060b7988d4f54e4238e"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/cfgDef.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "5ae42abcdc7a74774677e1eca8f6d67fdac8b1d5972d9f500ede11ba46457a7b"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/cfgParamName.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "cc0a56b62968f3e3af621c8ecad4518c0d698b65dca66715e68493ff0e86baaf"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/cfgPriv.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "9a9d7f8d94f42de39981cd9305b467c6bd96fb4b3b452c9b957d4bf92bd367d9"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/cfgProcMsg.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "56e264e5251cb83a76bbd20b827964ff81c9212b3e9f4bcca8476f738827e5d9"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/cfgSendMsg.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "b8b9fbd6f6ea879c5e2e8e5df2f68ffa91ee268fdc50bb950d17ea95fd8f9951"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/cfgUtil/cfg.txt": {
+          "before": null,
+          "executable": false,
+          "sha256": "12340d210ac2029c50f1acc0e2d02eaa46e987bcbf8ec58dbe9015b27c81bce8"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/cfgUtil/dot11f.frms": {
+          "before": null,
+          "executable": false,
+          "sha256": "1c884a1e2ed8cf877f8f712fdb4a45557c92900caa21c86d9bd92344ac794aab"
+        },
+        "drivers/staging/prima/CORE/MAC/src/cfg/polFile.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "4a8b16dc8f616b8f98853e8f49db07456d2d99a6eba59cd418b485fc01c60d2c"
+        },
+        "drivers/staging/prima/CORE/MAC/src/dph/dphHashTable.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "900ef771fd23f7f786355947ec2b9d720cab8dad0a79225013ee62cbf99c5cf2"
+        },
+        "drivers/staging/prima/CORE/MAC/src/dph/dphHashTable.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "44c3fe44fcfafacd1bc07a7d984c87f0a0e6c83e287fe92324a75d76fb485dcd"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/cfgApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "16dfc77908877cfba5e6a25fa13be76474376c6ee39d4f5d1594e7ba85f9e257"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/cfgGlobal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7a382962ffb75c447856935b2b9ce89cb692da0880e5143979cf993a71ff3c76"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/dot11f.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "79cc6d7b0bb73db723c2c0f79bc8c6ae5be020002d0f21e36612144b2e114ff8"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/dphGlobal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "525333da9abedb3b1947f065e0aafb80959321e48edcd26f44ed8818b60d8d55"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/parserApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7edc1b84f6af42089618efd0e130ec3c87d7897017df3d70064b6c2658aff67e"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/phyGlobal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "207f47126007fed1745b7cbf3a4b2f26ba423cf894c62dea203b012cc99da642"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/sirCommon.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "fb6142b20f8f778360eb1c6f48d11e563b6a576115ee66a4345cf702aaa6b670"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/sirDebug.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "eaed3d1846e0eccc67f5e1af743087bab4c6a22668b0a6c9959dc73cbd6cd62a"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/sirParams.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "983ef985c15cc3bcf2d69afe2015951df706be3eeacdbc34ae30b1f4f4854145"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/sysGlobal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ef171db952eebbf5c4b7c9a18e23c85de6d3a819f5176772cbb40e0d3f077e7f"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/utilsApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "221cc8761a19b0b4c1aaba27a40f33afd9486809996ab92ec9b4667f09560c75"
+        },
+        "drivers/staging/prima/CORE/MAC/src/include/utilsGlobal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "29ae7aece3e34db40f980378731a0d69131867445ea803f0eeb313182c204e4a"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/limAdmitControl.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7fa9f33a5e5ad30b8f83a1c7df7e19b7a2e4ef50466cf69434764b2b54ccc7a0"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/limApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "75f96209e680f639f8a40ba6f209aa3df914b32d4899df8c1cd9ca6c999da8fd"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/limFT.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "3837090dfbc5933a17cd6bd89290db948d2650026e94dac1d83e9dd209a9b88d"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/limFTDefs.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "866fd15a30fe666d462f69a65934adaa27a93886d5687e48ac030b25084129b7"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/limGlobal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7b5e969b2b5b34fe41238aa1921455f76302ee33066c60f775f8a2069a34e336"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/limSession.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "be9ec778c6af1221d2f8b291f48de392b60d7eca6bcaf9872d737683ca3bad95"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/limTrace.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "555ce1adea5843c22ebc6c3e49c67c0d23e81526e40c24d17059b3f697a2cdd6"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/lim_mbb.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "8a4a63d8c9b0f1f2ecfc3328b74516e543689c7e0a3567d154eb004aba705ff7"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/pmmApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d33d9a1a6cfa3d98993797da76e09ad4707f6bdfed0357259349d1d33fda9931"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/pmmGlobal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "8d85c70538c0bb6fb18d97dcf434ed47fd8ae689f96aebd690f91a6cce72bf7f"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/rrmApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "93268f118c5907fcdd31d9f3f6a2bcbafc44312981b6d4ef27ea4e946b5f2fd9"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/rrmGlobal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "466812c0ac6d322c131f8ead315924e4b0acdcbd33b15dde2ba42be1e1b80389"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/schApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "803ae9b8faa5c29195cf33ba797c685141e46a021ddeabe7ff58ec0381929a8d"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/schGlobal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "c5ead645911dd84bb0b115aec9becc73906ad6691f05104c5e1b93c645144f26"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/include/wmmApsd.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "afc80ac19ef955c11c9d1aaf20314f6689ac286e7ad474122be57440308d0ce2"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limAIDmgmt.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "3aa30d7e12cb17c6262678479beb4088393f5d2641727f6b8d86f666ceee8595"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limAdmitControl.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "8db1934a77340a1b220267269dc4d4d05e90888b7eaeebf488c0e7549aee9f23"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "21f4b4463560c6e3ac542c51c47e11870b06887e28ff2bccee0119d5c411d8e8"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limAssocUtils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "9f035da156458dd1fd9da6441da42d19ff331d533cf5c92bda1d1a644a6245ba"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limAssocUtils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "c1cb89903f0f03f96abbe2e0fd96f7652fa1dfb513662b7b93c577aa0c8b4dc2"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limDebug.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "11d27583f2ff02dc846134bb90bfb8e5ea9ffb746fc35e52a98dfd50bd4c74a1"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limDebug.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6229d9c7aae254af2a0ea6d57970069e44711e82ddca0d321c33319df71ca378"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limFT.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "0d8c9707d32772613fa5aaac4790136d8a5a6c7c09db251d1b62101c99d8e61b"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limIbssPeerMgmt.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "52629d167fa363530ce5e2acd19f211a5b879008386944f4a2d98252f213079f"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limIbssPeerMgmt.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f6d23bb36d5ee9f4e25b63fe7afb3f9cb810dedde81e432c32b0d3831d323d6f"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limLinkMonitoringAlgo.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "7dfc9a3da79c957c668a2943e23f19bd7fb803f215f256c6c819370f344cd6bf"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limLogDump.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "876075c42cccf6a141321066a054348a58557d2ec46b8de9c9efc03917b29153"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limP2P.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "cc8c69e9bc7bd597424da149b048fe7d5c17514f7dd37c2e7fe4010a99700a82"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessActionFrame.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "bad72280cff5865982ebd8aeedffb2b4772da0f332537abcf30887265b790a55"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessAssocReqFrame.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "27979bf89df3d368d4cd7dd8f53a472f0dae8f4e98e117572f50d7f3b807f59b"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessAssocRspFrame.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "ceaad4150c7333a33903643f9549781f6689f3d01fb1abfa3b22b284f9106d1a"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessAuthFrame.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "1069d1227739676556d4b6c31faa65e91d436d375cd95b981377cd23ea3c141e"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessBeaconFrame.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "194e78bf39a1bee8ea3d5876f15e22351dfb79dc6db6e1f22287eac0f50955f9"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessCfgUpdates.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "7d916907a3036e65533662caf485536d9109e3b1004a2029c548c9f342cd7f27"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessDeauthFrame.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "32ec20cc29fce1ae355fa1ab6ef617a99ec817da99fc49e5bd6b6c9da960c1bf"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessDisassocFrame.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "5e953445d7386bd3d3b277a2380aad63256d827dba678731ba0433bd2af3650b"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessLmmMessages.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "e298fe3e2f6180b613c454c96c48466226a46c81211da52c5519100986de4d98"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessMessageQueue.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "db4135876290a471545dbdb99b2acff800240f52a20a3d4adacfe8432e8e242c"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessMlmReqMessages.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "54ff1e4e23e2566a1d3fc640dd9741823009496a0449b2057e8e30ae59021b8c"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessMlmRspMessages.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "79fec5df98df4dc03b64761b72c06c29ddfebcc966fa4d2c9a35539c6477a2f7"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessProbeReqFrame.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "4355315a959e165f865932bd1d6fbde3b21f58a11a480842511cad6533489a1d"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessProbeRspFrame.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "c3559afb647647779844fdeab0e19f950c4d7b86d8b90e7e0a195cc14f20bf78"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessSmeReqMessages.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "4123aae3952f6fe097b15fc058f2b7e0ee5911e1f79b54eff8d2460e3323e90f"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limProcessTdls.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "2ca3b1202e5c16e086a7bbc645da968fb6d1a6a8dcf2b57404c952b0b41ffe7e"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limPropExtsUtils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "b44eb7894d1b557f82a70d78c6d42505dd53a0442249f2ffbb26df8eb2711590"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limPropExtsUtils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "c5af055b5217ed53bcbebe2784f7985ad49613b982b83c9a028ae64522f59223"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limRMC.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "4990f422f80eced9332c5c38475e526e6032a5400e91e2c94e1ce9cb5ad3e346"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limRMC.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "621333f289344dbd1b1de625e481ab642608269d48a440a80290f49adb3be062"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limRoamingAlgo.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "63c3bd658900ea817cbacce551725f0c69e6c0cfdda4e99d970081e653746142"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limScanResultUtils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "0abf1d118a4e20aca7ba0614cc8d90a6bbbd1e7a284ebfe7715f723f0eb088fa"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limScanResultUtils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f58deb1ddf9da2b705788327cae2b45c3bc4db57c5cd579677f2e09433594ed3"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSecurityUtils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "804ec12cb337fdcff84ef831430a0d34373c09923fff5b7b05f18886a768f060"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSecurityUtils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "03304fc50f53f2d86672b189d11a7acb593f16edb3c5a0ea13c82817f841f499"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSendManagementFrames.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "66cc8f5dc2fd97f7dd2be3a1cec90a65dc2656e039df2ab9cf20c5fe4b8a207a"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSendMessages.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "c2497b5b35e8178ada6cda20a17d680b97a4b3cf7f2e7d2f701236b9de454af6"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSendMessages.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "77bb17fea7cdfb1994c9245203d495497b06d8fa9a03cddfb981cab3016e6139"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSendSmeRspMessages.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "d77d209943625ebb34ac6676bf34c4ff5ba967f1a0c5e150a51a967aa6791795"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSendSmeRspMessages.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "bbf06cd0ff48eafa8f865b69d53df82911b038f2ffd27f4758b0008f71c7a16d"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSerDesUtils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "f3a61dc10ea2193f31e2596bee77213cca010b35928da70dbec6187b956149ac"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSerDesUtils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "01eea4844c8e3d69e05a74e4dab9a610c90f3db18e049a91c971492984fbbfdc"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSession.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "ccad9bed8affb97e38b2394f985dac6248d150fc5f843a7741eeb814d8a5d970"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSessionUtils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "773224a92a2b58d73f57691af2207f43bd54590c4ba82dfdd6724e33cbda65ca"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSessionUtils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "9ae634f71f9c83e942921fc9fa9e737e417b1df2647f2e9523d9a7d05288a2ea"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSmeReqUtils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "3ac8ed323ce93f70684a50a313f8eb168182ea187c69c194e59a795fe459fbb2"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limSmeReqUtils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "8675bac3cb6c4a1a402be77b7cf315c30230bb4781b4824284e427afdaaef62e"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limStaHashApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "81f974be60bfcb3575ff03e68bc33edda5566783820967b51e427a2fd0495ff6"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limStaHashApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "09413c5d5ac3ca8b717c6cb4e671e90423de4ac6f3d4da28138c3cc02f73463d"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limTimerUtils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "7fab6a5ddcb6c1a253ca6c384a0d1a56362ea14a50a6340435b829205354ec3e"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limTimerUtils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "c294b34223c06b4b3a7dd7538c8cd84313984ff0772d457085572f96ff470589"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limTrace.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "d3856c49a2d5768124e6ca8fe7d8899160b6eda39118db1200e5100ece78bdca"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limTypes.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "df578863a9b40f3b7548dca39ff000bdb5002852483493a2b4eb12c6e71ac19d"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limUtils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "27f7a826a1e5d5e0f1bf306039dde8ebd0ac4f865131a4dba073451e6949599b"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/limUtils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "e9e9e3a1f588e9e95328cdca03fc595e3b362859b45e295da7adec014aa47f47"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/lim/lim_mbb.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "7df6b4a3f370c85f8ab361846f27a1f612e5fbe9dffcf817e905483b0a5640c1"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/pmm/pmmAP.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "e4209e16ca00a680d9961bc5d3817fd8ad3fbcd82c323557eceaf7d2b0c1c58a"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/pmm/pmmApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "2353787be97caf04587c588b8d66d84ad100c45ee4a54aceeea079a100afe792"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/pmm/pmmDebug.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "f678e8339bc3c7978300d248f00a87d5cfc0c1358ff97ba113c4aa0b2010b475"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/pmm/pmmDebug.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "0b264293ab7f34aec0983f707d50352c171a27991f5fe112aea0acfa2b9f2c50"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/rrm/rrmApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "47ea7a3586c0b9c365b99d83100871eab6b118b29aa55b7c4bb03dabe5913a3d"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/sch/schApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "51c49e39688eae69d52d7de1fca84f3a1f92ac6a16dd60d955acb257aadb8741"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/sch/schBeaconGen.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "b759741e2d52526b02dde750a1f4127b7bcbd727c0271c869d0f317ec6601a47"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/sch/schBeaconProcess.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "e5ceda740900bd2d17b93e931451d5537a8d41970949a9e2d1932a8dbef8e5e2"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/sch/schDebug.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "e37847efadc7872d21342792aae1a428cf272a7cdcf35e8fe0681bfee9a86b2d"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/sch/schDebug.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7d1e7feba3b8ae6d4b64094f82e9cb24d6c35a9d480de19bb006f2364251b237"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/sch/schMessage.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "d57e65cd8ded3818e8a8cc99814c5061c3910ddbaf431db653a212d408b74207"
+        },
+        "drivers/staging/prima/CORE/MAC/src/pe/sch/schSysParams.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "75918ab4ac272c8fe880633928e23078ae6cbbe59df2995aee854cb70d7f7802"
+        },
+        "drivers/staging/prima/CORE/SAP/inc/sapApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a8047ddb5101a83405e3d9975aee3adad07330616bc5d59455c596cee9ea0352"
+        },
+        "drivers/staging/prima/CORE/SAP/src/sapApiLinkCntl.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "34184357d495ca77bd1a50c5b0357c74d6306d56c0ca9302b75ad1c3669ef289"
+        },
+        "drivers/staging/prima/CORE/SAP/src/sapChSelect.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "425c8d7226a7da326656da7ea53196c1ac45f57008100b799e89235eebe23fb6"
+        },
+        "drivers/staging/prima/CORE/SAP/src/sapChSelect.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "0a822390d335e86740acab043fdb4bce12056b2d2fb123ffe45f9f1638ac7efe"
+        },
+        "drivers/staging/prima/CORE/SAP/src/sapFsm.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "dd85641ada0525f1cfcfed71e100719715924eed3cbaab6c37d3bc280132ee40"
+        },
+        "drivers/staging/prima/CORE/SAP/src/sapFsm_ext.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "690cc6b425959c77ae18c09dab5cfe5b4f5a131645bf528673c49c58193c1954"
+        },
+        "drivers/staging/prima/CORE/SAP/src/sapInternal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "4edcdc1933a85902aa71df4e63fc1bc3a2a0d4255e49756d70f3fd80853e9dec"
+        },
+        "drivers/staging/prima/CORE/SAP/src/sapModule.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "10522756c549fa83e4c6f6df2d326abc3ca29674f75f74afcfba63e3f92e1cf9"
+        },
+        "drivers/staging/prima/CORE/SME/inc/btcApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "db61ca7056f8416520d0773ad254a08e1c533c5d7895b8aabb5abbb474e9a312"
+        },
+        "drivers/staging/prima/CORE/SME/inc/ccmApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6cb49cd4119deeb4f0885ef879d4ec3ae5ef398a60900a147bccd0bd0f1028d5"
+        },
+        "drivers/staging/prima/CORE/SME/inc/csrApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "efee2327116cb0ec5043886a73e364bb121a4df0716cbb17f44ce126d5db7e4a"
+        },
+        "drivers/staging/prima/CORE/SME/inc/csrInternal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "57be51164b04d57fe50cdcde4d2fd7ff3a6513b55f99db2192f6b3b720e9dfa0"
+        },
+        "drivers/staging/prima/CORE/SME/inc/csrLinkList.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "53bc49e5c2fd3d7730e21afbe5ee0e1b4c452fd8fe5c5bb737041c05e64a178f"
+        },
+        "drivers/staging/prima/CORE/SME/inc/csrNeighborRoam.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "5c87376289d304bf8b2c5c9cbef2b424f12e330c72a6cbb1a8cdae6eac560b80"
+        },
+        "drivers/staging/prima/CORE/SME/inc/csrSupport.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "60a326a98f7356b6e06b10ac05fcafbd53dc8082469dfd89f378426cc2ca178e"
+        },
+        "drivers/staging/prima/CORE/SME/inc/csr_roam_mbb.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ca9ba79ad0e80542ab7d266116fdb2af0470284370e5259458cb7fe58e5d1806"
+        },
+        "drivers/staging/prima/CORE/SME/inc/nan_Api.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d848188fc6605280db36baa9c44e474ac0b6887ba436baae23d862f46118e03f"
+        },
+        "drivers/staging/prima/CORE/SME/inc/oemDataApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f3e016a5b2344b35b966fbd5e4540ed40a7c0bb117c70c289e519ad3ad895752"
+        },
+        "drivers/staging/prima/CORE/SME/inc/oemDataInternal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "69c685f603d0defaf6804f9680d085f7ea0bec7002c5389975f1510aaf710b46"
+        },
+        "drivers/staging/prima/CORE/SME/inc/p2p_Api.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6711490b48ae6bfb81d98a4112dfba5ace7f971ef5dc6712b03bd76d8bb0cb20"
+        },
+        "drivers/staging/prima/CORE/SME/inc/pmc.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ce565709e38027c917a482fdb372ed8a85d001461e72aa866fbbf45dc28d67d1"
+        },
+        "drivers/staging/prima/CORE/SME/inc/pmcApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6f896d149fead2f4fe1fdb2883a54f84026ed498aa11d6fb2f25c358776fc8ca"
+        },
+        "drivers/staging/prima/CORE/SME/inc/smeInside.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "1ceeabdc2708cfd1a025b1993e51ae1613f1c19625b87d716d512c4376ef57fe"
+        },
+        "drivers/staging/prima/CORE/SME/inc/smeInternal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "635bbbda1a4a0ad5489ed6c928eb597bbda6aba1c1fa3653790efaeb9d0afc01"
+        },
+        "drivers/staging/prima/CORE/SME/inc/smeQosInternal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6894bf625a315dd443e60655cc8b4e3d22fd62a625fb2af2120c21722797f74b"
+        },
+        "drivers/staging/prima/CORE/SME/inc/smeRrmInternal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "880115e25ae33946cbab251c74582fe20f415c608a1db280e7c29bd2ac14cbf8"
+        },
+        "drivers/staging/prima/CORE/SME/inc/sme_Api.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "0cce1605d86ea02646e3a53987aad2d492d8eb63e8015f009e5ea1ed07c1565b"
+        },
+        "drivers/staging/prima/CORE/SME/inc/sme_FTApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "93d9c7accb0278febbd7bc7903262fe7a5b12a17fe1755bececd400dc0615bf3"
+        },
+        "drivers/staging/prima/CORE/SME/inc/sme_QosApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "bb06b6fd9873486d85a1692e90c975dc456d37fb7b9d46e6ac95b8fec5f6b32f"
+        },
+        "drivers/staging/prima/CORE/SME/inc/sme_RrmApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "81f58ff461a8f696cb8e6af2d0d0cd4ff8e0439c9bbed8eca4b0642902e7ec0a"
+        },
+        "drivers/staging/prima/CORE/SME/inc/sme_Trace.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "261db0b10ff29aa9f1a2bbcce6edfb8684927c5886945dd8ebc4f6e7ab62adf9"
+        },
+        "drivers/staging/prima/CORE/SME/inc/smsDebug.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a692dbfc6aa2109f63cfe2438ac45a06f62b18b90c9650eedc0ee346b8e1cda0"
+        },
+        "drivers/staging/prima/CORE/SME/inc/wlan_ps_wow_diag.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a764a6a434df40969c9cff102a0bf56b96c8bfa265d8654dd9e9c9999a95d6e3"
+        },
+        "drivers/staging/prima/CORE/SME/src/QoS/sme_Qos.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "a46fa8e54805e72ccaf05f3ae99f3a117e0c54aac6ca95a5e47546a55bc1e652"
+        },
+        "drivers/staging/prima/CORE/SME/src/btc/btcApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "48c4f836b60d9b51002ff7622efbf790773ab68071535782c8a48e2cfccc0e25"
+        },
+        "drivers/staging/prima/CORE/SME/src/ccm/ccmApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "8905dcf44e77b09b84bc13f55a297d16ef43334a26b3f2b825fea883a089a4e8"
+        },
+        "drivers/staging/prima/CORE/SME/src/ccm/ccmLogDump.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "83f462626584647e5348d5d0ee9957f249d7968cb62572eeb03f411f1e9b9983"
+        },
+        "drivers/staging/prima/CORE/SME/src/csr/csrApiRoam.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "24ed2210671a1eead47966909553bb55ed78e70e117307845d5fa64bb655a617"
+        },
+        "drivers/staging/prima/CORE/SME/src/csr/csrApiScan.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "0315381f9c6ddef05c806f7bf883b52b12d45077b4d07202d4dfd3c649893fa9"
+        },
+        "drivers/staging/prima/CORE/SME/src/csr/csrCmdProcess.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "007fd302f6537d4394526544cd4a1992468e5335a35d7771bcd082f28510abe7"
+        },
+        "drivers/staging/prima/CORE/SME/src/csr/csrInsideApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "e2279db073ef54cda194ba8cabe25ed0f2dd7b10b68b42cf289f498b1b09bfd6"
+        },
+        "drivers/staging/prima/CORE/SME/src/csr/csrLinkList.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "bed58e1ea7e38653e056c362d2d9f407d9a06363e3f8cc7188d5efba41969e2c"
+        },
+        "drivers/staging/prima/CORE/SME/src/csr/csrLogDump.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "01c06b73baf2cf793f286f6e5818f04d2e1d374bdef0d8c14425efbfbb149012"
+        },
+        "drivers/staging/prima/CORE/SME/src/csr/csrNeighborRoam.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "76706d2c77e6c98fc0b6d39543b957347401f19ba78103fd7a12d0edfdd852f2"
+        },
+        "drivers/staging/prima/CORE/SME/src/csr/csrTdlsProcess.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "fb1e1bcae316fb481e89a7df581a7c6014cc8f12f55bb8a3cda7452210539350"
+        },
+        "drivers/staging/prima/CORE/SME/src/csr/csrUtil.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "2ac594e4742fe8cd61dd0f6e0f36b8c35697ff09ab3f254dd56e7668ff350961"
+        },
+        "drivers/staging/prima/CORE/SME/src/csr/csr_roam_mbb.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "bfeb41eff401ba2622705321a8df039818b6371e175daeb8497a0b77433e0925"
+        },
+        "drivers/staging/prima/CORE/SME/src/nan/nan_Api.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "fef73a040807818c71440f4ccecfaf425e2d0bc79ecb32b7e00a0f4286cd0097"
+        },
+        "drivers/staging/prima/CORE/SME/src/oemData/oemDataApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "0a943e17514839232a27649d67c071d40c132c3bc8009ca3bb1d247c560b7f92"
+        },
+        "drivers/staging/prima/CORE/SME/src/p2p/p2p_Api.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "bf13a1fd3efecb45c2633dd03540b023892dac30f33068ba81b9b27635fd93fe"
+        },
+        "drivers/staging/prima/CORE/SME/src/pmc/pmc.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "6fa842a3cff4580109f2d92c0fc97fc0071fef3786fadbddf5a1b9678504b0da"
+        },
+        "drivers/staging/prima/CORE/SME/src/pmc/pmcApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "b67ad7f0750d5b2d629613c3c029d06b8b9591ba18131f6735a5c9437a6c0cbe"
+        },
+        "drivers/staging/prima/CORE/SME/src/pmc/pmcLogDump.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "55aca5a5e734381ba71a5ff6223ee7694dc3b4410c452191621fb337234ee7a5"
+        },
+        "drivers/staging/prima/CORE/SME/src/rrm/sme_rrm.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "0f85865ab74f4c8310532e7fc031ba8d2bc8d43cd8b018d6bde28eaa06202d7e"
+        },
+        "drivers/staging/prima/CORE/SME/src/sme_common/sme_Api.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "e94e6afbf22ed32db1b42fb0428a46fd7d833bafd4e1be53fe04520d6e1ba365"
+        },
+        "drivers/staging/prima/CORE/SME/src/sme_common/sme_FTApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "f2a142bf43b85ab91594af0d4e12c5676e233c5bd15707386f45387cb61501e6"
+        },
+        "drivers/staging/prima/CORE/SME/src/sme_common/sme_Trace.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "0718322a2651faa1ba9badecddd133cc3cddf4671f419e2088f17e8f6e5f6533"
+        },
+        "drivers/staging/prima/CORE/SVC/external/wlan_nlink_common.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "bbb2b1018c50d25c68d4c164cc32dd6784b10a67c37c314efa021e27487e74f6"
+        },
+        "drivers/staging/prima/CORE/SVC/inc/wlan_btc_svc.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "aba9c15b648fdfd6f668eea7dda834392681f5a68368ff94e5d014ec4e5ae513"
+        },
+        "drivers/staging/prima/CORE/SVC/inc/wlan_logging_sock_svc.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d06c8f6a30f312499eb6e553273edaf2b523bfc407e28e245f0b9447adf10483"
+        },
+        "drivers/staging/prima/CORE/SVC/inc/wlan_nlink_srv.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f9976b249cfb7f9d1f1a62927731e2092e3af79add81d58d5edff9a46f0d47e4"
+        },
+        "drivers/staging/prima/CORE/SVC/inc/wlan_ptt_sock_svc.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "66093310ff7bb47060bf94dcde240bbed65f13f974e7278ecf4d4309ca923872"
+        },
+        "drivers/staging/prima/CORE/SVC/src/btc/wlan_btc_svc.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "998326525460ed96450cf91e47dd43739bfffa251389a042af0866a12750da75"
+        },
+        "drivers/staging/prima/CORE/SVC/src/logging/wlan_logging_sock_svc.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "11db62a4558c2e914ec16dfee63d65d5a25b945ee26518d4e9053eb9861d5cfc"
+        },
+        "drivers/staging/prima/CORE/SVC/src/nlink/wlan_nlink_srv.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "38b8b5851f355c789227c1865d3f8754e03f5ff373dee875369efe8468477187"
+        },
+        "drivers/staging/prima/CORE/SVC/src/ptt/wlan_ptt_sock_svc.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "55e9e3e2c6b8d860ca16a7d5c4a4c9d31a0250276c7d1eed2cde50644daf4ce3"
+        },
+        "drivers/staging/prima/CORE/SYS/common/inc/wlan_qct_sys.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a8a792fbfa9cdbf85c45457c8ae116be51185621c9ea7ec86c4f86a70c583286"
+        },
+        "drivers/staging/prima/CORE/SYS/common/src/wlan_qct_sys.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "745d6c6bab95587479783589e09f27a9990afe2cbcec979c43e92d4982fdeb4a"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/pal/inc/palApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6d001adc9d586ebae23886c68f1d36889714953ebe19c77798efbaa4d6feb3fc"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/pal/inc/palTimer.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f7645610eec3e4edaee3ce3ea954a16a6a30b6e6eec36eba4827955033a340b6"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/pal/src/palApiComm.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "8ce1856f6d3ae037a0a68e745065fec003879e08f5db24fb2412d5835c719ed6"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/pal/src/palTimer.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "9b7934c86e5684eb57f127951c0634fcacf311b27071e0c5b9264cdc3521ea9e"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/platform/inc/VossWrapper.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "35a22a6025921387eb6ae8b3ac32d600c3c7aebf11af280a46821a7358d4e5c3"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/platform/src/VossWrapper.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "b731e59259e9d65feb3e2546b016c3544563585639f53d743db88922052fc514"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/system/inc/sysDebug.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6c6caed8d58d5ca905b3bc5a9feedf6282dfae0d9a1872e1de85e65a60c7bf60"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/system/inc/sysDef.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "4c139cb4fad7c534ae91b256785ea2cc25dc065deeb1ed0b33024b2d87fe4a3a"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/system/inc/sysEntryFunc.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "8bbbaa5b475aafa8a0e901c81f904b296a7ae6c401293a7beb5e79aee3ae7f90"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/system/inc/sysStartup.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6e08f7ba215bbd33ea3c57773812dd9b4defe4ed27d6f5abe90a3c5441aed29f"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/system/src/macInitApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "ee96bfa0abcdaa2c881cd84f9e385627295659e135e2eb1db03186ea8a0c7d62"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/system/src/sysEntryFunc.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "083e86bce1ea0be3aa9fb1578a17059c136d6b41ef900d6ac7903a75abedd087"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/system/src/sysWinStartup.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "f6d5ed3cc294082cda7a0471b80d974b813c3e4fbb9b8761a4f28b4ea444bf09"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/utils/inc/dot11fdefs.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "964e737e6db92f0652b5cbc7588935ac927bec5652027b6fc93d43ed7e27c030"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/utils/inc/utilsParser.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d2f13630afb98c24a3cf36228633741ecf4babbf86df286cee07fbc33b373276"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/utils/src/dot11f.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "38781301caede57cacaaebfd4971b8385b6ba03fb23a8f330cb175242a363445"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/utils/src/logApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "b65e481f63fef2c9bf6c60ead1c86c1f92494fee053aceab3561a5600be4ed17"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/utils/src/logDump.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "b2d758fbe2dfa3848a8c4706d838b42ff7d7d33af459326a08a1385bf90d40f3"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/utils/src/macTrace.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "ed037d9d278c27e7540403e1088af857daf7d1ca1f605f13fc90c1fad9434494"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/utils/src/parsemactrace.cmm": {
+          "before": null,
+          "executable": false,
+          "sha256": "5f4e490e27923df101b6cbb7031670adc22f1881f5cf473a224812e91f161cb1"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/utils/src/parserApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "a5c6f81835f274dc334803e800a376e38a4de57fba8901da7420e84c09510eba"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/utils/src/utilsApi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "2fb8321460a2abd364f69790c55c5b472e7fc17823544935a642ed7c597a3dc2"
+        },
+        "drivers/staging/prima/CORE/SYS/legacy/src/utils/src/utilsParser.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "5f08ab9035c1502bb375e506cecef9e9f2424a5175ae8a43dd5581af7cccacfc"
+        },
+        "drivers/staging/prima/CORE/TL/inc/tlDebug.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "bc4703036746f76df9cb075f809c96a7ccb3c476b5b06ebcfcf7edff0e595cf6"
+        },
+        "drivers/staging/prima/CORE/TL/inc/wlan_qct_tl.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ef560dd19d9737c6a41e9723fd1bfad1a57b97bbf802842c29bb2497ac65a70d"
+        },
+        "drivers/staging/prima/CORE/TL/inc/wlan_qct_tl_trace.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "330ca5bfdc8c2f96ea4f02957eb35daceb4aeeedc83e23e84392078460f7b105"
+        },
+        "drivers/staging/prima/CORE/TL/src/wlan_qct_tl.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "52e466d1222cb8335b5c81e2bbd6349bc86714ec4abcef6ecb632de9702df035"
+        },
+        "drivers/staging/prima/CORE/TL/src/wlan_qct_tl_ba.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "80dd4e9f210ffd813660b44fcb82a5ec5e8e44498213474141ac4f1006b7ee94"
+        },
+        "drivers/staging/prima/CORE/TL/src/wlan_qct_tl_hosupport.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "1dd7b15ff7ea97b742c6587d5bbfca10c120a3f2da2ccc1838e0c04848fde9ff"
+        },
+        "drivers/staging/prima/CORE/TL/src/wlan_qct_tl_hosupport.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "1544ea90708b3bf97fad61a01d671e90e6a22e199fde15bc80fb5491db97e180"
+        },
+        "drivers/staging/prima/CORE/TL/src/wlan_qct_tl_trace.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "1c6fafc0dbce5cda35f3eaba35b847f1f9161d2075316d3e0faf087d5daa8700"
+        },
+        "drivers/staging/prima/CORE/TL/src/wlan_qct_tli.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "0aa479d80be713ace79ebe3c0c7c1b99bd0ca3f527d6ecdf035cf0043f4b00ac"
+        },
+        "drivers/staging/prima/CORE/TL/src/wlan_qct_tli_ba.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a575da07c9cfbbab201eecf309f67bebfd8afbb92b1e6174f5a3609b889bc1e8"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/event_defs.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "0dfa5798c3d68da2916daf244c490a66f0c85764a38bc4710ae2c535d004f668"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/i_vos_diag_core_event.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "fdbbee0e01bb0951f94e72525e9d7e79df8141c812c223802bde8902f61237bc"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/i_vos_diag_core_log.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a3c03917040308c9e05e78ad77044e2706461df1ac18361eb1e4083107e4a273"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/i_vos_event.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "395614b5dcc2613a62c081347f782d6b68a76334f6491f1babcaa15f056b14bc"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/i_vos_list.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "436af68b6e4368b2f38e20842084f7c36726185973f4908a040d8bfb3b95673a"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/i_vos_lock.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ff63ed1a6764e839ac311ecda068da335857ca5ede9799b5f0e3085fbaa7746a"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/i_vos_packet.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f9ad99edfd708c8cec449fa07588f44eefa98a17a6c2c42fee3652ea30849c3c"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/i_vos_timer.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "c886c1483b2c545446fa72030e80025738050b9c4d0068d4845593514435e110"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/i_vos_trace.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "dd96b933567984889de9e703d06c443331ffd915858af708d9be66f5708d8634"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/i_vos_types.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a4ddda386528a08677d8b7a73b48b855ce430308fdb496ab48c550817ea720cf"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/log_codes.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "5fe50eb8f5576dcef402aeb4e3d62543fd76e75074585f05e0bcaaef60ac3bb6"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_api.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "56c789f4b15c677accbaa350a4928f5ae74c9f9e0325aedc1b80b1e07cd80c55"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_diag_core_event.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "da13e9ae6f877ee85d4854be2bc4f04be7227517bb2b51b4996f3e7efa8bf0e4"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_diag_core_log.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a6de8466bbe1fd63aec60ae0866ec1eda1dd4b653a3f5675ee9333f2822ca2d2"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_event.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f20afc2602170fe71653135128627fb94c646acddfb56daee53d904843376f06"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_getBin.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "aa41003c83cbf201db1b9b6da7d8d8a8a259e179175eeffbcc6e25a6740398ad"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_list.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "cef0de9f375da4780154a9549f55ee5f0be6ba6d865238605db5ec23df211571"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_lock.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "2076a0d435eb053e42a1eac41ac81cc0463b42c629e3af156c68b835de6eb0cc"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_memory.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "3c28d2729a8dffee6600d5939619588d067dbb025f370e9518961cbaef819023"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_mq.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d71ba4fef9a69e2bb2859ad086b74e6cdef27b88a0ffb3f6387bf507e44f20b7"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_nvitem.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "671bf2b6f37dd95fe163be7a20fef7a8ed45a202b9edcfb97b49996c715e3594"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_pack_align.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "2fbd47496fab71ce60bbf9f0a2d478597c1117cd973e7975db4162545cba4c71"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_packet.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6e1979854adeaa3c790392bdb2924b9e536e122e845a38fd5894d4d88324e21b"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_status.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "8315d26964e3d64f996dbaa073fde04970abf74efc2caa34eb2302ec9f8a3484"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_threads.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "e2d6a9341802c5fbf530c3ac87c1439fe304d19805a882105d37184b9b738a27"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_timer.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "39ea9eb10b46d01fb93a1eb947473f1ded0a05cd0e082b3f8afb37130731ea11"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_trace.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "68e1df1cd46230721d01c33060f64932b419aa023bc74e1d53e482986395168f"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_types.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "cbf764c024e110d087bf17789e3d71ba2054f1686e8493b19deaf013e3c9cb80"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/vos_utils.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "c34e1a0579d0ac0350a82a9f45ee3596cb863a9c198f04ced9a09ae278d12330"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/wlan_hdd_misc.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "bee1f47a9078012d2da84cd6f074c1e3289c75f5e71f0a185424681e2a292db0"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/wlan_nv_parser.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f5703ab847f225aee35c3f2c2965b2f33659daa7f893ac2d85f8b33746f18686"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/wlan_nv_parser_internal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ab98bf4670ca0995c049b0624f4261cd75404793f9df2e24286c171fa15e4918"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/wlan_nv_stream.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "af16db2472fad856c62e911ae952f0b0f96eefece0fcb82bfb35ab040042a253"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/wlan_nv_template_api.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "22b07147fada86695e1bc70500d6a64a3446f70bcbeee2a78d7d545ef4d6ca63"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/wlan_nv_template_builtin.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "2328aac12e1f489f07fb8154dd8ebeacf5276afcd3996244a57a807a7112147f"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/wlan_nv_template_internal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "41526bf8b29e4a11a95281b37315e0c6f5ed3bd37ed0bcc3b160458819ecbe91"
+        },
+        "drivers/staging/prima/CORE/VOSS/inc/wlan_nv_types.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a15d0d658c34365a0341477e9d81dbf189d26094a12c9f2c015513e06e34846f"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_api.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "ae683f11ccbeb97e2fe7a961c0e6bac2e548c67ec623ff1b8c0da1165a54b850"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_diag.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "349336b404bfbef92e991628135c1d3d80deefdec77e79a66622fa0ae273f545"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_event.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "ad66ad3c7d3e4d87f5a8d2f7ffa3e1fe52172f4f1cc72ea63d8abeda6852cdfa"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_getBin.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "64d94bbb0bd2ba81c99358effd5f4e75c20ca3ac30a80970c4b228efeccc50d6"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_list.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "4fb44924a2a65a058a56b5bfe78fcd7372bc9e900b98a6a05c16deaafcc0212c"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_lock.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "99d51958306225a086255dc6d900dcc33b0ca4b8d590ed1efb3a80b362122351"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_memory.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "8a4c6dcff110f439157f1efe200831005d0bdf84218ad7f70d2e6aee44374822"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_mq.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "d89854e2f5ff6f12362502732cd5a7c3dbc64c2f4db4775086689671d015c53d"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_nvitem.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "45c3115fdc621127f64f577ed3115e1785a07d6f270a9ceb76ff5f0df6c02706"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_packet.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "9d39473483e50aa26c93929eba8173c3cb1dcb15ab0e9aa7c03a754dee7c6376"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_sched.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "afe655a2423300098a488f3b6c55760d28505b213328ba92a13f8248536a486b"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_sched.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "2ce209aea6cfcb20cd721e250bca0bf2a318bf71220b57be6ff7dcab4630b1fb"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_threads.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "424549c665f3e4a10e0857f137e35a346306001cab09483703c57344ffe44bb3"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_timer.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "07942a3b73802d53929775fbc3f5b75625a7c685c0460326f42817b9d4168217"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_trace.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "e1dbbee29aec6c1f1731c692d4dd8b97935bc8c17cdc0bce8d42c08d88665f17"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_types.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "cdcd0823be396a3cddf08de3c4a793b3649c94d29af5fff62fc3368d598beddf"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/vos_utils.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "589dad63845ffc7ca8c0044f1e3a86482d951f0ba012cd2dfc6a5579003929f7"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/wlan_nv_parser.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "36136b8a0fb6000ab27df3022c8518e95068bd2cd3fe668374546c5f3949d519"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/wlan_nv_stream_read.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "4da4bd932b8ae7e317811438e2dedcc60404d2dbd5e19dc3ebfc8470f3b91f24"
+        },
+        "drivers/staging/prima/CORE/VOSS/src/wlan_nv_template_builtin.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "b0d53cfabcb7407339e4522bcfc7718730173f08080ff588ca9f7abc95341c07"
+        },
+        "drivers/staging/prima/CORE/WDA/inc/legacy/halMsgApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "0b63f6bd7b9d41d02611a01e9a092e13875b3287662cf65ecf9e0aa1b458f926"
+        },
+        "drivers/staging/prima/CORE/WDA/inc/legacy/halTypes.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "85631c4a247a1ccfe84c50d74fb39df0407b5a9ef0c7ccfd502f8336f3d2f428"
+        },
+        "drivers/staging/prima/CORE/WDA/inc/legacy/palTypes.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "16ebe0ec7908e5138117ba9fdec7756b59f496fb2bfb4a2e212fa712cd3acefb"
+        },
+        "drivers/staging/prima/CORE/WDA/inc/legacy/wlan_qct_hal.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "b89934691396d7d83d4910b336c0b7e28ac114bf19a8658755cb8428779ec8e3"
+        },
+        "drivers/staging/prima/CORE/WDA/inc/wlan_qct_wda.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "285606b1c09767f16315a59f10d08804e608b365ff13eae89df2c137863bb6a7"
+        },
+        "drivers/staging/prima/CORE/WDA/inc/wlan_qct_wda_msg.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "5ae3cb4412f7fc3602871a4625099413c46f366bc2908a09fb18afc4353b3473"
+        },
+        "drivers/staging/prima/CORE/WDA/src/wlan_nv.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "11eb82273388fc9839f7874a630625cac3567976ed87f6ef0928cf65c6f91296"
+        },
+        "drivers/staging/prima/CORE/WDA/src/wlan_qct_wda.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "8477a839833bc00d30a3c6943ec7bfb6d5c19c932d56bb62d803692ffdffdf0f"
+        },
+        "drivers/staging/prima/CORE/WDA/src/wlan_qct_wda_debug.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "60c662368b389e0e864336a4447af7e5cfeabe3caf2a840f8166b22dd851f0bd"
+        },
+        "drivers/staging/prima/CORE/WDA/src/wlan_qct_wda_debug.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ad01139cd4356f836c54e104ac825e833d5f44acfa6fb8d768d7fbf2940026e9"
+        },
+        "drivers/staging/prima/CORE/WDA/src/wlan_qct_wda_ds.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "1d4a81f26e154343cf4a7c95cd2fde3de7d3e259fa7e788003b38f6f2d1e0858"
+        },
+        "drivers/staging/prima/CORE/WDA/src/wlan_qct_wda_legacy.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "3f9afbc28dba654d02590d514455545e8778fab32d58785cecdd339abee5df93"
+        },
+        "drivers/staging/prima/CORE/WDI/CP/inc/qwlanfw_defs.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "2956701afaeea9a2887213e83863fe14a232ace2469c598d4410588228713124"
+        },
+        "drivers/staging/prima/CORE/WDI/CP/inc/wlan_qct_wdi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "030a23b8c7461b54528263842636a9a77aa31c430e640ec1f071728b0c0b7ca1"
+        },
+        "drivers/staging/prima/CORE/WDI/CP/inc/wlan_qct_wdi_bd.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "391e098f59808b2180908fc3fbf1883e797bc928f335e8dbcc1da65b3f0c6e39"
+        },
+        "drivers/staging/prima/CORE/WDI/CP/inc/wlan_qct_wdi_cfg.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "62b601dab56edbe16973fbcee027055b85e84dae769bff13a8234a71d979f7fd"
+        },
+        "drivers/staging/prima/CORE/WDI/CP/inc/wlan_qct_wdi_dp.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d7c46fc986011ffad69894f41c7e98c7c619ece68ab15f3ef8624226ddf7f335"
+        },
+        "drivers/staging/prima/CORE/WDI/CP/inc/wlan_qct_wdi_i.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7cc4a05041b487ca024fc9c5757841cd9470b14521a72b0dde86974bf455957d"
+        },
+        "drivers/staging/prima/CORE/WDI/CP/inc/wlan_qct_wdi_sta.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "c9ef11358a03fad03b04120d68f6e05c53c52434ae095c73884236345132f4b4"
+        },
+        "drivers/staging/prima/CORE/WDI/CP/src/wlan_qct_wdi.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "97eeae13588064d53ddaedb3bf80505285689b3500ee0164047ff19b351c5e49"
+        },
+        "drivers/staging/prima/CORE/WDI/CP/src/wlan_qct_wdi_dp.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "743189d3907f6523e44e25d4df1a042c3d8a669796beb8ef54696fb00490cbd9"
+        },
+        "drivers/staging/prima/CORE/WDI/CP/src/wlan_qct_wdi_sta.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "8dd65d541612f30512142fa9119c57465162e7227ff569c7e98e3df72d165aeb"
+        },
+        "drivers/staging/prima/CORE/WDI/DP/inc/wlan_qct_wdi_ds.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "3f71b48c507d43de938a6282ce4e64fabe1ff8c0c9b0cc2ae2f8eb79fdfd4014"
+        },
+        "drivers/staging/prima/CORE/WDI/DP/inc/wlan_qct_wdi_ds_i.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d2733588e343c5d573b5b01564723196aed998705cf2405e0b628133a660b4e0"
+        },
+        "drivers/staging/prima/CORE/WDI/DP/src/wlan_qct_wdi_bd.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "c0e2e39cda6ad41ab52090aae4fdc93ee84c68060d313c73d62513818301de15"
+        },
+        "drivers/staging/prima/CORE/WDI/DP/src/wlan_qct_wdi_ds.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "b3c7bd0488ac504925d129a103caf5cca59ace8844bd10c4afdde9fff16c9e0a"
+        },
+        "drivers/staging/prima/CORE/WDI/TRP/CTS/inc/wlan_qct_wdi_cts.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ded0f540811540b00e9b962bd8373e26d0c128dc9db9dfae7106f20b0f5b9ca9"
+        },
+        "drivers/staging/prima/CORE/WDI/TRP/CTS/src/wlan_qct_wdi_cts.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "e4ed1fed82c16fd5f7426af8a08a118e0e9eaf9f072fedeb752a70d8651a791d"
+        },
+        "drivers/staging/prima/CORE/WDI/TRP/DTS/inc/wlan_qct_wdi_dts.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7f9269ec3033b08bf87c005442d591169a6acb0ba5674a66236bf7bdb7a72b17"
+        },
+        "drivers/staging/prima/CORE/WDI/TRP/DTS/src/wlan_qct_wdi_dts.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "6b41e62917a2fd33a546f61340dc6595f671d14b0c83aed48bd5443a93937012"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_os_list.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "941474d0d2caaa4db15bfa14005d0e68c12aa202e5c6c58f8d740816d0f24877"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_os_status.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "6e653e2f397029ecb541470605a801b7d9e3705883ea3e800654d4af2bda08db"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_os_sync.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ad782f32a66c38ad24207172ea4a36ec735da75e2d4c578ec3b998ea50612ac3"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_os_timer.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "aa77c90ef44f3a8e68061accadedabfd3eb0cdb4b5828e390012e8e24bbc9dc8"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_os_trace.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "1366348a31b93bb352768c3b20deaf6cf8283774e86188123a6fe77aef241514"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_os_type.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d8271f8c813783f84b70d6d65fb7a4eac2922da5544b5fe7b916661f1049c6d7"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pack_align.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ad57f8b6be09e21134692ec0e93c46602339e5a33f290684f339294abd2bd484"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pal_api.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "de8c08c8c5a024241aa52f5a6b3a1571ab25832ea26db6a6c363250b73b48ec9"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pal_device.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "604e14a549e22b4992067adbe854512a4287c9ad5811827f6a6cc109d4d783b9"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pal_list.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "0ea394ebce171f87aa349d0650b2b189a71f2c516775815fecddc27cd0758e5c"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pal_msg.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "a148abd43fb821bd20aea603fcb90fc1a87f905bef145aea40d7bb92fef648d3"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pal_packet.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "451296ea82b79d7e7ca20dacfb600392b9207dc6ae8bb7888c528263aea53819"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pal_status.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "342836334f2b6abb82a4db7929dd3e7bde9bfd27226eea5c92ec39b0c57c06b2"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pal_sync.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "b1bc0b55c41f6aeb644dc27b41bf142334edaa166500167b29ccf0ce43c992f3"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pal_timer.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "c2c9b2529ae0e9ff0bc322b13112ac1d679e0d6b51ac8902314000533ccf4c63"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pal_trace.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "f1ce8734ebf469a5ae58c7bfbb94146432c6a92732ad8907fe4a79c609c1ab76"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/inc/wlan_qct_pal_type.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "40103bc5ddc3fdcf170bd202529508369df69a855870b81f2637da030c6531a9"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/src/wlan_qct_pal_api.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "dcb0396b1215bbaef7aa1d42237eb60259f22b30d7fc903936f4aa70b2976857"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/src/wlan_qct_pal_device.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "f2a58199b314937bfa87ce86629f2106ef3f0411ebf7fe3242515864ae35ff2d"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/src/wlan_qct_pal_msg.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "eac96c1271985c001f548498e0a96e7a0d8f49d33a20110b143873189617dcfa"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/src/wlan_qct_pal_packet.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "c0d5004f87cd1cd43089d2292ddb6bb605feef8399373651483fae5e3d1d22ea"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/src/wlan_qct_pal_sync.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "1bc8ecf678330d9c7fa884bf5af59932df582a77787291910b375e13b51e120d"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/src/wlan_qct_pal_timer.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "ef9fc4e1c562cf4a5df31d6399a48c66829915616fa75687f27e8c0f991bb867"
+        },
+        "drivers/staging/prima/CORE/WDI/WPAL/src/wlan_qct_pal_trace.c": {
+          "before": null,
+          "executable": false,
+          "sha256": "3577a2107b9faf20633015ade8a195d02d3bd2bab7f29fdb5f93602caaeac201"
+        },
+        "drivers/staging/prima/Kbuild": {
+          "before": null,
+          "executable": false,
+          "sha256": "51919a196a75871da2ac90fc2aae4e11d23a9aa252fd18ae57d3f634fd0c04ea"
+        },
+        "drivers/staging/prima/Kconfig": {
+          "before": null,
+          "executable": false,
+          "sha256": "0cc34ee001f747fc16f6cb6e40aa0113999a58edd778688bb3ca7018942f0a80"
+        },
+        "drivers/staging/prima/Makefile": {
+          "before": null,
+          "executable": false,
+          "sha256": "c9d5630a2034757cb409e45418f8f67935a3d5bdc3db7fba8876f31546604f87"
+        },
+        "drivers/staging/prima/riva/inc/halCompiler.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "3a26baacf4feb73ee047f7e15335b01da4782ad72ccdac7a6d7d319ef0d6630a"
+        },
+        "drivers/staging/prima/riva/inc/halLegacyPalTypes.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "4de429183d271242a6003bb1e79da1dae515d70f9e73449178514fd7b8b39dba"
+        },
+        "drivers/staging/prima/riva/inc/pttFrameGen.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "b7e8a33865cd682b3b9920f530d8b6e92b1effb13f7ad722728155894913daf0"
+        },
+        "drivers/staging/prima/riva/inc/pttModule.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "bbbdc50c564bc8912d8e07264e8e4d1253581783055316851f314465ac6341c4"
+        },
+        "drivers/staging/prima/riva/inc/pttMsgApi.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ae0c31f246d8f6ae19aec5b82b3c5fd49eb9ef75f6a160bb9ecc7bcdeaf6e1c9"
+        },
+        "drivers/staging/prima/riva/inc/wlan_hal_cfg.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "33f03e206200f652915c760d1e270b010911db1e148f0285c3007daba60747c7"
+        },
+        "drivers/staging/prima/riva/inc/wlan_hal_msg.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "3dca9614d82f8accca638d3aad6820019ad0c6c94e4a2208418534195ab61284"
+        },
+        "drivers/staging/prima/riva/inc/wlan_nv.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7f8ac8217fbf5d7356470872d404fa255ceb48b4a23043348f6613b69feca306"
+        },
+        "drivers/staging/prima/riva/inc/wlan_nv2.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "c5c0246e5262398608b97b457196cef7440d9883c3f2f4332364d8b030a40e22"
+        },
+        "drivers/staging/prima/riva/inc/wlan_phy.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "d558e85eee7a7ea71db296689568375768ba43a496ec5a34a85039a1643c9719"
+        },
+        "drivers/staging/prima/riva/inc/wlan_qct_dev_defs.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ddd7021acc6a57802d3e13b08cca8136f4adf2c3d6d7a500e932df535176f5e7"
+        },
+        "drivers/staging/prima/riva/inc/wlan_status_code.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "8bdeaafde2783c5cb1a68314000a9ba4b89f0904c8fe7eba1d6967b4fdadf5c2"
+        },
+        "drivers/video/msm/mdss/mdss_fb.c": {
+          "before": "96da88185630ff31d97a95722ba3b7cece6dc70f7049b6d9a13695f151709644",
+          "executable": false,
+          "sha256": "5b7589b1efd8a76ae11935dedf5596d1d2ea74fc568f9598046c5858facf0a91"
+        },
+        "fs/exec.c": {
+          "before": "187e292443d1757705f595c00cb6dea89f6e9018bcad2cfab675cfac4a270e19",
+          "executable": false,
+          "sha256": "529320c62d46e0e34393a5bcce39a71bfc93a41aa9d50fa92d610e568894cf70"
+        },
+        "fs/fcntl.c": {
+          "before": "3c4d19c8c8408884dd2046e44dffaf76e17c43cb39dc71f1c9612324b0fbbbb4",
+          "executable": false,
+          "sha256": "27ee96a4f01f22feab93a84c6a9a36857cd255c0cbd5f4a4ca438658ef0625bd"
+        },
+        "fs/inode.c": {
+          "before": "2f9002180fafca3d202ba625b0dbebd737038af9cd21b2d6e2c9c64f226e2ccd",
+          "executable": false,
+          "sha256": "d5ec49d125d98704795469c846c53edf1968e7365f3fa786fdb6654dae92f22a"
+        },
+        "fs/proc/array.c": {
+          "before": "db8fcd9bfbd2f2a7e8f8c28366f4d13b3465a917c08b3f988974f12cc80971bd",
+          "executable": false,
+          "sha256": "1ac8895568636a519207265abc5643662a918be32b48f1ffe3c95caf861c2ec5"
+        },
+        "fs/proc/task_mmu.c": {
+          "before": "5112a6d45f098ee0871ec1d4c35469e3c991606e3a304c1f84bb835d78b444fe",
+          "executable": false,
+          "sha256": "798d216fa6ef612f5f5e4d9062b5967254c8ccf52c496b361cb04feb45bbb3cd"
+        },
+        "fs/timerfd.c": {
+          "before": "bfb66f04ccd87c26bdb84c9120241eb7ba4b21237b7958df967e4f66f35a6056",
+          "executable": false,
+          "sha256": "03368f4517f57b196c85b5916c4745ef628036fb2a96a1c62b60a2e232dc86a0"
+        },
+        "include/linux/capability.h": {
+          "before": "99a4a87b6d7598a9d37329ca7e3bc24cf873580eb672c0e9942c715f6523e5ca",
+          "executable": false,
+          "sha256": "ae5262d0d2f8894357605e15036d5923a1871388bd567c1b88058668181f33cd"
+        },
+        "include/linux/cred.h": {
+          "before": "289a68870c1308bc0ad0af3c0a9aaa214010dabba244a2189531480b4ae1fff1",
+          "executable": false,
+          "sha256": "83742ac397169819f74f42282d7d009e26e148365ce2a08809e9f5d9c20956e9"
+        },
+        "include/linux/fs.h": {
+          "before": "b27caf37b308619325089f4058a9e4cc8a0966543245ace488252b13ac021db9",
+          "executable": false,
+          "sha256": "f6220f92f3f21a28086a3c292a0591af83421e7f66da39434f66d6da020f8185"
+        },
+        "include/linux/iommu.h": {
+          "before": "1856891f42fab6d331eb392414304d312d24bd801b31d0c1e6f3ed639ebaf003",
+          "executable": false,
+          "sha256": "20de8466580f23b95e428f2d9ed972b379f37a171d18d127f42887f749a39a29"
+        },
+        "include/linux/lsm_audit.h": {
+          "before": "91544e4c24e20f5e34ba2d0ef082b19f7a3177ba4e9c654278a2a597f46808f2",
+          "executable": false,
+          "sha256": "d30fd3f8a4353770b8cce8ee5d621cfb43b7fa629b9b4ada010a310fc90c9488"
+        },
+        "include/linux/mm.h": {
+          "before": "f06d60df066671f3839b78b8a2b85041efe1de5a80304a95fb67fd436cb71cbe",
+          "executable": false,
+          "sha256": "83716714d016f93a2f615ae3222c9047800cfa3817b9ffaff6c00653d9238550"
+        },
+        "include/linux/mm_types.h": {
+          "before": "64101e136a9c684a851ded0ba1ea655cfb1b29f917d3675a919c100aff990a16",
+          "executable": false,
+          "sha256": "051d674b06d4d992005ed33c1845eaea29f166f785e4a2533bab39ad0d7960c3"
+        },
+        "include/linux/msm_adreno_devfreq.h": {
+          "before": "61d4cad193766d3a08944684ecd4fca115d801868509d1122c69819ba6e2ffcb",
+          "executable": false,
+          "sha256": "4cedcd6747fc1f81e5c193016cd1fb1e4dfd39a065decc2e8696eddc23daee14"
+        },
+        "include/linux/msm_kgsl.h": {
+          "before": "467b3aa25de8c4d59d4b7c19e53abebc096fe410f6871f836312923fd28f7c51",
+          "executable": false,
+          "sha256": "067f2b7742970137e22e50198e2da316e32bc878401e597bb5d9b0c0230fba00"
+        },
+        "include/linux/oneshot_sync.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "dd314603b607d46508448544489961962d53848371c887504d45405e2c42d787"
+        },
+        "include/linux/random.h": {
+          "before": "67980725a5ef40acd2e250e988ebe7c553e38d4c6af0263698da2b19b9e59b7c",
+          "executable": false,
+          "sha256": "36fea838be30e97a44d121da2c39b3b664d19dde5850a4ef53eba19204db29ba"
+        },
+        "include/linux/sched.h": {
+          "before": "a067d1f94d96da890804b75b598f067336943df364200f785d71a99865a9dbdd",
+          "executable": false,
+          "sha256": "6ddc63e7b2d1e65d8ee32c8da88543db0fe65bc7ade1d95b9027704bdcf01833"
+        },
+        "include/linux/seccomp.h": {
+          "before": "560b40cc8cd7ca5c2b03b5508ef8a833f5d583f326f02ad41ab99ea2841fa36c",
+          "executable": false,
+          "sha256": "aade825e56cb320807d2eb29120a77d66e4313ffcb3c3550ffc9815a5fb6f90e"
+        },
+        "include/linux/shmem_fs.h": {
+          "before": "ef4cd38a6c77c001f898e2605df26d0790fada449d895ee7aa86f58aa316c8c1",
+          "executable": false,
+          "sha256": "16a8b667f1492d8b682da4f85b1435bcd8555f2e7f1ba96dbeb14bd0fc31953e"
+        },
+        "include/linux/string.h": {
+          "before": "a559534acb593c92981a5dbf8c43137d18a033e1c96fc5c3699ee9ceb219d564",
+          "executable": false,
+          "sha256": "c77f54ba63763f5b3acff09e0dd1f5905e20930318bf2974914c63735d3d5859"
+        },
+        "include/linux/sync.h": {
+          "before": "40764f306965b2db89091ae2c07e1324ddfc0ea51739d2e0b8b402592a5c8ab1",
+          "executable": false,
+          "sha256": "a940f1457e05a2036bbeb8b4190b6c5062ebcb7e6f38bc37a699e77f54e65c6b"
+        },
+        "include/linux/syscalls.h": {
+          "before": "a722a964bab4adfd1b82b44f38f1550c3710bb474f2f21306237b9d8d41307a5",
+          "executable": false,
+          "sha256": "1f273c8e7ea2da2fcbf8488baff3aacd2261a466246515192fe0c2b9cd682001"
+        },
+        "include/linux/wcnss_wlan.h": {
+          "before": "4fb9c28a9f43e5a8aa8b67d383975d27844702cdb3b42eb6f170a0e93c4ca191",
+          "executable": false,
+          "sha256": "21a7e210549323d09b74d960f986f2876a2c0cca8fffa19e66915551291ceefb"
+        },
+        "include/media/msm_cam_sensor.h": {
+          "before": "5396f5fb7da73c211a2e0853ead1f99252ee937d38a2d1fadcf07084ec2d751e",
+          "executable": false,
+          "sha256": "2f7e841b382b8a16cb9931c3f4ec88644b9b988f13b05d5f820fd2680099bf95"
+        },
+        "include/media/msmb_camera.h": {
+          "before": "5a209b95ed3edb41b5bc64aa34654f1ad556dcc35f5a9bba5a89986fa33ec652",
+          "executable": false,
+          "sha256": "461c485ae3b896af8b3b77c408e6dd6591dd92b47e901850e3a9142e70bbe169"
+        },
+        "include/media/msmb_isp.h": {
+          "before": "74bb767d05b4817142938322dd1069fbc9ef56dd8be7374a81d0efccb1712959",
+          "executable": false,
+          "sha256": "584f8e6f6317695638717d678928a262c0e512b3e7cdac76e758939f74b438ce"
+        },
+        "include/net/cfg80211.h": {
+          "before": "93b94aefe97dda393ba3778364a1d190011df9ab4ee20e8fc73a93a9a1dec15a",
+          "executable": false,
+          "sha256": "9e61ad4dc42bd6edd8ada6587a89646936d5923c59b1b3c5e5ad5c945f69426f"
+        },
+        "include/soc/qcom/devfreq_devbw.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "ab46c9d0755c3e224d7ea2fe1bcffcc66f6a4b0667a688dbd28e2b763dc001c6"
+        },
+        "include/uapi/linux/fcntl.h": {
+          "before": "6ad4507685f82e64f255b4603388b4a7f7f9cea8c3bc1aae4ce2049d097cb88d",
+          "executable": false,
+          "sha256": "6e07aef6ba592b86fb8d6129470aa43f3afe3911c788eb2d05805e9051224c4e"
+        },
+        "include/uapi/linux/memfd.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "7723dd0bcb93d450d08eb99a550c46e91182f813127acb9aa04d3040b6573287"
+        },
+        "include/uapi/linux/msm_kgsl.h": {
+          "before": "36fbf4d4552d5ad6ffbb54958e0da0b7c83f1beb8bc2dc8c0a37575269c5944e",
+          "executable": false,
+          "sha256": "16bdffb8443f35f39db646ca5af966622509b3f644b945bb99372b4d67abc5fc"
+        },
+        "include/uapi/linux/oneshot_sync.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "107b1ae43d6c5fc76d6fcfb8bfe5d7add8fec7f8ce806f0e83b58ab15be2df95"
+        },
+        "include/uapi/linux/prctl.h": {
+          "before": "21059b70fec65b4f93f4add5f856f916081434d838be107c416c74d50c6e40c8",
+          "executable": false,
+          "sha256": "339cdc62ca0aa3498947444c9662d6ac4441abc4ad981b38fe98a59b5193fa90"
+        },
+        "include/uapi/linux/random.h": {
+          "before": "ccc1ebf60c8df70cfa44f09f3af30946ec98171a029277e54103dd01224f42b0",
+          "executable": false,
+          "sha256": "f4d1fcdc832737521476b026038b5b59f679b71764f4e48cadba1baf2e1f0182"
+        },
+        "include/uapi/linux/seccomp.h": {
+          "before": "08a7061e7b102b2819f560c18260290f54eee2d90221a82ddc653af1ba7129d6",
+          "executable": false,
+          "sha256": "056c8b349fa4c5b9fc3645809b0b3d968c94ba2f503ead30174346978a3df025"
+        },
+        "include/uapi/linux/sock_diag.h": {
+          "before": "3f81658376b61ab2c0a247fe095489654161a60d051caf9bd77c6f7804be8a1c",
+          "executable": false,
+          "sha256": "b58e1d4ddb5f90ab8a49adf48dba142475363fe91fd1439d959e0f7de7382eae"
+        },
+        "kernel/fork.c": {
+          "before": "2af454eeb760a84c37921ed0e6aab2384c8609a0f6d68fe1855496eb965aa557",
+          "executable": false,
+          "sha256": "f228281de47220ba4063d0bb48e8dfc68a05448a40927013ded60631f8fc7869"
+        },
+        "kernel/seccomp.c": {
+          "before": "dcd7c98159cfe3e31cd86d7cbe7d90275714fc3ca5a1604884ae867e3c26446d",
+          "executable": false,
+          "sha256": "266dba44fd95dceb6baa057c0aca0d3c06e80f1484b41786ecd4e3970e91a002"
+        },
+        "kernel/sys.c": {
+          "before": "4753e01829d75ad1c1bd17c2cc071bf0ba7627a08a0347710bec45220d05d79b",
+          "executable": false,
+          "sha256": "c30b40c0c15de6ffef56e143ba46025faf507930130535129c79246c3f32bc7a"
+        },
+        "kernel/sys_ni.c": {
+          "before": "350e4867b747c43278393896baca32f961362a83fe86150afa0a1f800f997b92",
+          "executable": false,
+          "sha256": "924381756bac45aaaca108a241b87442d93c7ed5ddb59f6ab6631621e3423fd6"
+        },
+        "kernel/sysctl.c": {
+          "before": "b26b38ae0aa07531e445db3cafc55e5491b05509e9fa021f731ffddac5ee2a8e",
+          "executable": false,
+          "sha256": "19f98b83a6a1f536355d30b9e2125f28e1c43d85c2edca2a5686a7d5ca6ee73a"
+        },
+        "lib/random32.c": {
+          "before": "d9a08b8a37b02acb8109362f90f53ccf4a641ebbae8a00bea245851839ce1943",
+          "executable": false,
+          "sha256": "6fd04670694b26f73906996b9c70aed21aba3f018266c0e7fde704fb556ecef1"
+        },
+        "lib/string.c": {
+          "before": "7943b67d43a20981aacdaa3eb949070fc6665f03ac4c740a2f782c0248228613",
+          "executable": false,
+          "sha256": "6ec2bbf64c54c23c387dac2dd211a422a5eab14286e95c938525d7f9a3e1ae42"
+        },
+        "mm/madvise.c": {
+          "before": "920153137ab19741108eae0ce53e98aadb11fed2fac6ac32383f2197c696bcfb",
+          "executable": false,
+          "sha256": "ce4c97578c065fbd644907c2f81943487b8d8aaf4576d6ef5d3022403237abb4"
+        },
+        "mm/mempolicy.c": {
+          "before": "76aa48d8efb5f26158171aa8c1acfca206225d0196c2e248fde2c4f960c78e2d",
+          "executable": false,
+          "sha256": "6e47cd211c802a52fdcbace9f69c44e28a081e97d424797482b2bafdd81d12db"
+        },
+        "mm/mlock.c": {
+          "before": "86b9462d1b9e929e5279a77400b6150a4f6d8104147c776eb8cead3ea2c28e4a",
+          "executable": false,
+          "sha256": "6953156749c1b39d4ff3394c274eeafc510a8180f10fe6bd4afa8cefff22e025"
+        },
+        "mm/mmap.c": {
+          "before": "06e6e815ea0e1ac51ddfdab02f609e765064db047d1814ab575393bf1e0c28dc",
+          "executable": false,
+          "sha256": "b594859d9bdeb13c109e4ea8e996b81d12adaca6a0cbda43093f20df3ff40457"
+        },
+        "mm/mprotect.c": {
+          "before": "a0c76ee63ef3555f81fbbb7d65463f6e68585c2219ccebcac750c1e055a97a1a",
+          "executable": false,
+          "sha256": "8dbe65fa66e0de0a78bf607c371c92db1601fabd533724f7c823cdea590f31f1"
+        },
+        "mm/shmem.c": {
+          "before": "a4446b33ff9690bb0e7fdfb1857081cca6b8ce3467293e26b6b7114a7e3fd30f",
+          "executable": false,
+          "sha256": "e4837ba71f7cae296ebe955f5dcefec8b43eacb7a9374e15d79a7697e11d96e8"
+        },
+        "net/wireless/reg.c": {
+          "before": "28d360021844330fa1fe92af803cf5aabad008303361c1f96e9e29b32e94bb04",
+          "executable": false,
+          "sha256": "61f4467ee342d06a98dae5a7b928a03ece83cda3c48a78349b289302a0cf7b18"
+        },
+        "security/apparmor/domain.c": {
+          "before": "d9c726db5729ed6c19100ea643c317def980fa273900757e679f47564fa3ce9e",
+          "executable": false,
+          "sha256": "61087bd5bc0a1554f2efd18e1e959bbe24e98f62cd12c8e3b7727261e9b52d57"
+        },
+        "security/commoncap.c": {
+          "before": "20c35b2cd2a9dd3e58bdc27c078c601f32d3d1d6556cb22b96cb789bc11529aa",
+          "executable": false,
+          "sha256": "fb8d0742e37e4ff869abd0beed588d2a40db0c49b501b667c4f9cdaa6ae7d842"
+        },
+        "security/lsm_audit.c": {
+          "before": "6cd1e0ae06dfcb673833b50a931a751ac91c2157369eddf9b190c60bb168c8b6",
+          "executable": false,
+          "sha256": "28d78c8312bbae1220692facbb7db9f1814eb475e8f90cd7771bc301c356ed21"
+        },
+        "security/selinux/avc.c": {
+          "before": "ba5eeeb055e4da16c2be4b0517a34f9843d8226ee5ee11b95128c91122143320",
+          "executable": false,
+          "sha256": "14e3816ebeff184317818557b58f1f28117407d3bb579745b47b8658d7d8c0a3"
+        },
+        "security/selinux/hooks.c": {
+          "before": "0bf48064d84a2ef8dd1fceaf6cee985f4e76b869a6e4e81e899528ffbf8a8e0f",
+          "executable": false,
+          "sha256": "b71fcb0a5bec904ff3bdc18a5f075d0ab8735b957d6b1824432185b18ab90959"
+        },
+        "security/selinux/include/avc.h": {
+          "before": "ca494ed05764b5b752ccdd89436267b178357f7065dccc3550d8f2f96fc11fab",
+          "executable": false,
+          "sha256": "dc6db3ba38322aaddb0cc4f5f10c3c4bd848e6874f8f5ffca2fce56b06a3f560"
+        },
+        "security/selinux/include/netif.h": {
+          "before": "6c91bf7230d5ab0a7c01c0565635d32c649e1add332f3528e13eef0ace6e953c",
+          "executable": false,
+          "sha256": "917630071836575d90e7ec5eaaeaad83a2585abcef26eadc5be1f1b46f9157d6"
+        },
+        "security/selinux/include/netnode.h": {
+          "before": "999cc75597d66433f81a93f6eb459148a3f622596a1f18fecfe4c7091df91005",
+          "executable": false,
+          "sha256": "9915024fccd205f5b5af30464d515fa6eca8053b28c5783ce0a6249b01a43ef2"
+        },
+        "security/selinux/include/netport.h": {
+          "before": "4cc48400796a60b75878470ef763c80f84c607fff07caab1785d2b248ab85613",
+          "executable": false,
+          "sha256": "baac8bf7f88d2718c6c282b654ae642f3a1035497ad56533d13039e65ab07a2d"
+        },
+        "security/selinux/include/objsec.h": {
+          "before": "854eb00c7bc26966135066e6775a5224577f5a8b49d0699d86efa15260d673cf",
+          "executable": false,
+          "sha256": "b7696ab2ae86c04db0772c3f6ce7d7c85f52ff34b071510af9fc03c5d1c47db0"
+        },
+        "security/selinux/include/security.h": {
+          "before": "8194e5f6f4fbdaf027434825a74878899246ac4b6d6121b9e3944ff90205acc2",
+          "executable": false,
+          "sha256": "c6df864b487f68c6e6af8da2eaf9d2c63d183f10d9e5ad76efca1204b41f1662"
+        },
+        "security/selinux/netif.c": {
+          "before": "ebfe39afd955781f4fc4be95490d26e28fdbc2e98447abf241d07c344b0306df",
+          "executable": false,
+          "sha256": "54d0aaf19bab104aa53e901dd774276a432cd72af667d610eb6bb9817a4d6b06"
+        },
+        "security/selinux/netlabel.c": {
+          "before": "84e5f94051a469e2d5892d077f2331e9a0159cd095d54dc5e901f7610ac7d4d5",
+          "executable": false,
+          "sha256": "87d56c3a1076fadf688e3efedab4b9ad3a7fa63b745d14ecc7198c8b969a66cd"
+        },
+        "security/selinux/netlink.c": {
+          "before": "bf90760ed79321bbdda2da1e184751d3b8155acf17d5edd10f337cf221605a13",
+          "executable": false,
+          "sha256": "8b696b2540e0c63e157fdc783af626212f4068fc9cfa418aef7be5e5e209251f"
+        },
+        "security/selinux/netnode.c": {
+          "before": "a7a6d3c61f93080780be1ac8e8444ab5c962affdd4348a6340429f80bf88fd69",
+          "executable": false,
+          "sha256": "814dbc5d5da0b00804899596d7c639e7a0a347581c08bbea031a38b9c5cc25a0"
+        },
+        "security/selinux/netport.c": {
+          "before": "1d93653bdf6c25aee2e9ab6948d6677f247f213aa8dd6e86819f443f2f90d18e",
+          "executable": false,
+          "sha256": "a4fd33053f8dfd58e63e46ae24959945310f78eace59ad07d6110e564fe28a43"
+        },
+        "security/selinux/nlmsgtab.c": {
+          "before": "7ad8296dc5c32c2dec9c1b46f7e1d4bef942b81b3f5c8771c9d7812314a9aa90",
+          "executable": false,
+          "sha256": "61785a52414772374651a82f792cc4186768448a5486b6978abf5db8e718248d"
+        },
+        "security/selinux/selinuxfs.c": {
+          "before": "29fc9cc4e800bfcde0beb4e53045ea82f694db5f91e662accb5ba1a7e661da32",
+          "executable": false,
+          "sha256": "7a7838a67f442f737b7a0908ee16871b72ea28b667f8f4c39550d1e89a0eee62"
+        },
+        "security/selinux/ss/avtab.c": {
+          "before": "39b4e4cd2478d761425acee936acd22d7d4dcdeedaf2d513931c28bfb3cc2356",
+          "executable": false,
+          "sha256": "d9efd62a4eca2a1ffebf34a44524707d483f895801305de1c283c54a3e6b7717"
+        },
+        "security/selinux/ss/avtab.h": {
+          "before": "8fa7efec3a5c5ca9ef779ddb7dc3a68ca2f67fc766deb02997a1f07443910ffc",
+          "executable": false,
+          "sha256": "cb3e1e323ff4069ee54b0dcf420f2c048b346b6fcfa708fe5321162652a0ba93"
+        },
+        "security/selinux/ss/conditional.c": {
+          "before": "2297cfde66e6e21621f7bcc22427f8b6ea8cfc45f75b42514c2a23db9933f062",
+          "executable": false,
+          "sha256": "c4daeb2386658aa8a75f6d9f60e8db9f6a791f2d6e0479e72325a5c30ebf4717"
+        },
+        "security/selinux/ss/conditional.h": {
+          "before": "4af3aa7946fbd3950fcb1ec3095d0a816ab39b070deff8538032c5f0ffa80775",
+          "executable": false,
+          "sha256": "d65f2702b57400e82112464be7958252a1289a3b4819aa98ea461c3bac0ef90b"
+        },
+        "security/selinux/ss/constraint.h": {
+          "before": "c9a7b467c0dc4013cd2d5316e34a366c7d94ddcdd87a1956528d61d291da3d32",
+          "executable": false,
+          "sha256": "6a037d5afe62f0de9ade9618e040e484eaf1447954a89762d52e776578107629"
+        },
+        "security/selinux/ss/policydb.c": {
+          "before": "0ee64f4ced26981cbbc99ab7eb0f06a75d6f2a61e194b2c5270a4d431ba1f97c",
+          "executable": false,
+          "sha256": "0cd84c57006cd89dbffa3884812954c072e29c11f579122872c2f343ba9d6a03"
+        },
+        "security/selinux/ss/policydb.h": {
+          "before": "3f86adab513d4efe912749aadc8e556ff26045659ac98e505d975d6866078c25",
+          "executable": false,
+          "sha256": "2b38352d16ddbb039b58efd17bb1266e92e6f9c15c37e57b9b43f4c460ee28bd"
+        },
+        "security/selinux/ss/services.c": {
+          "before": "76038e3b775328dd7bceb417b391652750a80dbb5ebeb4d3b4a734c150308539",
+          "executable": false,
+          "sha256": "7c831a8003358e1cda5a8fc31f0675aada87fe7dba6ef6d4ebd9f3930524f694"
+        },
+        "security/selinux/ss/services.h": {
+          "before": "bd8be7959a677795e10c0a294432279969cd566d39a7a6c83c3f2ef1ba50fc58",
+          "executable": false,
+          "sha256": "42a8c583cf5e77108e52786112a1708d5879cd9c9060e20a5e8046ab1a1ca537"
+        }
+      },
+      "path": "common",
+      "result_count": 46328
+    },
+    "variants/hw1": {
+      "after": "57c23395efc1f96026b0b26c6c634a9b23b1f184e636c441131c29219c750a03",
+      "before": "772c130e861d5b977bdc1a389162c3a81ea9bd1094081204a01dd5b062e517a6",
+      "count": 2,
+      "files": {
+        "drivers/media/platform/msm/vidc/msm_vdec.c": {
+          "before": "98052ad2fbbe0b5f1b2e9da09c2603bdb3cade71cc80d18db9d87c1d1ad0dd06",
+          "executable": false,
+          "sha256": "71bc30cd8ab28c6e8bd3f72f8d9f1d52c50f576964630d1b79711faaaca4e165"
+        },
+        "include/uapi/linux/v4l2-controls.h": {
+          "before": "1044e552231684fab85f7f95874f54b9266138a6d6eed02cb5e8290878abf047",
+          "executable": false,
+          "sha256": "bde8f6cfd1c095c0aab398dad37917da8fa24544177288c61385c548fda138a7"
+        }
+      },
+      "path": "variants/hw1",
+      "result_count": 46329
+    },
+    "variants/r11.2": {
+      "after": "772c130e861d5b977bdc1a389162c3a81ea9bd1094081204a01dd5b062e517a6",
+      "before": "b31aaa7ac02a3f4c0c58fad10a394bc9cf979311978e184e82324f61adb60ecf",
+      "count": 6,
+      "files": {
+        "drivers/media/platform/msm/camera_v2/camera/camera.c": {
+          "before": "43d77ebe011149b7b77a8d8b66b39241716ec999f5cc53dc09e17d778b2df210",
+          "executable": false,
+          "sha256": "aa0cb10c4888056a607cd7bfc7bd3b8d3b480da6aa23afdc2b0f87c4a9a68b59"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/ctc_isp56.h": {
+          "before": null,
+          "executable": false,
+          "sha256": "67a4d9dee52f509089b73ac6b0a78562549ae515666505644de0b2d53a103c54"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_isp40.c": {
+          "before": "10a9cf31357242bf953b62056fb36bc68c2e48dab4852dd0d82326ccb85d34cd",
+          "executable": false,
+          "sha256": "62f35bf5235b651f59b82f70e1cae2c041603a5ce907078656dd6ebf89bd4775"
+        },
+        "drivers/media/platform/msm/camera_v2/isp/msm_isp_util.c": {
+          "before": "ceed39bc5e1ee315a7648fa53afe6b355ddd783fd6affbcb7dfe896313afa607",
+          "executable": false,
+          "sha256": "c7d45385f1e721a2098b7fca3c1738e7223d60167b9b97e71fa0b33bb3e1b16a"
+        },
+        "drivers/sensors/k2hh.c": {
+          "before": "f841eb6ce194aa254507c439707f011880e4e348e3a258c90970b997f1c71202",
+          "executable": false,
+          "sha256": "3e9265fe661f1ce3e2ef02ad625c2f0ed3ce97d0470f9c6819749d118857e79f"
+        },
+        "include/media/msmb_isp.h": {
+          "before": "584f8e6f6317695638717d678928a262c0e512b3e7cdac76e758939f74b438ce",
+          "executable": false,
+          "sha256": "bdb1e226b3f699a1f991845eced09bc81f34698299f67ad8cfc3a50f8bcaa41d"
+        }
+      },
+      "path": "variants/r11.2",
+      "result_count": 46329
+    },
+    "variants/twrp": {
+      "after": "585b7e9627fcc0a326644e5bd35d9a959a3967f4656ae9cddb9c5411cc9d2cf0",
+      "before": "b31aaa7ac02a3f4c0c58fad10a394bc9cf979311978e184e82324f61adb60ecf",
+      "count": 2,
+      "files": {
+        ".ctc-twrp-source": {
+          "before": null,
+          "executable": false,
+          "sha256": "b57645925f92bf76ba4411f5bb3d3652f4431c42d7ef247b9d3691c2a01d4f7a"
+        },
+        "fs/exec.c": {
+          "before": "529320c62d46e0e34393a5bcce39a71bfc93a41aa9d50fa92d610e568894cf70",
+          "executable": false,
+          "sha256": "ff971fe21931dbc9b9b5b57ecfa29b9f4c424d5723a008d601a27302d51fd948"
+        }
+      },
+      "path": "variants/twrp",
+      "result_count": 46329
+    }
+  },
+  "upstream": {
+    "count": 45866,
+    "sha256": "8f717226e37989524762be979751bde5e30416e4c92ffc9906ecec3f40e2f567",
+    "tree": "2e54ff371911de4a5448b2bb91404fb8d1ef1b9cd82c178e10b640ee6a97f4ee",
+    "url": "https://codeload.github.com/alexax66/KitKat_kernel_fortunave3g/tar.gz/7f7e8435a42012fcbe934defe2b914c8944d0fd4"
+  }
+}

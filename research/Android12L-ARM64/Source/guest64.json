@@ -1,0 +1,49 @@
+{
+  "ashmem_source": {
+    "commit": "c0a5051a72853684b8d1badb447b68bed00a3f92",
+    "path": "drivers/staging/android/",
+    "project": "https://android.googlesource.com/kernel/common",
+    "sha256": {
+      "ashmem.c": "84d62fe0286680ecdb474f3ba1a9a51f3f25da096a0302a7b0d49156b4266f17",
+      "ashmem.h": "86f0d36ea8cd927acdce79a4e5262bc24bcdc1fa2416bff2a165cc50029ccd98",
+      "uapi/ashmem.h": "99834c16bacd58c19d2e4f37abf729e45e505afbef0e236389a891751d12c95c"
+    }
+  },
+  "inputs": {
+    "ashmem.patch": "0dfd63c5c03470aba3dc26fd942d913d6f359858898faa62f2c550c16299402a",
+    "board-source-hashes.json": "3e24a98106c653ade8d81b641673edc82269644e9b3a02ea34633700214223d3",
+    "board.patch": "7e133cf67cde8be6f0e557010fc3356936ddfd076d331611b019b410cbd8350b",
+    "config": "0cdac3d94a32cf8ca33338d7d0dd635701104e91e15e2ad926ed74556ba74af4",
+    "virtual-panel.patch": "58549d8d364df88ae5924b455cf3820dcec496bdb0e0403a4533881e7cce44ca"
+  },
+  "panel": {
+    "drivers/video/fbdev/vfb.c": [
+      "0dda738fe29dd2d1ae0fc213e39f3ea71404bedb1efa992bd39604283504b949",
+      "8e077d2f7787709f1c98cc2af73a8650db212625f0892cdb3a20fcdeb449c9be"
+    ]
+  },
+  "shared_memory": {
+    "drivers/android/Makefile": [
+      "372d0be7d7552f8979568b93e1c0e761761c10ac952b8a4885e6216860154771",
+      "968e55ac6a073b59c8b735e725fe504fb9ecebb8e26b8cf71a5bbbc0b6388914"
+    ],
+    "drivers/android/ashmem.c": [
+      null,
+      "a22e2737c3ae8dda37b624cf7acd26a5f6d47f768b6d2a49c05ef81c6b57b0b6"
+    ],
+    "drivers/android/ashmem.h": [
+      null,
+      "86f0d36ea8cd927acdce79a4e5262bc24bcdc1fa2416bff2a165cc50029ccd98"
+    ],
+    "drivers/android/uapi/ashmem.h": [
+      null,
+      "99834c16bacd58c19d2e4f37abf729e45e505afbef0e236389a891751d12c95c"
+    ]
+  },
+  "targets": {
+    ".config": "0cdac3d94a32cf8ca33338d7d0dd635701104e91e15e2ad926ed74556ba74af4",
+    "arch/arm64/boot/Image": "ad689f80bfe329b1440c5f6fdce99147cac0e029a6546d314e96f8b862f1e2d0",
+    "arch/arm64/boot/Image.gz": "2dd55fbfe80b3bc9a3fccd17d974cd5fea8b0db656ffafe8453b9ca966d035e7",
+    "arch/arm64/boot/dts/qcom/msm8916-samsung-fortunaltectc.dtb": "9d0b6c14126e37f951f719f66e2fe50f41dca878286e3ddda56a85649a2d9854"
+  }
+}

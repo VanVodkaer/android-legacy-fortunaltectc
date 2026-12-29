@@ -1,0 +1,31 @@
+root = true
+
+# Keep upstream trees, patch contexts and byte-pinned vendor sources intact.
+[*.md]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[{scripts,tests}/*.{py,c,cpp}]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[research/Camera-HD1/**.{py,java,h,cpp,sh}]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[manifests/*.{json,sha256}]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true

@@ -1,0 +1,72 @@
+--- a/arch/arm64/include/asm/unistd32.h
++++ b/arch/arm64/include/asm/unistd32.h
+@@ -409,7 +409,29 @@
+ __SYSCALL(384, sys_getrandom)
+ __SYSCALL(385, sys_memfd_create)
+ 
+-#define __NR_compat_syscalls		386
++__SYSCALL(386, sys_ni_syscall)
++__SYSCALL(387, sys_ni_syscall)
++__SYSCALL(388, sys_ni_syscall)
++__SYSCALL(389, sys_ni_syscall)
++__SYSCALL(390, sys_ni_syscall)
++__SYSCALL(391, sys_ni_syscall)
++__SYSCALL(392, sys_ni_syscall)
++__SYSCALL(393, sys_ni_syscall)
++__SYSCALL(394, sys_ni_syscall)
++__SYSCALL(395, sys_ni_syscall)
++__SYSCALL(396, sys_ni_syscall)
++__SYSCALL(397, sys_ni_syscall)
++__SYSCALL(398, sys_ni_syscall)
++__SYSCALL(399, sys_ni_syscall)
++__SYSCALL(400, sys_ni_syscall)
++__SYSCALL(401, sys_ni_syscall)
++__SYSCALL(402, sys_ni_syscall)
++__SYSCALL(403, sys_clock_gettime)
++__SYSCALL(404, sys_ni_syscall)
++__SYSCALL(405, sys_ni_syscall)
++__SYSCALL(406, sys_clock_getres)
++
++#define __NR_compat_syscalls		407
+ 
+ /*
+  * Compat syscall numbers used by the AArch64 kernel.
+--- a/arch/arm64/kernel/Makefile
++++ b/arch/arm64/kernel/Makefile
+@@ -12,7 +12,7 @@
+ 			   hyp-stub.o psci.o cpu_ops.o
+ 
+ arm64-obj-$(CONFIG_COMPAT)		+= sys32.o kuser32.o signal32.o 	\
+-					   sys_compat.o
++					   sys_compat.o compat_domain.o
+ arm64-obj-$(CONFIG_MODULES)		+= arm64ksyms.o module.o
+ arm64-obj-$(CONFIG_SMP)			+= smp.o smp_spin_table.o
+ arm64-obj-$(CONFIG_HW_PERF_EVENTS)	+= perf_event.o
+--- /dev/null
++++ b/arch/arm64/kernel/compat_domain.c
+@@ -0,0 +1,25 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* The ARM Linux signal ABI for Linux32 is already built into CONFIG_COMPAT. */
++#include <linux/init.h>
++#include <linux/sched.h>
++#include <linux/personality.h>
++
++static struct exec_domain linux_arm32;
++
++static int __init linux_arm32_domain_init(void)
++{
++	int ret;
++
++	BUILD_BUG_ON(sizeof(struct timespec) != 16);
++	linux_arm32.name = "Linux/arm";
++	linux_arm32.pers_low = PER_LINUX32;
++	linux_arm32.pers_high = PER_LINUX32;
++	linux_arm32.handler = default_exec_domain.handler;
++	linux_arm32.signal_map = default_exec_domain.signal_map;
++	linux_arm32.signal_invmap = default_exec_domain.signal_invmap;
++	ret = register_exec_domain(&linux_arm32);
++	if (!ret)
++		pr_info("CTC_COMPAT Linux32 domain ready\n");
++	return ret;
++}
++device_initcall(linux_arm32_domain_init);

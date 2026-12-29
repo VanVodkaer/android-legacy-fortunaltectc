@@ -1,0 +1,149 @@
+--- a/drivers/video/msm/mdss/mdss_mdp_overlay.c
++++ b/drivers/video/msm/mdss/mdss_mdp_overlay.c
+@@ -1792,29 +1792,55 @@
+ 
+ 	*ppipe = pipe;
+ 	return 0;
+ }
+ 
++/* The Rev11 recovery uses fbdev, including the first frame after LK.
++ * mdss_fb_alloc_fb_ion_memory() publishes screen_base + smem_len + iova.
++ * It never sets smem_start for this non-contiguous allocation. Do not
++ * invent a physical address or use an IOVA as a physical fallback.
++ */
++static bool ctc_recovery_scanout(struct msm_fb_data_type *mfd,
++                                 struct fb_info *fb)
++{
++    u32 stride = fb->fix.line_length;
++    u32 y = fb->var.yoffset;
++
++    return !mfd->index && !fb->fix.smem_start &&
++        fb->var.xres == 540 && fb->var.yres == 960 &&
++        fb->var.xres_virtual == 540 && fb->var.yres_virtual == 1920 &&
++        fb->var.bits_per_pixel == 32 && !fb->var.xoffset &&
++        (y == 0 || y == 960) && stride == 2176 &&
++        fb->fix.smem_len == 2176U * 1920U &&
++        !IS_ERR_OR_NULL(fb->screen_base) &&
++        !IS_ERR_OR_NULL(mfd->fb_ion_handle) &&
++        !IS_ERR_OR_NULL(mfd->fb_ion_client) &&
++        mfd->iova && !(mfd->iova & (PAGE_SIZE - 1)) &&
++        (u64)mfd->iova + fb->fix.smem_len <= (1ULL << 32);
++}
++
+ static void mdss_mdp_overlay_pan_display(struct msm_fb_data_type *mfd)
+ {
+ 	struct mdss_mdp_data *buf;
+ 	struct mdss_mdp_pipe *pipe;
+ 	struct fb_info *fbi;
+ 	struct mdss_overlay_private *mdp5_data;
+ 	u32 offset;
+ 	int bpp, ret;
++	bool ctc_ion;
+ 
+ 	if (!mfd)
+ 		return;
+ 
+ 	fbi = mfd->fbi;
+ 	mdp5_data = mfd_to_mdp5_data(mfd);
+ 
+ 	if (!mdp5_data || !mdp5_data->ctl)
+ 		return;
+ 
+-	if (!fbi->fix.smem_start || fbi->fix.smem_len == 0 ||
++	ctc_ion = ctc_recovery_scanout(mfd, fbi);
++	if ((!fbi->fix.smem_start && !ctc_ion) || !fbi->fix.smem_len ||
+ 			mdp5_data->borderfill_enable) {
+ 		mfd->mdp.kickoff_fnc(mfd, NULL);
+ 		return;
+ 	}
+ 
+@@ -1825,32 +1851,50 @@
+ 				(mfd->panel.type == MIPI_CMD_PANEL))) {
+ 		mutex_unlock(&mdp5_data->ov_lock);
+ 		return;
+ 	}
+ 
++	/* Use the normal overlay startup / continuous splash cleanup order.
++	 * No clock or IOMMU reference is owned until this call succeeds. */
++	if (ctc_ion) {
++		ret = mdss_mdp_overlay_start(mfd);
++		if (ret) {
++			pr_err("CTC fb0 start failed %d\n", ret);
++			mutex_unlock(&mdp5_data->ov_lock);
++			return;
++		}
++	}
++
+ 	mdss_mdp_clk_ctrl(MDP_BLOCK_POWER_ON, false);
+ 
+ 	ret = mdss_iommu_ctrl(1);
+ 	if (IS_ERR_VALUE(ret)) {
+ 		pr_err("IOMMU attach failed\n");
+ 		goto pan_display_error;
+ 	}
+ 
++	if (ctc_ion && !is_mdss_iommu_attached()) {
++		pr_err("CTC fb0 missing IOMMU attachment\n");
++		goto pan_display_error;
++	}
++
+ 	bpp = fbi->var.bits_per_pixel / 8;
+ 	offset = fbi->var.xoffset * bpp +
+ 		 fbi->var.yoffset * fbi->fix.line_length;
+ 
+ 	if (offset > fbi->fix.smem_len) {
+ 		pr_err("invalid fb offset=%u total length=%u\n",
+ 		       offset, fbi->fix.smem_len);
+ 		goto pan_display_error;
+ 	}
+ 
+-	ret = mdss_mdp_overlay_start(mfd);
+-	if (ret) {
+-		pr_err("unable to start overlay %d (%d)\n", mfd->index, ret);
+-		goto pan_display_error;
++	if (!ctc_ion) {
++		ret = mdss_mdp_overlay_start(mfd);
++		if (ret) {
++			pr_err("unable to start overlay %d (%d)\n", mfd->index, ret);
++			goto pan_display_error;
++		}
+ 	}
+ 
+ 	ret = mdss_mdp_overlay_get_fb_pipe(mfd, &pipe,
+ 					MDSS_MDP_MIXER_MUX_LEFT);
+ 	if (ret) {
+@@ -1870,10 +1914,14 @@
+ 			mdss_mdp_pipe_unmap(pipe);
+ 			goto pan_display_error;
+ 		}
+ 		buf->p[0].addr = mfd->iova;
+ 	} else {
++		if (ctc_ion) {
++			mdss_mdp_pipe_unmap(pipe);
++			goto pan_display_error;
++		}
+ 		buf->p[0].addr = fbi->fix.smem_start;
+ 	}
+ 
+ 	buf->p[0].addr += offset;
+ 	buf->p[0].len = fbi->fix.smem_len - offset;
+@@ -1897,13 +1945,16 @@
+ 		pipe->has_buf = 1;
+ 		mdss_mdp_pipe_unmap(pipe);
+ 	}
+ 	mutex_unlock(&mdp5_data->ov_lock);
+ 
+-	if ((fbi->var.activate & FB_ACTIVATE_VBL) ||
+-	    (fbi->var.activate & FB_ACTIVATE_FORCE))
+-		mfd->mdp.kickoff_fnc(mfd, NULL);
++	if (ctc_ion || (fbi->var.activate & FB_ACTIVATE_VBL) ||
++	    (fbi->var.activate & FB_ACTIVATE_FORCE)) {
++		ret = mfd->mdp.kickoff_fnc(mfd, NULL);
++		if (ctc_ion && !ret)
++			pr_info_once("CTC fb0: ION frame submitted to MDSS\n");
++	}
+ 
+ 	mdss_iommu_ctrl(0);
+ 	mdss_mdp_clk_ctrl(MDP_BLOCK_POWER_OFF, false);
+ 	return;
+ 

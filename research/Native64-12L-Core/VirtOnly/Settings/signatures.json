@@ -1,0 +1,63 @@
+{
+  "contents": {
+    "changed": [
+      "META-INF/CERT.RSA",
+      "META-INF/CERT.SF",
+      "META-INF/MANIFEST.MF",
+      "classes.dex"
+    ],
+    "entries": 36,
+    "manifest": "a5c9787269c8eeefed38b35f96b063bd7f460d3fb4958a5c775d1c7f3e208e13",
+    "modified": "9dea454533e6e9ffbe71d16f6e21ca22db09653948b90ef8a3982d24011c259f",
+    "original": "15c1355f72a077d5660315ac8a728f3b8e2506c8c977864d3e4abb9d17d86f79",
+    "size": 1174923,
+    "unchanged": 32
+  },
+  "inputs": {
+    "09": {
+      "apk": "9dea454533e6e9ffbe71d16f6e21ca22db09653948b90ef8a3982d24011c259f",
+      "build": {
+        "baseline": "15c1355f72a077d5660315ac8a728f3b8e2506c8c977864d3e4abb9d17d86f79",
+        "db_helper": "ab95c2d4178685a7545d874eb48b01e15b549d876039cfa18a28fc203c25e7b1",
+        "graph": "8b96fae2013cf806a1810db3d3593141c1b557dcee81fcc0071a15a0351f75c8",
+        "input": "7508dbf69bbed87cf79b474898674e62e2ab05639ec73abfe43797d3a50666bd",
+        "patch": "e7dd18ed780b6dfe1b8740824bdbec0aa2098633e28670480ea227ef09aa31e3",
+        "source": "658d7429b9486ebd016f0228e5c38ac03386cd17c6f0c1796d3646c601189137",
+        "variant": "android_common"
+      },
+      "cert": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+      "v3": true,
+      "verified": true
+    },
+    "10": {
+      "apk": "15c1355f72a077d5660315ac8a728f3b8e2506c8c977864d3e4abb9d17d86f79",
+      "build": {
+        "baseline": "15c1355f72a077d5660315ac8a728f3b8e2506c8c977864d3e4abb9d17d86f79",
+        "db_helper": "ab95c2d4178685a7545d874eb48b01e15b549d876039cfa18a28fc203c25e7b1",
+        "graph": "8b96fae2013cf806a1810db3d3593141c1b557dcee81fcc0071a15a0351f75c8",
+        "input": "7508dbf69bbed87cf79b474898674e62e2ab05639ec73abfe43797d3a50666bd",
+        "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "source": "7508dbf69bbed87cf79b474898674e62e2ab05639ec73abfe43797d3a50666bd",
+        "variant": "android_common"
+      },
+      "cert": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+      "v3": true,
+      "verified": true
+    },
+    "11": {
+      "apk": "9dea454533e6e9ffbe71d16f6e21ca22db09653948b90ef8a3982d24011c259f",
+      "build": {
+        "baseline": "15c1355f72a077d5660315ac8a728f3b8e2506c8c977864d3e4abb9d17d86f79",
+        "db_helper": "ab95c2d4178685a7545d874eb48b01e15b549d876039cfa18a28fc203c25e7b1",
+        "graph": "8b96fae2013cf806a1810db3d3593141c1b557dcee81fcc0071a15a0351f75c8",
+        "input": "7508dbf69bbed87cf79b474898674e62e2ab05639ec73abfe43797d3a50666bd",
+        "patch": "e7dd18ed780b6dfe1b8740824bdbec0aa2098633e28670480ea227ef09aa31e3",
+        "source": "658d7429b9486ebd016f0228e5c38ac03386cd17c6f0c1796d3646c601189137",
+        "variant": "android_common"
+      },
+      "cert": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+      "v3": true,
+      "verified": true
+    }
+  }
+}

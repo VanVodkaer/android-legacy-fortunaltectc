@@ -1,0 +1,160 @@
+--- a/include/uapi/linux/stat.h
++++ b/include/uapi/linux/stat.h
+@@ -42,4 +42,43 @@
+ #endif
+ 
+ 
++
++#include <linux/types.h>
++/* Fixed-width Linux statx wire format, shared by AArch64 and AArch32. */
++struct statx_timestamp {
++	__s64 tv_sec;
++	__u32 tv_nsec;
++	__s32 __reserved;
++};
++
++struct statx {
++	__u32 stx_mask, stx_blksize;
++	__u64 stx_attributes;
++	__u32 stx_nlink, stx_uid, stx_gid;
++	__u16 stx_mode, __spare0;
++	__u64 stx_ino, stx_size, stx_blocks, stx_attributes_mask;
++	struct statx_timestamp stx_atime, stx_btime, stx_ctime, stx_mtime;
++	__u32 stx_rdev_major, stx_rdev_minor, stx_dev_major, stx_dev_minor;
++	__u64 stx_mnt_id;
++	__u64 __spare[13];
++};
++
++#define STATX_TYPE              0x00000001U
++#define STATX_MODE              0x00000002U
++#define STATX_NLINK             0x00000004U
++#define STATX_UID               0x00000008U
++#define STATX_GID               0x00000010U
++#define STATX_ATIME             0x00000020U
++#define STATX_MTIME             0x00000040U
++#define STATX_CTIME             0x00000080U
++#define STATX_INO               0x00000100U
++#define STATX_SIZE              0x00000200U
++#define STATX_BLOCKS            0x00000400U
++#define STATX_BASIC_STATS       0x000007ffU
++#define STATX_BTIME             0x00000800U
++#define STATX_MNT_ID            0x00001000U
++#define STATX_ALL               0x00000fffU
++#define STATX__RESERVED         0x80000000U
++#define STATX_ATTR_VERITY       0x00100000ULL
++
+ #endif /* _UAPI_LINUX_STAT_H */
+--- a/include/uapi/linux/fcntl.h
++++ b/include/uapi/linux/fcntl.h
+@@ -63,6 +63,10 @@
+ #define AT_SYMLINK_FOLLOW	0x400   /* Follow symbolic links.  */
+ #define AT_NO_AUTOMOUNT		0x800	/* Suppress terminal automount traversal */
+ #define AT_EMPTY_PATH		0x1000	/* Allow empty relative pathname */
++#define AT_STATX_SYNC_TYPE      0x6000
++#define AT_STATX_SYNC_AS_STAT   0x0000
++#define AT_STATX_FORCE_SYNC     0x2000
++#define AT_STATX_DONT_SYNC      0x4000
+ 
+ 
+ #endif /* _UAPI_LINUX_FCNTL_H */
+--- a/include/linux/syscalls.h
++++ b/include/linux/syscalls.h
+@@ -44,6 +44,9 @@
+ struct shmid_ds;
+ struct sockaddr;
+ struct stat;
++struct statx;
++asmlinkage long sys_statx(int dfd, const char __user *name, unsigned flags,
++                          unsigned mask, struct statx __user *buf);
+ struct stat64;
+ struct statfs;
+ struct statfs64;
+--- a/fs/stat.c
++++ b/fs/stat.c
+@@ -98,6 +98,61 @@
+ 	return error;
+ }
+ EXPORT_SYMBOL(vfs_fstatat);
++
++#ifdef CONFIG_ARM64
++/* Basic statx for local Android filesystems, using the normal VFS,
++ * namespace mapping and inode permission checks. No extended attributes
++ * are advertised by this adapter. Zero all unused slots and padding.
++ */
++static void ctc_statx_time(struct statx_timestamp *to, const struct timespec *from)
++{
++	to->tv_sec = from->tv_sec;
++	to->tv_nsec = from->tv_nsec;
++}
++
++SYSCALL_DEFINE5(statx, int, dfd, const char __user *, name, unsigned, flags,
++		unsigned, mask, struct statx __user *, buf)
++{
++	struct statx out;
++	struct kstat st;
++	int err;
++
++	BUILD_BUG_ON(sizeof(out) != 256);
++	BUILD_BUG_ON(offsetof(struct statx, stx_atime) != 64);
++	BUILD_BUG_ON(offsetof(struct statx, stx_dev_major) != 136);
++	if ((mask & STATX__RESERVED) ||
++	    (flags & ~(AT_EMPTY_PATH | AT_NO_AUTOMOUNT |
++		       AT_SYMLINK_NOFOLLOW | AT_STATX_SYNC_TYPE)) ||
++	    (flags & AT_STATX_SYNC_TYPE) == AT_STATX_SYNC_TYPE)
++		return -EINVAL;
++	/* 3.10 cannot guarantee a caller-selected remote sync mode. */
++	if (flags & AT_STATX_SYNC_TYPE)
++		return -EOPNOTSUPP;
++
++	memset(&st, 0, sizeof(st));
++	err = vfs_fstatat(dfd, name, &st, flags);
++	if (err)
++		return err;
++	memset(&out, 0, sizeof(out));
++	out.stx_mask = STATX_BASIC_STATS;
++	out.stx_blksize = st.blksize;
++	out.stx_nlink = st.nlink;
++	out.stx_uid = from_kuid_munged(current_user_ns(), st.uid);
++	out.stx_gid = from_kgid_munged(current_user_ns(), st.gid);
++	out.stx_mode = st.mode;
++	out.stx_ino = st.ino;
++	out.stx_size = st.size;
++	out.stx_blocks = st.blocks;
++	ctc_statx_time(&out.stx_atime, &st.atime);
++	ctc_statx_time(&out.stx_ctime, &st.ctime);
++	ctc_statx_time(&out.stx_mtime, &st.mtime);
++	out.stx_rdev_major = MAJOR(st.rdev);
++	out.stx_rdev_minor = MINOR(st.rdev);
++	out.stx_dev_major = MAJOR(st.dev);
++	out.stx_dev_minor = MINOR(st.dev);
++	return copy_to_user(buf, &out, sizeof(out)) ? -EFAULT : 0;
++}
++#endif
+ 
+ int vfs_stat(const char __user *name, struct kstat *stat)
+ {
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -702,7 +702,10 @@
+ __SYSCALL(__NR_getrandom, sys_getrandom)
+ #define __NR_memfd_create 279
+ __SYSCALL(__NR_memfd_create, sys_memfd_create)
+-#define __NR_syscalls 280
++/* 280..290 remain unassigned in this port. */
++#define __NR_statx 291
++__SYSCALL(__NR_statx, sys_statx)
++#define __NR_syscalls 292
+ #else
+ #define __NR_syscalls 274
+ #endif
+--- a/arch/arm64/include/asm/unistd32.h
++++ b/arch/arm64/include/asm/unistd32.h
+@@ -420,7 +420,7 @@
+ __SYSCALL(394, sys_ni_syscall)
+ __SYSCALL(395, sys_ni_syscall)
+ __SYSCALL(396, sys_ni_syscall)
+-__SYSCALL(397, sys_ni_syscall)
++__SYSCALL(397, sys_statx)
+ __SYSCALL(398, sys_ni_syscall)
+ __SYSCALL(399, sys_ni_syscall)
+ __SYSCALL(400, sys_ni_syscall)

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Android 13 双架构实验 · SM-G5309W</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;color:#17332f;font:16px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main,nav,footer{max-width:1140px;margin:auto;padding:0 26px}nav,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 15px;font-size:14px;padding-top:21px;padding-bottom:21px}nav b{letter-spacing:.045em}a{color:#086859;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#84501c}a:focus-visible,button:focus-visible{outline:3px solid #fb993a;outline-offset:4px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(36px,4.7vw,56px);line-height:1.17;letter-spacing:-.028em;margin:16px 0 22px}h2{font-size:clamp(24px,3vw,30px);line-height:1.34;letter-spacing:-.018em;margin:8px 0 17px}h3{font-size:18px;margin-bottom:6px}p+p{margin-top:10px}p{max-width:45em}.eyebrow,small,.fine,figcaption{font-size:14px}.eyebrow{font-weight:700;letter-spacing:.08em;color:#127264}small,.fine,figcaption{color:#526764}
+.panel{padding:32px 36px;background:#fff;border:1px solid #dae3de;border-radius:20px;margin:20px 0}.hero{padding:42px 42px 36px;background:#112e2e;color:#fafef9;display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:26px;align-items:center;border-radius:23px;overflow:hidden}.hero .eyebrow{color:#a3e3c7}.hero p{color:#d8ebe6;max-width:31em}.hero .fine{color:#bad1cc;font-size:14px;line-height:1.6}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin:25px 0 16px;align-items:center}.buttons a{display:block;border:1px solid #658482;color:#eefaf8;border-radius:10px;padding:9px 16px;font-size:15px;text-decoration:none;font-weight:600}.buttons a:first-child{background:#aeefcf;color:#102d2a;border-color:transparent}.buttons a:hover{box-shadow:0 0 0 3px #f0ca84}.pair{display:flex;gap:13px;justify-content:center;align-items:center}.pair a{flex:1;max-width:172px}.pair img{display:block;width:100%;border:5px solid #09191b;box-shadow:0 13px 29px #0004;border-radius:15px}.pair a:first-child{transform:translateY(9px)}.pair a:last-child{transform:translateY(-9px)}
+.triplet,.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.triplet{padding:20px 2px 0}.triplet article{display:flex;gap:13px}.num{font-size:14px;background:#dcece6;font-weight:700;display:grid;flex:none;place-items:center;align-self:start;width:33px;height:33px;border-radius:50%;color:#0a584b}.triplet p,.cards p{font-size:15px;color:#445d57}.bar{padding:15px 20px;margin:18px 0 0;border-radius:10px;background:#e2eeea;font-size:15px}.note{background:#fbf5e9;color:#6a4716}.grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:35px;align-items:center}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.compare img,.cards img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #d9e2df}figcaption{padding:8px 0 0;text-align:center}.compare figcaption{font-weight:bold}.cards figure{max-width:225px;margin:0 auto 10px}.cards article{border-radius:14px;background:#f3f7f5;padding:16px}.cards img{max-width:178px;margin:auto}.facts{display:grid;grid-template-columns:1fr 1fr;gap:17px 22px;border-top:1px solid #deebe6;margin-top:21px;padding-top:18px}.facts b{display:block;font:600 27px/1.3 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}.facts div{color:#0c6256}.table{overflow:auto;margin:17px 0 12px}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:12px 14px;border-bottom:1px solid #e3e8e5}th{font-size:14px;background:#eef3f0;color:#46625b}tr.pick{background:#e5f4ec;font-weight:bold}kbd,code{font:94% Consolas,monospace;overflow-wrap:anywhere}kbd{background:#edf1f0;padding:2px 5px;border-radius:5px;border:1px solid #cddad4}code{color:#155b51}ul{padding-left:21px;margin:14px 0 0}li+li{margin-top:8px}.refs{display:flex;flex-wrap:wrap;gap:6px 19px;font-size:14px}.refs a{padding:3px 0}footer{color:#59726b;padding-top:0;padding-bottom:42px}
+@media(max-width:920px){.hero{grid-template-columns:minmax(0,1fr) 285px;padding:32px}.triplet,.cards{gap:15px}.panel{padding:26px}.grid{gap:24px}.hero .pair{gap:9px}}
+@media(max-width:745px){main,nav,footer{padding-left:15px;padding-right:15px}.hero,.grid,.triplet,.cards{grid-template-columns:1fr}.hero{padding:27px 22px 30px}.pair{margin:4px auto 0;max-width:334px}.hero .pair{gap:10px}.panel{padding:22px 18px;margin-top:16px}.triplet{gap:19px}.buttons a{padding:8px 12px}.cards article{display:grid;grid-template-columns:37% 1fr;gap:15px;align-items:center}.cards figure{margin:0}.cards img{max-width:136px}.grid{gap:18px}.facts b{font-size:23px}nav{padding-top:14px;padding-bottom:14px}td,th{padding:9px 10px}.bar{padding:13px 14px}.compare{gap:9px}}
+@media print{.hero{background:white;color:#123;border:1px solid #ccc}.hero p,.hero .fine,.hero .eyebrow{color:#233}.buttons{display:none}.panel,.hero{break-inside:avoid}.panel{padding:16px}.cards img{max-width:140px}}
+.bar{max-width:none}.hero .eyebrow span{display:inline-block;white-space:nowrap}@media(max-width:440px){.hero .eyebrow{font-size:12px;letter-spacing:.02em}}
+</style></head>
+<body><nav><a href="../请先阅读.html">← 返回实验总览</a><b>SM-G5309W　/　电脑实验</b></nav>
+<main>
+<header class="hero"><div><div class="eyebrow">ANDROID 13　·　API 33　·　<span>CORTEX-A53</span></div>
+<h1>一套系统，<br>两种应用位宽</h1><p>在这台 Windows 电脑上启动中文 Android 桌面，试用 ARM32 和 ARM64 应用。手机仍在用 Android 11，没有改动启动固件。</p>
+<div class="buttons"><a href="launch.cmd">打开启动程序</a><a href="check.cmd">校验文件</a></div>
+<p class="fine">仅供电脑运行。若浏览器拦截命令文件，请在本目录双击 launch.cmd。不要将 D 盘镜像刷入手机。</p></div>
+<div class="pair"><a href="Screens/windows.png"><img alt="Windows 端收到的 Android 13 桌面" src="Screens/windows.png" width="544" height="960" style="height:auto"></a><a href="Screens/1018.png"><img src="Screens/1018.png" alt="双架构测试程序和中文输入框" width="544" height="960" style="height:auto"></a></div></header>
+<section class="panel"><div class="eyebrow">01　/　使用方法</div><h2>第一次启动约需五分钟</h2>
+<div class="triplet"><article><span class="num">1</span><div><h3>选择内存</h3><p>推荐 1.5 GiB。想观察内存紧张时的表现，可以选 1 GiB。一次只开一个窗口。</p></div></article>
+<article><span class="num">2</span><div><h3>等待存储就绪</h3><p>看到桌面后可能还要等一会儿。首次挂载若超时，Android 会自己重试。看到“可以操作了”再开始。</p></div></article>
+<article><span class="num">3</span><div><h3>上滑进入应用列表</h3><p>用鼠标从桌面向上拖，选择“双架构测试”。<kbd>Esc</kbd> 返回，<kbd>F2</kbd> 唤醒。画面恢复可能需要几秒。</p></div></article></div>
+<p class="bar">镜像保存在 D 盘。系统盘与驱动盘只读，每次启动都创建空白数据盘。关闭后不会保留输入、设置或安装的应用。</p></section>
+<section class="panel grid"><div><div class="eyebrow">02　/　同一画面，两次检查</div>
+<h2>32 位与 64 位色卡输出一致</h2><p>两个测试应用分别调用对应位宽的本地库，计算结果都是 2,096,128。每张图取三个色块，各抽取 60 × 60 个像素，六个区域都与预期颜色完全一致。</p>
+<div class="facts"><div><b>21,600</b><small>抽样像素</small></div><div><b>0</b><small>颜色偏差像素</small></div><div><b>4 核</b><small>模拟 Cortex-A53</small></div><div><b>544 × 960</b><small>窗口实际画面</small></div></div>
+<p class="fine" style="margin-top:18px">电脑通过 QEMU 翻译 ARM 指令，图形由软件渲染。结果不能代表手机的 Adreno 306 性能。</p></div>
+<div class="compare"><figure><a href="Screens/1026.png"><img alt="32 位预览色卡" src="Screens/1026.png"></a><figcaption>32 位 · ARMv7</figcaption></figure><figure><a href="Screens/1021.png"><img alt="64 位预览色卡" src="Screens/1021.png"></a><figcaption>64 位 · ARMv8</figcaption></figure></div></section>
+<section class="panel"><div class="eyebrow">03　/　可以自己试</div><h2>中文输入与系统接口</h2>
+<div class="cards">
+<article><figure><a href="Screens/1053.png"><img src="Screens/1053.png" alt="小企鹅输入法拼音候选词"></a></figure><div><h3>启用小企鹅输入法</h3><p>在测试面板点“启用输入法”，开启小企鹅。返回面板切换输入法，必要时开启屏幕键盘。点击地球键改用拼音。</p></div></article>
+<article><figure><a href="Screens/1055.png"><img src="Screens/1055.png" alt="输入框成功显示你好"></a></figure><div><h3>试打“你好”</h3><p>点输入框，键入 <code>nihao</code>，再按空格确认首个候选。已验证候选词出现、汉字上屏和收起键盘。</p></div></article>
+<article><figure><a href="Screens/1037.png"><img src="Screens/1037.png" alt="音频帧和内存自检结果"></a></figure><div><h3>运行接口自检</h3><p>44.1 kHz 单声道和 48 kHz 双声道分别推进 132,300 和 144,000 帧。音频在虚拟设备中处理，电脑扬声器不会发声。</p></div></article></div></section>
+<section class="panel"><div class="eyebrow">04　/　性能与已知问题</div><h2>四次冷启动均进入桌面</h2>
+<p>四次使用相同的系统、内核、驱动和启动镜像。均未记录到应用无响应或崩溃，但首次共享存储挂载均超时一次，自动重试后成功。</p>
+<div class="table" tabindex="0"><table><thead><tr><th>测试</th><th>虚拟内存</th><th>开机信号</th><th>媒体服务连接</th><th>观察时间</th><th>说明</th></tr></thead><tbody>
+<tr><td>27</td><td>1 GiB</td><td>235.4 秒</td><td>35.1 秒</td><td>1,003 秒</td><td>双架构与中文输入</td></tr>
+<tr><td>28</td><td>1 GiB</td><td>235.2 秒</td><td>36.5 秒</td><td>440 秒</td><td>额外预编译媒体服务</td></tr>
+<tr class="pick"><td>29</td><td>1.5 GiB</td><td>214.3 秒</td><td>22.8 秒</td><td>439 秒</td><td>窗口默认配置</td></tr>
+<tr><td>30</td><td>1.5 GiB</td><td>221.5 秒</td><td>25.4 秒</td><td>353 秒</td><td>翻译缓存加倍</td></tr></tbody></table></div>
+<p class="fine">开机信号取自内核日志。Windows 从启动、校验文件到确认存储并开放操作，另一次完整测试用时 273.8 秒。每组只采样一次，不能据此推断普遍提速。</p>
+<p class="bar note">1 GiB 的交互测试中，系统回收了 37 个后台进程。初次挂载期间小企鹅也曾两次访问目录失败。等共享存储就绪之后再输入，避免这段时间内访问文件。</p></section>
+<section class="panel"><div class="eyebrow">05　/　适用范围</div><h2>手机继续使用已验证的 Android 11</h2>
+<p>这台 SM-G5309W 使用 32 位内核和应用运行环境。尚未证实它的启动固件能把系统交给 64 位内核。电脑实验没有真实摄像头、蓝牙、基带、网络、USB 透传或硬件密钥设备。</p>
+<ul><li>在手机上装应用前，可用 <a href="../APK-Check-13/使用说明.html">APK 检查工具</a> 检查最低系统版本与 ARM32 支持。</li>
+<li>本地启动依赖 Windows 的 Python、WSL 中现有的 Ubuntu 和 QEMU。映像与内核源码留在 <code>D:\SM-G5309W-Android13-Lab</code>。</li></ul></section>
+<section class="panel"><h3>核验与来源</h3><div class="refs">
+<a href="技术记录.md">技术记录</a><a href="Data/results.json">12 次实验摘要</a><a href="Data/desktop.json">启动与关闭</a><a href="Data/fields.json">色卡抽样</a><a href="Data/rgba.json">混合运算</a><a href="Data/requirements.json">内核配置</a><a href="SHA256SUMS.txt">本目录校验清单</a><a href="Data/Runtime-SHA256.txt">D 盘校验清单</a>
+<a href="https://ci.android.com/builds/submitted/17293813/aosp_arm64-userdebug/latest">AOSP 构建 17293813</a><a href="https://android.googlesource.com/kernel/common/+/e6654bf2f6c2c3c7b6af8897baa2a86991d3b5ac/">Android 通用内核</a><a href="https://android.googlesource.com/platform/frameworks/base/+/android-13.0.0_r1/services/core/java/com/android/server/storage/StorageUserConnection.java">存储连接超时逻辑</a>
+</div></section></main>
+<footer><a href="../请先阅读.html">← 返回总览</a><span>离线测试记录　·　2026 年 12 月 27 日</span></footer></body></html>

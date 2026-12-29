@@ -1,0 +1,52 @@
+--- a/drivers/rtc/hctosys.c
++++ b/drivers/rtc/hctosys.c
+@@ -56,7 +56,9 @@
+ 	 * Force update rtc year time to 2014
+ 	 * (The release year of device)
+ 	*/
++#if !defined(CONFIG_ARCH_VEXPRESS)
+ 	tm.tm_year = 114;
++#endif
+ 
+ 	rtc_tm_to_time(&tm, &tv.tv_sec);
+ 
+--- a/drivers/video/vfb.c
++++ b/drivers/video/vfb.c
+@@ -529,6 +529,37 @@
+ 	vfb_fix.smem_start = (unsigned long) videomemory;
+ 	vfb_fix.smem_len = videomemorysize;
+ 	info->fix = vfb_fix;
++#if defined(CONFIG_ARCH_VEXPRESS)
++	if (mode_option && !strcmp(mode_option, "540x960-32")) {
++		struct fb_var_screeninfo *v = &info->var;
++		v->xres = v->xres_virtual = 540;
++		v->yres = 960;
++		v->yres_virtual = 1920;
++		v->xoffset = v->yoffset = 0;
++		v->bits_per_pixel = 32;
++		v->pixclock = 29750;
++		v->left_margin = v->right_margin = 10;
++		v->hsync_len = 14;
++		v->upper_margin = 5;
++		v->lower_margin = 9;
++		v->vsync_len = 2;
++		v->height = 102;
++		v->width = 57;
++		v->activate = FB_ACTIVATE_NOW;
++		v->vmode = FB_VMODE_NONINTERLACED;
++		info->fix.visual = FB_VISUAL_TRUECOLOR;
++		info->fix.ypanstep = 1;
++		retval = vfb_check_var(v, info);
++		if (retval < 0)
++			goto err1;
++		retval = vfb_set_par(info);
++		if (retval < 0)
++			goto err1;
++		pr_info("CTC_VFB %ux%u-%u stride=%u double=%u\n",
++			v->xres, v->yres, v->bits_per_pixel,
++			info->fix.line_length, v->yres_virtual);
++	}
++#endif
+ 	info->pseudo_palette = info->par;
+ 	info->par = NULL;
+ 	info->flags = FBINFO_FLAG_DEFAULT;

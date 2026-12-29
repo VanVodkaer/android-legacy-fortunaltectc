@@ -1,0 +1,22 @@
+{
+  "blocks": 6,
+  "direct_parent": "f8602ecd23639d7db4ce2b24b0241007e8e9fa8e1df5818bf3b5000f162ee3ac",
+  "edits": [
+    {
+      "context": "u:object_r:system_file:s0",
+      "file": "/system/etc/ctc-postboot.sh",
+      "gid": "0",
+      "mode": "100644",
+      "new": "3564380c8a54874abc08c93cceb892810df5f995da14fd7479d8e22f701c8428",
+      "old": "2d08ae9fe9fbd84b0ce4d0f695cd68a5fb1f5c3672af37822d2809da6ed4dc63",
+      "size": 7979,
+      "uid": "0"
+    }
+  ],
+  "free_kib": 2412,
+  "init": "310ae0af857bd632f87d98ddf1da6e9d337a55e80ca5dadff9f8880fd52ec971",
+  "parent": "3da67b9e5f977b54b661a9aab3a8ce75b962574293825608a7137bab73102bda",
+  "patch": "0259002d99668a16a787cfffafadaa00576705931416dc28c7a0c37a2a4036b6",
+  "system": "cd9f8bf2dc530baa5f027fd9615357a6e8920deb63182d0285437c866e191daa",
+  "test_script": "3564380c8a54874abc08c93cceb892810df5f995da14fd7479d8e22f701c8428"
+}

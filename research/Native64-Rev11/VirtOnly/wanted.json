@@ -1,0 +1,23 @@
+{
+  "ANDROID_BINDER_IPC": "y",
+  "ANDROID_BINDER_IPC_32BIT": "n",
+  "ARCH_MSM": "n",
+  "ARCH_VEXPRESS": "y",
+  "ARM64": "y",
+  "ASHMEM": "y",
+  "COMPAT": "y",
+  "DEFAULT_SECURITY_SELINUX": "y",
+  "LZO_COMPRESS": "y",
+  "LZO_DECOMPRESS": "y",
+  "SECCOMP": "y",
+  "SECCOMP_FILTER": "y",
+  "SECURITY_SELINUX": "y",
+  "SECURITY_SELINUX_DEVELOP": "n",
+  "STAGING": "y",
+  "SWAP": "y",
+  "TMPFS": "y",
+  "TMPFS_XATTR": "y",
+  "VIRTIO_BLK": "y",
+  "ZRAM": "y",
+  "ZSMALLOC": "y"
+}

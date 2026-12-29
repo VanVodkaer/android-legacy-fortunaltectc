@@ -1,0 +1,29 @@
+{
+  "blocks": 16,
+  "diff": "ae8b78f0ce96d026b997709ff14f84982e21ed143cf7dc9e58acd9a687252e71",
+  "direct_parent": "2447ed6537018dfb610b22f7cded5ad2b3ac4710326afc982e46d1baf0b1a530",
+  "edits": [
+    {
+      "context": "u:object_r:lmkd_exec:s0",
+      "file": "/system/bin/lmkd",
+      "gid": "2000",
+      "mode": "100755",
+      "new": "c3add7bf3e931272aa16f19ee9297dab7e6fc11a1af2a9ff8e250eff90d43051",
+      "old": "69ffa868459859314cc040d42542fabc04937335fb1fe5742efa28c12457406f",
+      "size": 54048,
+      "uid": "0"
+    }
+  ],
+  "free_kib": 2408,
+  "init": "310ae0af857bd632f87d98ddf1da6e9d337a55e80ca5dadff9f8880fd52ec971",
+  "parent": "3da67b9e5f977b54b661a9aab3a8ce75b962574293825608a7137bab73102bda",
+  "patch": "d7a7306678a7fb0767e81a152d9c7a143d2072a0974cd9c6982ee165fec9d6ab",
+  "system": "f8602ecd23639d7db4ce2b24b0241007e8e9fa8e1df5818bf3b5000f162ee3ac",
+  "tune": {
+    "cache_mib": [
+      144,
+      180
+    ],
+    "kind": "light"
+  }
+}

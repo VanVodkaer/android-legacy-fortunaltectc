@@ -1,0 +1,11 @@
+--- a/drivers/block/virtio_blk.c
++++ b/drivers/block/virtio_blk.c
+@@ -12,7 +12,7 @@
+ #include <scsi/scsi_cmnd.h>
+ #include <linux/idr.h>
+ 
+-#define PART_BITS 4
++#define PART_BITS 5
+ 
+ static bool use_bio;
+ module_param(use_bio, bool, S_IRUGO);

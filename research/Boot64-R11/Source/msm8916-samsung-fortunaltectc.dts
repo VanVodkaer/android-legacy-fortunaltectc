@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// lk2nd control tree only. The Linux payload must carry its own complete CTC DTB.
+// Device identity and panel were checked on the AOI1 handset. Do not alias G530Y/W.
+/dts-v1/;
+#include <lk2nd.dtsi>
+/ {
+    model = "Samsung FORTUNA PROJECT Rev11";
+    compatible = "qcom,msm8916-mtp", "qcom,msm8916", "qcom,mtp";
+    #address-cells = <2>;
+    #size-cells = <2>;
+    qcom,msm-id = <QCOM_ID_MSM8916 0>;
+    qcom,board-id = <0xce08ff01 11>;
+    chosen { };
+    memory {
+        device_type = "memory";
+        reg = <0 0 0 0>;
+    };
+};
+&lk2nd {
+    fortunaltectc {
+        model = "Samsung Galaxy Grand Prime (SM-G5309W)";
+        compatible = "samsung,fortunaltectc";
+        lk2nd,match-bootloader = "G5309WKEU1AOI1";
+        lk2nd,match-panel;
+        lk2nd,dtb-files = "msm8916-sec-fortunactc-r11";
+        qcom,msm-id = <QCOM_ID_MSM8916 0>;
+        qcom,board-id = <0xce08ff01 11>;
+        // Match by the observed name only. Do not override the kernel's DSI
+        // settings or drive unconfirmed MUIC, PMIC, or GPIO lines from this DT.
+        panel {
+            qcom,mdss_dsi_hx8389c_qhd_video { };
+        };
+    };
+};

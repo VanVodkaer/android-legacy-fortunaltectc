@@ -1,0 +1,51 @@
+--- a/lineage-sdk/packages/LineageSettingsProvider/src/org/lineageos/lineagesettings/LineageSettingsProvider.java
++++ b/lineage-sdk/packages/LineageSettingsProvider/src/org/lineageos/lineagesettings/LineageSettingsProvider.java
+@@ -112,13 +112,12 @@
+ 
+         mUserManager = UserManager.get(getContext());
+ 
++        mSharedPrefs = getContext().getSharedPreferences(TAG, Context.MODE_PRIVATE);
+         establishDbTracking(UserHandle.USER_SYSTEM);
+ 
+         mUriBuilder = new Uri.Builder();
+         mUriBuilder.scheme(ContentResolver.SCHEME_CONTENT);
+         mUriBuilder.authority(LineageSettings.AUTHORITY);
+-
+-        mSharedPrefs = getContext().getSharedPreferences(TAG, Context.MODE_PRIVATE);
+ 
+         IntentFilter userFilter = new IntentFilter();
+         userFilter.addAction(Intent.ACTION_USER_REMOVED);
+@@ -175,16 +174,11 @@
+         synchronized (this) {
+             if (LOCAL_LOGV) Log.d(TAG, "Lineage settings will be migrated for user id: " + userId);
+ 
+-            // Rename database files (if needed)
+-            LineageDatabaseHelper dbHelper = mDbHelpers.get(userId);
+-            if (dbHelper != null) {
+-                dbHelper.close();
+-                mDbHelpers.delete(userId);
+-            }
+-            LineageDatabaseHelper.migrateDbFiles(getContext(), userId);
+-            if (dbHelper != null) {
+-                establishDbTracking(userId);
+-                dbHelper = null;
++            // An existing helper can still have readers with unfilled cursors.
++            // Its file migration was handled before publication. A user without
++            // an open helper can still have a legacy DB to rename.
++            if (mDbHelpers.get(userId) == null) {
++                LineageDatabaseHelper.migrateDbFiles(getContext(), userId);
+             }
+ 
+             // Migrate system settings
+@@ -758,6 +752,11 @@
+                 if (LOCAL_LOGV) {
+                     Log.i(TAG, "Installing new lineage settings db helper for user " + userId);
+                 }
++                // Move a pending legacy file before any reader can receive the
++                // helper. Never close a live connection during table migration.
++                if (!mSharedPrefs.getBoolean(PREF_HAS_MIGRATED_LINEAGE_SETTINGS, false)) {
++                    LineageDatabaseHelper.migrateDbFiles(getContext(), userId);
++                }
+                 dbHelper = new LineageDatabaseHelper(getContext(), userId);
+                 mDbHelpers.append(userId, dbHelper);
+             }

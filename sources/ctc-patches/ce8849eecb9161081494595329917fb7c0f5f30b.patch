@@ -1,0 +1,123 @@
+From ce8849eecb9161081494595329917fb7c0f5f30b Mon Sep 17 00:00:00 2001
+From: GuaiYiHu <guaiyihu@foxmail.com>
+Date: Fri, 11 Aug 2017 13:52:29 +0800
+Subject: [PATCH] arm: dts: msm8916: gprimeltectc: Set low-is-dual in simslot
+ node * G5309W is a dual-sim version. * Set this to make libinit read
+ /proc/simslot_count correctly, otherwise, it will cause bootloop.
+
+Change-Id: I4e967b281ef538ec570b9c91dbb6fc721be5cf34
+---
+ .../boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r00.dtsi    | 2 +-
+ .../boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r01.dtsi    | 2 +-
+ .../boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r03.dtsi    | 2 +-
+ .../boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r04.dtsi    | 2 +-
+ .../boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r06.dtsi    | 2 +-
+ .../boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r07.dtsi    | 2 +-
+ .../boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r09.dtsi    | 2 +-
+ .../boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r11.dtsi    | 2 +-
+ 8 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r00.dtsi b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r00.dtsi
+index 327945f72239..9dccf8ead543 100755
+--- a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r00.dtsi
++++ b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r00.dtsi
+@@ -34,7 +34,7 @@
+ 	samsung,simslot {
+ 		compatible = "simslot";
+ 		samsung,sim-slot = <&msm_gpio 106 0x1>;
+-		//low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
++		low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
+ 		status = "ok";
+ 	};
+ 	i2c@78b9000 { /* BLSP1 QUP5 */
+diff --git a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r01.dtsi b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r01.dtsi
+index 507764fe27b0..a95c5fa32df4 100755
+--- a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r01.dtsi
++++ b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r01.dtsi
+@@ -44,7 +44,7 @@
+ 	samsung,simslot {
+ 		compatible = "simslot";
+ 		samsung,sim-slot = <&msm_gpio 106 0x1>;
+-		//low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
++		low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
+ 		status = "ok";
+ 	};
+ 	i2c@78b9000 { /* BLSP1 QUP5 */
+diff --git a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r03.dtsi b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r03.dtsi
+index 89757eee3b34..874718fd51e6 100755
+--- a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r03.dtsi
++++ b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r03.dtsi
+@@ -44,7 +44,7 @@
+ 	samsung,simslot {
+ 		compatible = "simslot";
+ 		samsung,sim-slot = <&msm_gpio 106 0x1>;
+-		//low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
++		low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
+ 		status = "ok";
+ 	};
+ 	i2c@78b9000 { /* BLSP1 QUP5 */
+diff --git a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r04.dtsi b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r04.dtsi
+index ce9772227d80..bdd90ce05a81 100755
+--- a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r04.dtsi
++++ b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r04.dtsi
+@@ -34,7 +34,7 @@
+ 	samsung,simslot {
+ 		compatible = "simslot";
+ 		samsung,sim-slot = <&msm_gpio 106 0x1>;
+-		//low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
++		low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
+ 		status = "ok";
+ 	};
+ 	samsung,vibrator {
+diff --git a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r06.dtsi b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r06.dtsi
+index 176f3dd8acfc..9dce1d22506b 100755
+--- a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r06.dtsi
++++ b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r06.dtsi
+@@ -34,7 +34,7 @@
+ 	samsung,simslot {
+ 		compatible = "simslot";
+ 		samsung,sim-slot = <&msm_gpio 106 0x1>;
+-		//low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
++		low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
+ 		status = "ok";
+ 	};
+ 	samsung,vibrator {
+diff --git a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r07.dtsi b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r07.dtsi
+index f681f4e7aea9..54569a7f693a 100755
+--- a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r07.dtsi
++++ b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r07.dtsi
+@@ -34,7 +34,7 @@
+ 	samsung,simslot {
+ 		compatible = "simslot";
+ 		samsung,sim-slot = <&msm_gpio 106 0x1>;
+-		//low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
++		low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
+ 		status = "ok";
+ 	};
+ 	samsung,vibrator {
+diff --git a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r09.dtsi b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r09.dtsi
+index 2a52bba85e28..ec543e65b3b7 100755
+--- a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r09.dtsi
++++ b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r09.dtsi
+@@ -34,7 +34,7 @@
+ 	samsung,simslot {
+ 		compatible = "simslot";
+ 		samsung,sim-slot = <&msm_gpio 106 0x1>;
+-		//low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
++		low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
+ 		status = "ok";
+ 	};
+ 	samsung,vibrator {
+diff --git a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r11.dtsi b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r11.dtsi
+index ae7f0509724f..49d998a8e072 100755
+--- a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r11.dtsi
++++ b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r11.dtsi
+@@ -34,7 +34,7 @@
+ 	samsung,simslot {
+ 		compatible = "simslot";
+ 		samsung,sim-slot = <&msm_gpio 106 0x1>;
+-		//low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
++		low-is-dual; // If the value of sim-slot gpio is 'low' in 'dual sim' device, you must set this boolean property.
+ 		status = "ok";
+ 	};
+ 	samsung,vibrator {

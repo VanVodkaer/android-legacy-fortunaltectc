@@ -1,0 +1,4 @@
+@echo off
+cd /d "%~dp0"
+python -IB -X utf8 window.py
+if errorlevel 1 pause

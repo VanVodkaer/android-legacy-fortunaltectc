@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* SM-G5309W Rev11 ARM64 laboratory board. Not a 3.10 firmware device tree. */
+&clk_pwm { status = "disabled"; };
+
+&mdss { status = "okay"; };
+
+&mdss_dsi0 {
+	pinctrl-0 = <&ctc_lcd_default>;
+	pinctrl-names = "default";
+	status = "okay";
+
+	ctc_panel: panel@0 {
+		compatible = "samsung,fortunaltectc-hx8389c";
+		reg = <0>;
+
+		vddio-supply = <&pm8916_l6>;
+		reset-gpios = <&tlmm 25 GPIO_ACTIVE_LOW>;
+		enable-gpios = <&tlmm 102 GPIO_ACTIVE_HIGH>;
+		backlight-enable-gpios = <&tlmm 98 GPIO_ACTIVE_HIGH>;
+
+		port {
+			ctc_panel_in: endpoint {
+				remote-endpoint = <&mdss_dsi0_out>;
+			};
+		};
+	};
+};
+
+&mdss_dsi0_phy { status = "okay"; };
+
+&mdss_dsi0_out {
+	data-lanes = <0 1>;
+	remote-endpoint = <&ctc_panel_in>;
+};
+
+&tlmm {
+	ctc_lcd_default: ctc-lcd-default-state {
+		pins = "gpio25", "gpio102", "gpio98";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
+&st_accel {
+	compatible = "st,k2hh";
+	/* MATCH: downstream axis_map_{x,y,z} = 0,1,2 and negate = 1,0,0.
+	 * IIO reports native units, unlike Samsung's scaled evdev events. */
+	mount-matrix = "-1", "0", "0",
+		        "0", "1", "0",
+		        "0", "0", "1";
+	status = "okay";
+};
+

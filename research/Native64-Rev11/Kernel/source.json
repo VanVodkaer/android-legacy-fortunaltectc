@@ -1,0 +1,406 @@
+{
+  "algorithm": "sha256",
+  "base": "bf978eea19f290c604425d5ef2011fe6e50607853ae6619657256d58f17d4ff8",
+  "base_files": 46328,
+  "changed": {
+    "arch/arm64/Kconfig": [
+      "3117945845e08adc62845be3661a3391f1e359909d1c7de7bbf8d4c558aea621",
+      "07c9342b77ca643126318db7acf053b6fa2b33759df81f3353a7391843f3cb56"
+    ],
+    "arch/arm64/include/asm/ctc-splash.h": [
+      null,
+      "45944770c3071aa1fbf2eab3789be2aacf242d6bd373941e541e5144bf8527d9"
+    ],
+    "arch/arm64/include/asm/ptrace.h": [
+      "97aeac0cab04e93d3ab742210598366759ef823cfa870bf6440449eba7a62f77",
+      "dbd2f119765ef6ed7c67e67569c63e3b4779dee14cae8627495caecd69383688"
+    ],
+    "arch/arm64/include/asm/seccomp.h": [
+      null,
+      "0ec8e6c68a768a9ea2eecd300c64d872f9662617e6d77020ce360fec138b073c"
+    ],
+    "arch/arm64/include/asm/syscall.h": [
+      "f230d11745b68ff8d197082bb9bec91f4da03689870cf58757f46c850ad2c0ed",
+      "5721b6fc3fa9ec8c68c6f40f053863cce45f2549b5c4b77bc52a71c5901a707a"
+    ],
+    "arch/arm64/include/asm/thread_info.h": [
+      "adfa41306e173a163df17c392cc0af97f9b67434818f28c4f35ad84f3f3cc45e",
+      "469c0a507e3dd6670270689486b008df603b876b650938411d4da2c1d0b16d08"
+    ],
+    "arch/arm64/include/asm/unistd.h": [
+      "553d049e3b329274511a4a5673dc67e49d863c54640dbf3dd8a90a3913d0cb8c",
+      "c893e857329488621387dd5a0a8a42d7efe42fd42d50e34449470578c7d49f82"
+    ],
+    "arch/arm64/kernel/Makefile": [
+      "c62ed24d14eff7b16bb94a9c5e0f3c22a4cb8e0099d7aa992484153b39de9e58",
+      "a60c4a41f4f5514c139e26c94e090aa36435af5208f598e5972588a557b261e1"
+    ],
+    "arch/arm64/kernel/entry.S": [
+      "8c0288bae7f3144f5dd3fa0db930789a366bcc4c3ba761af3d9a63f26b755550",
+      "c210898bdd736c3d438422b4144250160d4c62cbf39c52d37ead8aa1b42ce023"
+    ],
+    "arch/arm64/kernel/fortuna-ctc.c": [
+      null,
+      "0e49936b5ace5222ca7b58abca29356b5d65770fb2888a357a1979eac51a5ca9"
+    ],
+    "arch/arm64/kernel/ptrace.c": [
+      "446deda692fe78bc5e688fd2da80b62eda980b7c2898935a8880ee12d9f759b1",
+      "c4e3ab005a9bda22a2cf2b6a40b95722b90c730c7c7aeab5ea0acd5deb18ea5b"
+    ],
+    "arch/arm64/mm/init.c": [
+      "07e876d53d40e5c7952948f7913d4b89324fa2218c5bac041573b2e2484d8532",
+      "18e82be990609827b4c5f4a092d8c089ae2c86221275fa88d216f1c2761881a1"
+    ],
+    "drivers/battery/rt5033_charger.c": [
+      "d8d99a6420c5b515dffb4f29cb74f6efdd760fd3b49d51584d9fb890fa6e292d",
+      "8118ccb1df12606455692857bbc5c506a36aee3265eb0d08d8d51e10d0079c16"
+    ],
+    "drivers/char/hw_random/Makefile": [
+      "cc54fb4fd60dac4a28d645decb0c04f0401cdc14c02b0bf0e11ed1e56f40fa6b",
+      "2b83e87251669ac19dc97f30697c9295c5760c271f379ddd4ded3621ff16e115"
+    ],
+    "drivers/char/hw_random/ctr_drbg.c": [
+      null,
+      "62b72a90ce79dd23d6d4198e2fd9183fc98dd7f62517a752c206862984391b7f"
+    ],
+    "drivers/char/hw_random/ctr_drbg.h": [
+      null,
+      "2116033e732e635e5bbeb0720aa4a91307f9292739a01e5403654b3976e7e431"
+    ],
+    "drivers/char/hw_random/fips_drbg.c": [
+      null,
+      "5d8372c6a6263b9f601e04316d0e3cdf93617f8486bc7ca20e2204b77bf945f5"
+    ],
+    "drivers/char/hw_random/fips_drbg.h": [
+      null,
+      "55847bbeeea875b8c6f9edb4924f5670639a9fb84c06e6f75fe0f2da91dec2d7"
+    ],
+    "drivers/char/hw_random/msm_fips_selftest.c": [
+      null,
+      "3cb46fac0d2c235c213c2c333dbfc47a4d8f2254dc98737368296ad048ce17a7"
+    ],
+    "drivers/char/hw_random/msm_fips_selftest.h": [
+      null,
+      "bb8670c23409c51966b71d20fd3598a394bfe4338af94f37ec959d17afef7c21"
+    ],
+    "drivers/char/hw_random/msm_rng.c": [
+      "3e0b06c16526f0e063efb9b665d36ac000be5817ce416450345d5c97cf4ed17a",
+      "491d14ea28c09ff94b152e3b074300ff2852057777d5102e3396d6c8847e043a"
+    ],
+    "drivers/char/hw_random/msm_rng.h": [
+      null,
+      "1c124d2a258e1e656cbba403cb020e63b4f8b466dff2297f8b9cfcf3f62f70d1"
+    ],
+    "drivers/cpufreq/Kconfig": [
+      "332f52f1baa73a321c7a0dcaede5d84d0ab69b1cd6b6d26e9911d80d307aad87",
+      "f1a23bcdd004900fd16c87a45227d200c8f9a4e6c4750d146d984bfac2bd07da"
+    ],
+    "drivers/crypto/msm/Makefile": [
+      "e2ac7e21bef80469442c45b3e21f977e5c8f0eae83ced7dd067dded12eef0673",
+      "19bb40a37e3de7d0e030b7194a248116a803d607ece13cad66112f540e2c35f5"
+    ],
+    "drivers/crypto/msm/compat_qcedev.c": [
+      null,
+      "9963bde34c97676c04121dfef62f00e5ef1d1da55ad586bd12e9f2ea0f55c2ac"
+    ],
+    "drivers/crypto/msm/qce.h": [
+      "a8ec0f8430fa4e9e9b362c0091a1fe8b3e79565ce7369f2a606aa37de29c8763",
+      "8a774859bca805248b0152d959fa4cb8da64446c030fcbeee2957641263a8e6b"
+    ],
+    "drivers/crypto/msm/qce50.c": [
+      "9460d09fa33ede28983d1798f1faba12f6f46dc27a5f3cadb60a86b30c329761",
+      "ee9a4257362bf490f3939d239716870c9040c3a05b679531c44163852e57bb29"
+    ],
+    "drivers/crypto/msm/qce50.h": [
+      "104f509ec9b0c58b6979b96d33fbeefb6cea32661c3794923a90d1f25fd2a75b",
+      "f146d0ebaeb3d3fce66105e2c4eb5d1358b46b8e2eb552af795bdd85b4074dde"
+    ],
+    "drivers/crypto/msm/qcedev.c": [
+      "3dfb72dc545043c848c5a07ca7ab2e86aa63b63afc06d6cfbb3371390db8662d",
+      "b78be4266dc81ad08eb708f14e07e5fb97cfc279039bc51c4372cfde8b4e3a41"
+    ],
+    "drivers/crypto/msm/qcedevi.h": [
+      null,
+      "bc0c3d4bcfaa2ad1600163d027ee42a4fda626520ee6d596196e7e86704884a0"
+    ],
+    "drivers/crypto/msm/qcryptohw_50.h": [
+      "3ed76ea535a788f71b9e95049c5ce11afd73c0acab257ed52df65012d1d7fcef",
+      "82471219be22400789f15e5677faf727083c7d6375117ba4b8b46ba226821ba4"
+    ],
+    "drivers/firmware/Makefile": [
+      "70d1885fefa0d94e9df44ee22f8110a781da3052e0b2c531935454a0dd42028f",
+      "9225cb8d8f6e8ea5abf76c94b1c558c12c17c2dbacba9518bfde636a84a234dd"
+    ],
+    "drivers/firmware/ctc-tz-log.c": [
+      null,
+      "09453ba43d11aa1381c53f0fe85382631e2d794d293f887654c0bd4bd0bc0160"
+    ],
+    "drivers/input/keyboard/gpio_keys.c": [
+      "97ee6ef9a0c892973d0cebc4f6c1f082bf29bb295ea886b4ec3114c2cd8644a6",
+      "3c6329462aad7e2136be2be6e4cc6cc9457701cce2b71871c121a58eb462cb3e"
+    ],
+    "drivers/input/touchscreen/zinitix/zinitix_bt541_ts.c": [
+      "ac61182929259d16557a9d0f75566a13a342dbacbbf4b9acabc05df1cca0f72c",
+      "c52c4d1b6e1a63c154cfa1a6904f0dd5421ebd2d4c9bfc8a873cbdfa2e027092"
+    ],
+    "drivers/media/platform/msm/camera_v2/camera/camera.c": [
+      "aa0cb10c4888056a607cd7bfc7bd3b8d3b480da6aa23afdc2b0f87c4a9a68b59",
+      "1af1e41b39fad1979d920bb4fbd79ef2ca5acda3f1ac0e7a1718f3ee176e85c5"
+    ],
+    "drivers/media/platform/msm/camera_v2/isp/ctc_isp_user32.h": [
+      null,
+      "b9a43faed5cfc70a8f3d92281f03864f078aedcb80335f7f0cdde2000ceab86f"
+    ],
+    "drivers/media/platform/msm/camera_v2/isp/ctc_rev11_compat.h": [
+      null,
+      "5f08df6d8f5227bbb19429bbe636b1ba85451045cabc32a5454d08b987830fc2"
+    ],
+    "drivers/media/platform/msm/camera_v2/isp/msm_buf_mgr.c": [
+      "24bb14effce402be0a0e051f5adc8042d524481e510c5bb7b2071ea86c56451d",
+      "192ecf1ddc1d4155edae459ebc380d7be90dd35d1b60c872c071739d69791641"
+    ],
+    "drivers/media/platform/msm/camera_v2/isp/msm_isp.c": [
+      "17d99ee1885e79c79eff5c271b1c215879283b96cbd6c345a8ecf8939fba64d9",
+      "8ff436f26dbed6db83c6788c269b8a654b76389760b163cf5ea49d6f9bc936e4"
+    ],
+    "drivers/media/platform/msm/camera_v2/isp/msm_isp_axi_util.c": [
+      "51e9709e8051e53ed4a70f6cc5c8b345a1d77890b0106444b22c85920ec44589",
+      "eb40ca494da83e9e870cfc6a042022c5346a102836ed85a1c3616ad91c7e72e6"
+    ],
+    "drivers/media/platform/msm/camera_v2/isp/msm_isp_util.c": [
+      "c7d45385f1e721a2098b7fca3c1738e7223d60167b9b97e71fa0b33bb3e1b16a",
+      "96fe3888379e59281dee5347441e0fb27f07b9a84fba3c3955b48ff13e2dbde7"
+    ],
+    "drivers/media/platform/msm/camera_v2/msm_buf_mgr/msm_generic_buf_mgr.c": [
+      "1de786133f141625046fc9ef544cad0ef1cc3c8c983886e0e01f0c25d52b52b6",
+      "b65e0fa8756bf455969f1e4aeec532bc42459fc0d56c3a63f96557a8d8ecc592"
+    ],
+    "drivers/media/platform/msm/camera_v2/msm_vb2/msm_vb2.c": [
+      "6076c6ca4359d3da8165e48929406ad2de19318bfc3435cc97210124e2ebf31a",
+      "a450ac842dfc6d5f6f66e4bb1825a24e35a3ee6c355c70b7b0443f18c79aa915"
+    ],
+    "drivers/media/platform/msm/camera_v2/pproc/vpe/msm_vpe.c": [
+      "d92778fedae0b63e034abac129ce5f9e1e69136c485fb6dbdfc272ab16f5ac2d",
+      "7e8724029c0d70f12b95a736afac85e7d95da0ac0b9c90fbbb206ae80a184828"
+    ],
+    "drivers/media/platform/msm/camera_v2/sensor/cci/msm_cci.c": [
+      "31ff3191f30280abaf47b2202bcdd933eed6bfc21f9cece2fb8393940de60e81",
+      "a67d0ba48f366bedb658c59090732dce8201b7168289dd74e1016273499dff5f"
+    ],
+    "drivers/media/platform/msm/camera_v2/sensor/eeprom/msm_eeprom.c": [
+      "bb26ace75d18c622c6807914fcb3e89bac78676efff70dda721491b1f6d63d6f",
+      "be469bea74e0a2fcada4bcbf6098f111ed7dcdc836411794e85a2599a5b0c26e"
+    ],
+    "drivers/media/platform/msm/vidc/msm_vdec.c": [
+      "98052ad2fbbe0b5f1b2e9da09c2603bdb3cade71cc80d18db9d87c1d1ad0dd06",
+      "71bc30cd8ab28c6e8bd3f72f8d9f1d52c50f576964630d1b79711faaaca4e165"
+    ],
+    "drivers/media/radio/radio-iris.c": [
+      "17f3847c40ccf39323d1e82eb3e3e01f8265c837c2c07a03689c99b65ebca839",
+      "bf434aa53948a17a96520590ab4e1cd4a3fec2defa2c9f4520fa7aabbc0a6162"
+    ],
+    "drivers/mfd/wcd9xxx-irq.c": [
+      "d55a9899e7c2724a17ada18c4ecf455da5572b799a4811bf451d15c1f5c97a0f",
+      "d7b49cbbd45e0d1a7d112b3311a8bc69450a47c81d29b5e8cf33702d75b20f3a"
+    ],
+    "drivers/misc/Makefile": [
+      "f409eda4e0e47a7ddb8f019295ef6480320f6aa9983dda45d9a754dc2c41f40e",
+      "11cb6f44f5f9763c70c52b6caf26ecfeddfe8bf4087e57f5f295b0e35bd94b40"
+    ],
+    "drivers/misc/compat_qseecom.c": [
+      null,
+      "17d54901774acd0fd0726e908bb8aa8230920ad3d77300579dc900fa7f3c23b8"
+    ],
+    "drivers/misc/ctc-arm64-switch.c": [
+      null,
+      "b5e9779f789c16240dc9fafa4e21f827ee8e5200a20f55c08285718baaf619b2"
+    ],
+    "drivers/misc/qseecom.c": [
+      "40542797d8ec335c975990140399949731016271616e8ffa2b2a7b66e02c2f5f",
+      "c3f9c760a9b68ec736d3ecdf7daf852567a21379c4c101c184171237b078a650"
+    ],
+    "drivers/net/wireless/wcnss/wcnss_wlan.c": [
+      "5a27f3c3c2e87acdf65ac5761cf9b57c1953f5590af15d8cc78305bc023d8ad2",
+      "7b6ec366e65e572f03faaf67d72b9d76af33c63f069558f3c63792338dbca648"
+    ],
+    "drivers/pinctrl/sec-pinmux.c": [
+      "0da5c2765ef4f98d69fe44d3070f5ff95c3cb212f3e0967cbc8b70aa5d068d51",
+      "4e969f949811214f20891820ec4b9b205bea3fd93e1c2c368fec30ff8939f377"
+    ],
+    "drivers/platform/msm/msm_bus/msm_bus_arb_adhoc.c": [
+      "560b4696d64db51746b61bf92ebe1d379d02c3aa1e613db947790852d9e9b4be",
+      "e9f1f83ec5f6fb502427873f230123023ff71050ed035472f467652da204e522"
+    ],
+    "drivers/platform/msm/usb_bam.c": [
+      "9d0ee76d94f5f273dddbf9cda0f197fbd82ffbdd11a6b2b58f98ddc36f4ea1ff",
+      "0c96ee2c8172ffc65cee76ccf24981c56b4476abbcff110f170af40701907ec6"
+    ],
+    "drivers/power/Makefile": [
+      "8cba0b524194fff32f077f051503fadc14922c0e64c3d9602b208ceb0f0a712b",
+      "1d14837e85bf97fb3b91dba148cf5945a9555e9e7d051b3ce72dd7ddaadd4be6"
+    ],
+    "drivers/power/qcom/msm-pm.c": [
+      "babdaf14b6d0e98f659e12a932fefef2951853f122719175aec610833349ad39",
+      "5161008d318d4dc6635422b41f491f56c2cdf31ecbf0963a69839bf933ae0fd4"
+    ],
+    "drivers/sensors/k2hh.c": [
+      "3e9265fe661f1ce3e2ef02ad625c2f0ed3ce97d0470f9c6819749d118857e79f",
+      "f2f63fc54d202d95be009575c49673c8407d582dd86877ccb8c96d79a34cfbd1"
+    ],
+    "drivers/soc/qcom/Makefile": [
+      "00ab01e883b072fc92ee654930a80dd77ec85f9f14ac79371f2da813e4a17804",
+      "10a08461ff2321f2359cfa3feca7879d55d33b324c810222034eb9c6815d72ae"
+    ],
+    "drivers/soc/qcom/bam_dmux.c": [
+      "c9b096bcecb69b29a05c5599b9475265118176547c4ee7ab8c60f55da48bf419",
+      "5b66ada8aece83a499b9060f70af01d40d75b93be698541080dc2d338eb23060"
+    ],
+    "drivers/soc/qcom/ctc-devfreq_cpubw.c": [
+      null,
+      "5f964d8cf2608286831ed8d49c4f854a599ebd75a1037037e6337cc29e437d08"
+    ],
+    "drivers/soc/qcom/ctc-msm8916-thermistor.c": [
+      null,
+      "40bff79c35a7678d4238f5333a75f4c6f5c2234db6bb7ef849b918dee076b433"
+    ],
+    "drivers/soc/qcom/ctc-sec_thermistor.c": [
+      null,
+      "d00c753515ba7047ca7d202c674d00052ab3128e2cbd667f5b990c0a1e424e98"
+    ],
+    "drivers/soc/qcom/scm.c": [
+      "762bc871a2f67b09de4678de5a8643227b012dc9668f209f130b398b20315cb5",
+      "a515adf3bbeee83f738b5dde11b033fa5b789a4675a548f231b7df77f47b9f11"
+    ],
+    "drivers/soc/qcom/watchdog_v2.c": [
+      "f05afbc41245956348884e660b05b40e85b48fe1dd923d3f8b1e720fc832efd6",
+      "8e2b5c8c44b6bed1722669c085b536ec1bd314e34dcd342e924cc23e69464293"
+    ],
+    "drivers/thermal/msm_thermal.c": [
+      "9970d4de0abedc321128e10d2bc316ce17bc7767fa1f4ac0f7f5ae85da531ff8",
+      "5422d62b14e0cb13c1852d4b81ca365eac734decfa5c7c3b29aeaf1c2259858f"
+    ],
+    "drivers/usb/gadget/android.c": [
+      "d03d2cee38ef85fb4557c2a4c664fe58bdf4cb9f63d4b8d3a3b94d5246d74a47",
+      "c2aa674a1898449d24b14c460b189b8e33fad2fc1d00ebea7205a9c07795a426"
+    ],
+    "drivers/usb/gadget/f_conn_gadget.c": [
+      "5dae93c20d3a2a94815a44b1289aa553588a30965aa24cb57d38d7ace3bb3544",
+      "e9a36c52655f3a84c1f8f0422a299b6520bd060c6e81053a41a857df424187c9"
+    ],
+    "drivers/video/msm/mdss/mdss_compat_utils.c": [
+      "26e08d01a721d58aaa7de3352a31e56507070850d413ac802edeed2ff6b09209",
+      "a0dd1632eee9e2f05286fae9feb307c7bb3e0f2c06fceec410ab4bd027123a93"
+    ],
+    "drivers/video/msm/mdss/mdss_fb.c": [
+      "5b7589b1efd8a76ae11935dedf5596d1d2ea74fc568f9598046c5858facf0a91",
+      "2a366a47060e1b270669f1c4435992ee5bc5c85c8c817d81e9d4f9f4d22d66ba"
+    ],
+    "drivers/video/msm/mdss/mdss_mdp_pp.c": [
+      "e9454f9b73567927880ebf921c10f78c847ae01071c84d78958550882fcede12",
+      "8557f8d6e7b732a3d9a098889ed00e7d53d59ef6391a3cfb3de44dbb1ee30fbf"
+    ],
+    "drivers/video/msm/mdss/mdss_mdp_splash_logo.c": [
+      "224fe5a6c22dcf49e9e1e5200c451a9be64aa8e6bc2c50a0329fe178f86c9c29",
+      "97b0eac388af9d5ba428ddc4012a331d35942d658aebaa5c173c3d09a971ff63"
+    ],
+    "fs/exfat/exfat.c": [
+      "109c2cfb25cb46ea2bbd0318d90923799b086cf23561043d405604da3b2d8376",
+      "e55dbb482098b4c0193d5432b89fff7b3c9b186edac8073a38deb07bcdb494ed"
+    ],
+    "fs/ext4/super.c": [
+      "c9f0b5a4924cafaa6154ea02d213d504d5fbd452e7513af304a6ced9b29be696",
+      "445878d905f97d3b01ccd114d0b9de5c27fa113b217904d85d82d887950e47f6"
+    ],
+    "fs/sdcardfs/packagelist.c": [
+      "c02bb50c73fa73db1fd42ac09ac432a3ad1d2207f59aaa2f1ec66925205db363",
+      "b161b202908dfd09d0fdf8610abc41dc9a1922f294b37e8bbca61d267c57ffb5"
+    ],
+    "include/asm-generic/pgtable.h": [
+      "8b8c7310a7fec764d525d8ca55703dfecec8ec00bc10d18773032855b6d796d8",
+      "ceac609232f3810a3ca4527202e25c8dc124948a23c843f2de07f37412e02c4b"
+    ],
+    "include/asm-generic/seccomp.h": [
+      null,
+      "d8b57a16b25e9b9035eaf88df3bb63c4d740f05ace9f18f4611d5ce52d21dc85"
+    ],
+    "include/linux/msm-sps.h": [
+      "ddad145b38680efdde70f31569b26a399940914398e689d632c916c4ed7cb351",
+      "d77fd6bb20b153c7422e874905220627ad3e0b8f4705969760e113821c4ec692"
+    ],
+    "include/linux/qcrypto.h": [
+      null,
+      "b683deeb5fb23682d811de2c7cf45fb0c5b0a58f69732f953203452c2760b35f"
+    ],
+    "include/media/msmb_isp.h": [
+      "bdb1e226b3f699a1f991845eced09bc81f34698299f67ad8cfc3a50f8bcaa41d",
+      "f2585c3713f904331374fbe6787c322c3a8cfd77d155b84ec6fa3d37aa9ad880"
+    ],
+    "include/net/cfg80211.h": [
+      "9e61ad4dc42bd6edd8ada6587a89646936d5923c59b1b3c5e5ad5c945f69426f",
+      "323d73e998d656f05aa282afa0ed4dc5bcc7dec694cfff6b377c0db732fb7432"
+    ],
+    "include/soc/qcom/qseecomi.h": [
+      "5682be4e09fbd402e92db9b3b2695f8c32958f420f1fd086b4d2a2a29592d930",
+      "d3cdb240f27143afd33411beaa8fbfa57d2d7978fa31b3c612410e38ad2be56f"
+    ],
+    "include/soc/qcom/scm.h": [
+      "5e109c621e5994716081b8637d6239559af3d92564a6d795ad15508e4ee32740",
+      "f675b9a6f4f286734ecb797b675a55d0b4aac91ad6cc8f25c0bdf8219fd856bd"
+    ],
+    "include/uapi/linux/audit.h": [
+      "cfb5acf8ae9f50c097a2c68c3c76c6d4e922e4c5f4dacda3912df9fa2474ddf2",
+      "83b235b2dd038570d63becb3350bd6bb90fd25c519a34815bcfb97eff08789dc"
+    ],
+    "include/uapi/linux/compat_qcedev.h": [
+      null,
+      "6ebcf3186390ec31397a8d15a625279e35aa23925b5d4c5c52c68cfe5579fdeb"
+    ],
+    "include/uapi/linux/compat_qseecom.h": [
+      null,
+      "eaf196f92d04181ec59401a62b88e3deb7403f5a3e76fac1ba1767a94a4d22a9"
+    ],
+    "include/uapi/linux/fips_status.h": [
+      null,
+      "d273f360750dd0dbaf725cc4162c91b2275b28b697ad5e5f172dfea38d8c724a"
+    ],
+    "include/uapi/linux/qcedev.h": [
+      "436f9104245b0e9a89b258503f361a71d9714ff3b9f822bf97efbe5676369d52",
+      "d0f6a0577886b7268635a2956d02b46bd12e981311dc0e8f7cb3c2da72ed5a9a"
+    ],
+    "include/uapi/linux/qseecom.h": [
+      "8abc7a611f9d457fdbdd9da42a922ccf1d6eaa4cc6ffadef67b111ae7454a7f6",
+      "4d536d4b6304c726f0b338ca945535c02f95e97f1f80b9bea53226340654f316"
+    ],
+    "include/uapi/linux/v4l2-controls.h": [
+      "1044e552231684fab85f7f95874f54b9266138a6d6eed02cb5e8290878abf047",
+      "bde8f6cfd1c095c0aab398dad37917da8fa24544177288c61385c548fda138a7"
+    ],
+    "kernel/printk.c": [
+      "699ad45735db28cf91e95c71ce8e27eb40e4cf705d0601b55e0eca01838582f2",
+      "dd98cb0ddb379e4fb1d38ed438c41494e8fe87a70684882857975d1edd8673c3"
+    ],
+    "mm/page_alloc.c": [
+      "fe4662f802220b9ee8c9867e6f03296c626b86ea944dcb720cf7091948d22e5c",
+      "10990f15b5731b5a6b7f57e85502a8fa0fe729f8ecada4d74c1c1094dcb55b78"
+    ],
+    "net/netfilter/xt_qtaguid.c": [
+      "ec17338391778218c39e81db8c8fd07aaa67981d2c90b4a9fc30fe201d30969d",
+      "956bc49721d684efd7f2e3fbed88a7521b9de13dc15f8e6c20581225ea2af4dc"
+    ],
+    "net/netfilter/xt_quota2.c": [
+      "cc7c8658d36b4c8aa9ce7926196edecb558a283eaacb364ebd58c4ca7aea138e",
+      "cfb8195887d93b869f96b4066f1409e5338c2e5e73e248531f3a61a2ae0c4b9e"
+    ],
+    "sound/soc/msm/Kconfig": [
+      "610bc49b7b12ba91ed3c2ce83b5b0a2105452c7c6faa59c9eb84d78387e157eb",
+      "f97405cdcb5b78ca15f4c413dce421dc78a4c16fd8d07c513872ec29eefbf05f"
+    ],
+    "sound/soc/msm/msm8x16.c": [
+      "2fdf1959f8fa3b3e99115d81ff038434d96fcb258244b1603e4319fe7ab399aa",
+      "ed533fb3ef74f0157f1e1dd3a5961d92a3b51240012dd8f42d97add47625dc30"
+    ]
+  },
+  "patch": "19ebcd1d01cb529a28502cc9ba6b020cb350b9f60c3bcfa06e8e7754c1135a22",
+  "result": "1ad1c0f38aa0011c578b5b2d56fcfc4f3642c458b209f283eda1d5745af595c2",
+  "result_files": 46353
+}

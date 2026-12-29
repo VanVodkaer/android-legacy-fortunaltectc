@@ -1,0 +1,114 @@
+{
+  "build": {
+    ".config": "ba96149b4616decc67fde3d88a12c04dd77f30e5d6906cf134f568eac1ad33be",
+    "arch/arm64/boot/Image": "5ad1017689a8020d828741652bdbd5d5832ed0ca09f6ace34db22fbe562e3c60",
+    "arch/arm64/boot/Image.gz": "ed96f6c98afb0f67460dde9102c306d1fd8dc4b6c38903e108d3e7358f1a8559",
+    "vmlinux": "6fcf5ee57277582708df91765eeadbbe5ac689cbbff44b4ac2c697a120030b5d"
+  },
+  "config": {
+    "ARCH_MMAP_RND_BITS": [
+      null,
+      "24"
+    ],
+    "ARCH_MMAP_RND_BITS_MAX": [
+      null,
+      "24"
+    ],
+    "ARCH_MMAP_RND_BITS_MIN": [
+      null,
+      "18"
+    ],
+    "ARCH_MMAP_RND_COMPAT_BITS": [
+      null,
+      "16"
+    ],
+    "ARCH_MMAP_RND_COMPAT_BITS_MAX": [
+      null,
+      "16"
+    ],
+    "ARCH_MMAP_RND_COMPAT_BITS_MIN": [
+      null,
+      "11"
+    ],
+    "CTC_DT_SIMSLOT": [
+      null,
+      "y"
+    ],
+    "EXT4_FS_POSIX_ACL": [
+      null,
+      "y"
+    ],
+    "FB_SYS_COPYAREA": [
+      "y",
+      null
+    ],
+    "FB_SYS_FILLRECT": [
+      "y",
+      null
+    ],
+    "FB_SYS_FOPS": [
+      "y",
+      null
+    ],
+    "FB_SYS_IMAGEBLIT": [
+      "y",
+      null
+    ],
+    "FB_VIRTUAL": [
+      "y",
+      null
+    ],
+    "FS_POSIX_ACL": [
+      null,
+      "y"
+    ],
+    "GENERIC_ACL": [
+      null,
+      "y"
+    ],
+    "HAVE_ARCH_MMAP_RND_BITS": [
+      null,
+      "y"
+    ],
+    "HAVE_ARCH_MMAP_RND_COMPAT_BITS": [
+      null,
+      "y"
+    ],
+    "NETFILTER_XT_MATCH_POLICY": [
+      null,
+      "y"
+    ],
+    "TMPFS_POSIX_ACL": [
+      null,
+      "y"
+    ]
+  },
+  "delta": {
+    "abi-calls.diff": "36a56f603e6611b09bbc0971ff27ce8a5fdf8f4c659aa7281464773992d9a816",
+    "binder-context.diff": "9a230f6744baf44b2c5fd8e7d878c99f5de28baba4b935e6ef62436ecf2fe5f4",
+    "clock-abi.diff": "1643189185bda8c78740a529725754a4e802c91e48ea603873efceaf1b591c7d",
+    "mmap-abi.diff": "2610109de905ff2285178393787fc307bfe89bb9e1c1b125abcd6c8e3f220fd8",
+    "time64-compat.diff": "878e9c222d7fad3a8401edd6983890386daae7ae63d8d0f7eaa9775365ec5312"
+  },
+  "inputs": {
+    "IO1/compile.sh": "44f017904cdcf1b0e568d3447296b13d765d85e263b81c9d5728444b31d4ed16",
+    "IO1/edits.json": "65a14c3800652dbfbc18b2dcfe4b5e85324c5eb56c747c4c72cc5155d890e9d0",
+    "IO1/io1.patch": "a934896bc99b3da95b22e0605c8bb242211ffbd22fbbf7b7aaee99ba8b6a5c07",
+    "slot_lab/ctc_slot.c": "623ec4de73dd74aacc1ebf9bff0ee3a8da06d079cdf6a37f5f907aa8ce2b7611",
+    "slot_lab/slot_kernel.py": "fd76b8db159b8315978d29edb4c6d4d7901fac2a6bfedc1509c8dbee3de08e86"
+  },
+  "symbols": [
+    "sys_clock_gettime",
+    "sys_clock_getres",
+    "sys_getrandom",
+    "sys_memfd_create",
+    "sys_seccomp",
+    "linux_arm32_domain_init",
+    "sys_call_table",
+    "compat_sys_call_table",
+    "binder_transaction",
+    "ext4_set_acl",
+    "ctc_slot_probe"
+  ],
+  "version": "io3"
+}

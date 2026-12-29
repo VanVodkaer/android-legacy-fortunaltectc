@@ -1,0 +1,9 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+if "%~1"=="" (
+  python -IB -X utf8 inspect_apk.py
+) else (
+  python -IB -X utf8 inspect_apk.py "%~f1"
+)
+if errorlevel 1 pause

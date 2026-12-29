@@ -1,0 +1,59 @@
+--- a/include/uapi/linux/v4l2-controls.h
++++ b/include/uapi/linux/v4l2-controls.h
+@@ -907,8 +907,17 @@
+ 
+ #define V4L2_CID_MPEG_VIDC_VIDEO_BFRAME_Y_RANGE \
+ 		(V4L2_CID_MPEG_MSM_VIDC_BASE + 62)
+ 
++/* CAF VIDC userspace ABI. Lower control numbers are unchanged. */
++#define V4L2_CID_MPEG_VIDC_VIDEO_PRIORITY \
++		(V4L2_CID_MPEG_MSM_VIDC_BASE + 73)
++
++enum v4l2_mpeg_vidc_video_priority {
++	V4L2_MPEG_VIDC_VIDEO_PRIORITY_REALTIME_ENABLE = 0,
++	V4L2_MPEG_VIDC_VIDEO_PRIORITY_REALTIME_DISABLE = 1,
++};
++
+ /*  Camera class control IDs */
+ 
+ #define V4L2_CID_CAMERA_CLASS_BASE 	(V4L2_CTRL_CLASS_CAMERA | 0x900)
+ #define V4L2_CID_CAMERA_CLASS 		(V4L2_CTRL_CLASS_CAMERA | 1)
+--- a/drivers/media/platform/msm/vidc/msm_vdec.c
++++ b/drivers/media/platform/msm/vidc/msm_vdec.c
+@@ -484,8 +484,17 @@
+ 		.type = V4L2_CTRL_TYPE_INTEGER,
+ 		.minimum = 0x0,
+ 		.maximum = 0xffffff,
+ 		.default_value = DEFAULT_VIDEO_CONCEAL_COLOR_BLACK,
++		.step = 1,
++	},
++	{
++		.id = V4L2_CID_MPEG_VIDC_VIDEO_PRIORITY,
++		.name = "Session Priority",
++		.type = V4L2_CTRL_TYPE_INTEGER,
++		.minimum = V4L2_MPEG_VIDC_VIDEO_PRIORITY_REALTIME_ENABLE,
++		.maximum = V4L2_MPEG_VIDC_VIDEO_PRIORITY_REALTIME_DISABLE,
++		.default_value = V4L2_MPEG_VIDC_VIDEO_PRIORITY_REALTIME_DISABLE,
+ 		.step = 1,
+ 	},
+ };
+ 
+@@ -2043,8 +2052,18 @@
+ 		property_id = HAL_PARAM_VDEC_CONCEAL_COLOR;
+ 		property_val = ctrl->val;
+ 		pdata = &property_val;
+ 		break;
++	case V4L2_CID_MPEG_VIDC_VIDEO_PRIORITY:
++		/* ABI: 0 means realtime. The existing HFI packet expects a
++		 * positive enable flag. Convert here, leaving all other HFI
++		 * users and the encoder unchanged.
++		 */
++		property_id = HAL_CONFIG_REALTIME;
++		hal_property.enable =
++			ctrl->val == V4L2_MPEG_VIDC_VIDEO_PRIORITY_REALTIME_ENABLE;
++		pdata = &hal_property;
++		break;
+ 	default:
+ 		break;
+ 	}
+ 

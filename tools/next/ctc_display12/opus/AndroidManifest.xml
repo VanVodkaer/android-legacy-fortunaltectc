@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ctclab.audiocheck" android:versionCode="1" android:versionName="1.0">
+ <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="32"/>
+ <application android:label="音频解码自检" android:allowBackup="false" android:hasCode="true" android:usesCleartextTraffic="false"/>
+ <instrumentation android:name="org.ctclab.audiocheck.Probe" android:targetPackage="org.ctclab.audiocheck" android:label="本地音频解码自检"/>
+</manifest>

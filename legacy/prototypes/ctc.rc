@@ -1,0 +1,51 @@
+import /system/etc/init/hw/init.rc
+import /system/etc/init
+import /system_ext/etc/init
+import /product/etc/init
+import /odm/etc/init
+import /vendor/etc/init
+
+on early-init
+    write /dev/kmsg "CTC-DIAG early-init @RUN@"
+
+on early-fs
+    write /dev/kmsg "CTC-DIAG yielddisk"
+    exec u:r:shell:s0 shell shell -- /system/bin/sleep 1
+
+on post-fs-data
+    write /dev/kmsg "CTC-DIAG post-fs-data"
+
+on property:init.svc.surfaceflinger=running
+    write /dev/kmsg "CTC-DIAG surfaceflinger"
+
+on property:init.svc.zygote=running
+    write /dev/kmsg "CTC-DIAG zygote"
+
+service ctccheck /system/bin/sh /postinstall/ctc.sh
+    disabled
+    oneshot
+    user shell
+    group shell log readproc graphics input
+    seclabel u:r:shell:s0
+
+service ctcstats /system/bin/sh /postinstall/ctc.sh stats
+    disabled
+    oneshot
+    user shell
+    group shell log readproc
+    seclabel u:r:shell:s0
+
+on boot
+    write /dev/kmsg "CTC-DIAG boot"
+    start ctcstats
+
+on property:sys.boot_completed=1
+    write /dev/kmsg "CTC-DIAG completed"
+    start ctccheck
+
+on property:init.svc.ctccheck=running
+    setprop sys.ctc.armed 1
+
+on property:init.svc.ctccheck=stopped && property:sys.ctc.armed=1
+    write /dev/kmsg "CTC-DIAG check finished"
+    setprop sys.powerctl reboot,recovery-test

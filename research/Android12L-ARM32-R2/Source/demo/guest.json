@@ -1,0 +1,25 @@
+{
+  "arch": "arm",
+  "guest_system": "4117ddce15330cd4f121250e1ccdb154de815fe498a0277e00e861ecdbcfc494",
+  "ime": {
+    "preinstalled": true,
+    "primaryCpuAbi": "armeabi-v7a",
+    "sha256": "0551b80a2d04150e68e1e923192368a9aa54f83e1715183a8197d9db94bd5219",
+    "versionCode": 111
+  },
+  "sdk": 32,
+  "sha256": {
+    "Probe32.apk": "21182cf82aa3651e295e2ed53c15b292b77deee6bbb65cd5dd364fdb6a803752",
+    "TestInput.apk": "5b01930c1f806d0765f0232cb71006cf1a1ae317f2c518c4c05447ac4a872212",
+    "WeichiARMv7.apk": "1accb5fb143c0c844370be29fa555725ac69a3b36ed0f1042af85ad7dc42b486",
+    "first.gz": "6d0c4db6fca35ba0f4bc58163b89d8281ddb3e8cd999702c9f3a2ed0f796287c",
+    "monitor_init.py": "675c99e4130925cc7c059f7876d9d1ec2cc487e8cb9cfa38d38781f9f9e3d72a",
+    "run_android_lab.py": "e4084cc5f3593de07d5b6baa3f66b88061b9b9c89f1c5e0303318f1f7081374b",
+    "system.ext4": "c5104e5ca6e2cec9a8186483a0b377df04778d5978b2dd78370da3298e12b4dd",
+    "virtual-changes.json": "41adc13928c04defe295ef563c2ff013d5b2d7a244c9dec4432bfd26af333931",
+    "virtual.delta": "080f11403466bfb9ebdfc0257537ef16a55d48ad5c2ff71eabf5093102ccdb00",
+    "zImage": "1a192cdfb7edeb61e74231d865dcb7b923e0343ef0b8725547dd894efbb4961f"
+  },
+  "source": "ctc",
+  "source_ramdisk": "4b3e8a31549bea0b4e04dfff8f6de333e4ccf4ed9303b0f7f2e64f5e373f3b1c"
+}

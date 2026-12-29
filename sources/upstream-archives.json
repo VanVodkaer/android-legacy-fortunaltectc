@@ -1,0 +1,42 @@
+[
+  {
+    "source": "gcc4.9.tar.gz",
+    "bytes": 36271900,
+    "sha256": "42252bd6a2c6707a6d045f2894200edd527f5213487d71c568765533013a04b7"
+  },
+  {
+    "source": "lineage-18.1-20220120-UNOFFICIAL-fortunalteub-V6stable.zip",
+    "bytes": 509558298,
+    "sha256": "ece2cba9f7ef9b28f6f7ac83781eff543dad859f41d25542ffe1cbbc122c98a1"
+  },
+  {
+    "source": "msm8916-17.1.tar.gz",
+    "bytes": 139359727,
+    "sha256": "61ec6a2f24ceecfdb6e59accf89197c3124639c79fa9d1e10096e24b3733d52e"
+  },
+  {
+    "source": "msm8916-18.1.tar.gz",
+    "bytes": 138724617,
+    "sha256": "3b8abf5c3088145331404671894965424ad332b579d94c02c6337419b27395a6"
+  },
+  {
+    "source": "msm8916-ctc14.tar.gz",
+    "bytes": 135673362,
+    "sha256": "c48d36045494421b074e385569ba4595964ae921c19357ec4c8d82af1d5856a3"
+  },
+  {
+    "source": "msm8916-kk-stock.tar.gz",
+    "bytes": 127601090,
+    "sha256": "8f717226e37989524762be979751bde5e30416e4c92ffc9906ecec3f40e2f567"
+  },
+  {
+    "source": "vendor14.tar.gz",
+    "bytes": 108757319,
+    "sha256": "8aa703d40c6274b594aeec65508da6194e182537a0cf0bd2dad4aa9f3c1f7d86"
+  },
+  {
+    "source": "vendor18.tar.gz",
+    "bytes": 167676498,
+    "sha256": "e2f6901e8dd3745c2bdbfb7897a2a487d52cd3ba556cf0e1e2d47a37a646870a"
+  }
+]

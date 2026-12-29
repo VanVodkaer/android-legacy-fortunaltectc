@@ -1,0 +1,4 @@
+# Virtual disks are all prepared before SELinux and the second-stage init.
+on fs
+    mount_all /vendor/etc/fstab.ctcvirt
+

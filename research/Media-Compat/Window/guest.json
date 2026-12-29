@@ -1,0 +1,46 @@
+{
+  "arch": "arm64",
+  "guest_system": "9b14697194504f17b768e22333985ae34e96d94bca8e2e3d36d25b05c5d94ac3",
+  "ime": {
+    "apk_bytes": 45935104,
+    "libraries": {
+      "libFcitx5Config.so": "00b20a27c1ddbc8830724313729da9c81ce7a38fb157f74df965bca96f143d59",
+      "libFcitx5Core.so": "e4c4340d43159ee9f42da785ae2db374ef835ef12c291afa032d43b95320fdad",
+      "libFcitx5Utils.so": "75fbf7ba4f72bb9ce2fb24425b7c5ddaaf3e2fe1a7431b34aa74d31c16e5e662",
+      "libIMECore.so": "f395de1ab8b76e4dbf4ac5eff670b6c5b2f14838f354d6fec709324630d25762",
+      "libIMEPinyin.so": "46987174f436ad1210903aa402efa64ee42bc49c6dbc4b8b15cc16d6eae176c6",
+      "libIMETable.so": "58b3dbec75d1bae1e7ab964934cea9c40e5433a367161162a50bb9ea6c546ac4",
+      "libandroidfrontend.so": "5c8eba97e36633c6ef1f4291da8c74964db1d26fd9f072751ec26f14c23d4b2f",
+      "libandroidkeyboard.so": "393329ceb6f7da58b1513e7064b5ab7cf164e32f4c4f084ae0bb7462136c99ea",
+      "libandroidnotification.so": "4d1bd684b724e26537c8939feac02a388d429b4186c519000622fddce7c67ead",
+      "libc++_shared.so": "b17919df195f29b0a238468c04171b93cedcdffbe0d30cdc634327cf7f7889bc",
+      "libchttrans.so": "06b73e89b1c9e42297abc965cb8d487cb2c930f92e1847019a0cbbf5c2c18db1",
+      "libclipboard.so": "0f6d000a98c94eb75bf11124488e6fde2d8aa5139638c8434dc65b1f4bf552d2",
+      "libfullwidth.so": "9abe7cb987e5e6ccc48c3120582c6724345b74903635171f699631917c73211c",
+      "libimselector.so": "a12f853072e181933a754b50a534064a101c5c0ff46ec48fba73cd5d32b4dba6",
+      "libluaaddonloader.so": "32cbb7594c6756eab42f814dc051920b7ebbaaaf6c382b36b9e3fa9f11eb2810",
+      "libnative-lib.so": "e2a71ebcf73ebe52b3664d18ef966364dbd5e6c53869bc29876c81be2f8f781b",
+      "libpinyin.so": "d8b92d148596b7ec75c93beafdba02cfd7aa5d02c2226613e85b61b07e76cfd8",
+      "libpinyinhelper.so": "7411484c45cdd0421f64e83a9099818adf73714c3b6e61e29bc2af2077dd4e3f",
+      "libpunctuation.so": "f956144ef28faadbee80a89dfbd9c83a4e7b05139d7d70664d007f49a4ee52de",
+      "libquickphrase.so": "150e183a6cb637775e7987d68f429d912d839e5e7c7a78679705f43a56d04873",
+      "libscel2org5.so": "a58957595cbda7f28aa65590dcd622f76fa0ad6c2cf9c700df3fef7a6d9f2c9b",
+      "libspell.so": "8265f0a2c0fdc00afbf17b20c1fdbec3e57633e61c73fc06733b9ccafe5df5f7",
+      "libtable.so": "819688c8897ddf8d082f7b507d055dfa0053f5de283836ba5447d0efcd08932d",
+      "libunicode.so": "33f9cee2a1cc48373beb41e1ca512f96a4e864ecc70d8e3cd50b0d3ea4102982"
+    },
+    "preinstalled": true,
+    "primaryCpuAbi": "arm64-v8a",
+    "sha256": "8e5de1036aea1f55895b39b4fc25a2d563e7b0663fa2708c86598f81768b106d",
+    "versionCode": 112
+  },
+  "sdk": 32,
+  "sha256": {
+    "TestInput.apk": "64e31f0c90b56c5fe205bf6c87c10dfeb7e11ff424354f75f5218e49932fa4e2",
+    "Weichi64.apk": "b09f994527ef1c468aa3ed5e8594e000473ef44e6ae7ba04240cf2dfbc517bc0",
+    "first.gz": "310ae0af857bd632f87d98ddf1da6e9d337a55e80ca5dadff9f8880fd52ec971",
+    "system.ext4": "9b14697194504f17b768e22333985ae34e96d94bca8e2e3d36d25b05c5d94ac3"
+  },
+  "source": "a53",
+  "source_system": "c12bc15f6221855883a5cad1bbf2c7c243b85047bd52722e87ef8734fc28d991"
+}

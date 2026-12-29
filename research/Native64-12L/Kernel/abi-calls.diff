@@ -1,0 +1,40 @@
+--- a/include/uapi/asm-generic/unistd.h
++++ b/include/uapi/asm-generic/unistd.h
+@@ -694,7 +694,18 @@
+ __SYSCALL(__NR_finit_module, sys_finit_module)
+ 
+ #undef __NR_syscalls
++#if defined(__aarch64__)
++/* Slots 274..276 stay reserved. */
++#define __NR_seccomp 277
++__SYSCALL(__NR_seccomp, sys_seccomp)
++#define __NR_getrandom 278
++__SYSCALL(__NR_getrandom, sys_getrandom)
++#define __NR_memfd_create 279
++__SYSCALL(__NR_memfd_create, sys_memfd_create)
++#define __NR_syscalls 280
++#else
+ #define __NR_syscalls 274
++#endif
+ 
+ /*
+  * All syscalls below here should go away really,
+--- a/arch/arm64/include/asm/unistd32.h
++++ b/arch/arm64/include/asm/unistd32.h
+@@ -401,7 +401,15 @@
+ __SYSCALL(377, compat_sys_process_vm_writev)
+ __SYSCALL(378, sys_ni_syscall)			/* 378 for kcmp */
+ 
+-#define __NR_compat_syscalls		379
++__SYSCALL(379, sys_ni_syscall)
++__SYSCALL(380, sys_ni_syscall)
++__SYSCALL(381, sys_ni_syscall)
++__SYSCALL(382, sys_ni_syscall)
++__SYSCALL(383, sys_seccomp)
++__SYSCALL(384, sys_getrandom)
++__SYSCALL(385, sys_memfd_create)
++
++#define __NR_compat_syscalls		386
+ 
+ /*
+  * Compat syscall numbers used by the AArch64 kernel.

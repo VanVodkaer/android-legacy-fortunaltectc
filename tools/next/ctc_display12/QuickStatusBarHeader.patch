@@ -1,0 +1,7 @@
+--- a/frameworks/base/packages/SystemUI/src/com/android/systemui/qs/QuickStatusBarHeader.java
++++ b/frameworks/base/packages/SystemUI/src/com/android/systemui/qs/QuickStatusBarHeader.java
+@@ -110,3 +110,3 @@
+     @NonNull
+-    private List<String> mRssiIgnoredSlots;
++    private List<String> mRssiIgnoredSlots = java.util.Collections.emptyList();
+     private boolean mIsSingleCarrier;

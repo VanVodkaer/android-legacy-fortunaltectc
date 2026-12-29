@@ -1,0 +1,5 @@
+# libqmi_client_qmux is used by the location service and rild. Keep just
+# this diagnostic option readable. Do not grant setters or enable logging.
+vendor_internal_prop(vendor_ctc_qmi_mask_prop)
+get_prop(hal_gnss_default, vendor_ctc_qmi_mask_prop)
+get_prop(rild, vendor_ctc_qmi_mask_prop)

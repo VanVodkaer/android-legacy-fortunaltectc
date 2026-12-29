@@ -1,0 +1,8 @@
+{
+  "apex/com.android.art/lib/libartbase.so": "out/soong/.intermediates/art/libartbase/libartbase/android_arm_armv8-a_cortex-a53_shared_apex31/libartbase.so",
+  "apex/com.android.art/lib64/libartbase.so": "out/soong/.intermediates/art/libartbase/libartbase/android_arm64_armv8-a_cortex-a53_shared_apex31/libartbase.so",
+  "bin/bpfloader": "out/soong/.intermediates/system/bpf/bpfloader/bpfloader/android_arm64_armv8-a_cortex-a53/bpfloader",
+  "bin/init": "out/soong/.intermediates/system/core/init/init_second_stage/android_arm64_armv8-a_cortex-a53/init",
+  "bin/netd": "out/soong/.intermediates/system/netd/server/netd/android_arm64_armv8-a_cortex-a53_cfi/netd",
+  "lib64/libprocessgroup_setup.so": "out/soong/.intermediates/system/core/libprocessgroup/setup/libprocessgroup_setup/android_arm64_armv8-a_cortex-a53_shared/libprocessgroup_setup.so"
+}

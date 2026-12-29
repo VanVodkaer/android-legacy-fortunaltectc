@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>三星 SM-G5309W · 使用与维护</title>
+<style>
+:root{--ink:#102e33;--muted:#49666b;--fine:#d2e0dd;--accent:#006b5a;--paper:#fff;--page:#eef4f1;--deep:#0c3439;--mint:#b1f1b7;--amber:#804510}
+*{box-sizing:border-box}body{margin:0;background:var(--page);font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:16px;line-height:1.78;color:var(--ink);overflow-wrap:anywhere}body,table{font-variant-numeric:tabular-nums}
+main,nav,footer{max-width:1152px;margin:auto;padding:0 34px}nav{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;padding-top:22px;padding-bottom:21px;font-size:14px}nav strong{margin-right:auto;font-weight:800;letter-spacing:.05em}nav a{color:var(--muted);text-decoration:none}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#00473e;text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid #df7c25;outline-offset:5px}
+header{background:var(--deep);color:#fff;display:grid;grid-template-columns:1.4fr 1fr;gap:36px;border-radius:24px;padding:38px 42px;align-items:center}
+header p{color:#d8e7e1;max-width:603px;margin:12px 0 21px}header .eyebrow{color:var(--mint)}.eyebrow,.label{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+h1,h2,h3,p,figure{margin-top:0}h1{font-size:clamp(34px,4vw,51px);line-height:1.28;letter-spacing:-.025em;margin:8px 0 12px}h2{font-size:26px;line-height:1.4;letter-spacing:-.02em;margin:3px 0 10px}h3{font-size:18px;margin-bottom:5px;line-height:1.5}p{margin-bottom:13px}.sub{color:var(--muted);font-size:14px;line-height:1.7}
+.chips,.buttons{display:flex;gap:10px 15px;flex-wrap:wrap;align-items:center}.chips{gap:8px}.chips span{font-size:13px;font-weight:600;background:#224b4e;color:#d9f5ed;padding:3px 11px;border-radius:7px}
+.button{display:inline-block;line-height:1.4;padding:12px 17px;font-weight:700;text-decoration:none;border-radius:9px;background:var(--accent);color:white;font-size:15px}
+.button:hover{background:#005347;color:white}header a{color:white}header a:hover{color:var(--mint)}header .button{background:var(--mint);color:#10343a}header .button:hover{background:#ddf9cc;color:var(--ink)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px;border-left:1px solid #406265;padding:8px 0 8px 32px}.stats b,.stats small{display:block}.stats small{font-size:13px;color:#bedad5}.stats b{font-size:25px;margin-bottom:2px;font-weight:650;letter-spacing:-.02em;line-height:1.5}.stats .stamp{grid-column:1/-1;font-size:12px;color:#d7e5df;border-top:1px solid #406265;padding-top:13px}
+.notice{margin:16px 0 20px;background:#fff4dc;border:1px solid #f3dfb6;color:#663b11;padding:12px 19px;font-size:14px;border-radius:11px}.notice b{color:#743d06}
+section{border:1px solid var(--fine);background:var(--paper);padding:29px 32px;border-radius:18px;margin:0 0 20px;scroll-margin-top:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}.cols section{min-width:0}p:last-child{margin-bottom:0}
+.details{border-top:1px solid var(--fine);list-style:none;margin:20px 0 0;padding:0}.details li{display:grid;grid-template-columns:155px 1fr;align-items:start;padding:16px 0 13px;border-bottom:1px solid var(--fine);gap:16px}.details li:last-child{border:0;padding-bottom:0}.details a{font-weight:650}.details p{font-size:14px;color:var(--muted);line-height:1.65}
+.row{margin:18px 0}.rhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0 0 6px}.rhead b{font-size:20px}.track{background:#e7efec;height:13px;border-radius:5px;overflow:hidden}.track i{display:block;height:100%;background:#627f87;border-radius:5px}.track .green{background:#008365}
+.meta{font-size:13px;color:var(--muted);padding-top:12px;margin-top:17px;border-top:1px solid var(--fine)}
+.lab{background:#f9fbfc;border-color:#cfdbdf}.labgrid{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:30px}.gallery{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}figure{margin:0;min-width:0}figure img{display:block;width:100%;height:auto;border:1px solid #c9d8d7;border-radius:11px}figcaption{color:var(--muted);text-align:center;font-size:13px;margin-top:9px}figcaption b{color:var(--ink);display:block}.lab h2{color:#193e54}.lab .eyebrow{color:#29607b}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:24px 35px;margin:23px 0 9px}.help p{color:var(--muted);font-size:15px}.lablinks{display:flex;flex-wrap:wrap;gap:9px 22px;font-size:14px;margin-top:19px}
+code{font: .94em/1.7 Consolas,monospace;background:#edf3f0;padding:2px 5px;border-radius:4px}summary{cursor:pointer;font-size:16px;font-weight:650;padding:8px 0}details{border-top:1px solid var(--fine);margin-top:16px;padding-top:7px}details .lablinks{margin:12px 0;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding-bottom:36px}footer div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:960px){header{grid-template-columns:1.3fr 1fr;gap:23px;padding:30px}.stats{padding-left:22px}.stats b{font-size:21px}.labgrid{grid-template-columns:1fr}.gallery{max-width:575px;justify-self:center}.cols{grid-template-columns:1fr;gap:0}}
+@media(max-width:745px){main,nav,footer{padding-left:15px;padding-right:15px}nav{gap:6px 18px;padding-top:13px;padding-bottom:14px}nav strong{width:100%}header{grid-template-columns:1fr;gap:22px;padding:24px 20px;border-radius:16px}.stats{padding:18px 0 0;border-left:0;border-top:1px solid #406265;gap:13px 16px}.stats b{font-size:22px}section{padding:21px 19px;border-radius:14px;margin-bottom:14px}.notice{margin:14px 0}.help{grid-template-columns:1fr;gap:17px}.details li{grid-template-columns:1fr;gap:3px;padding:13px 0}.gallery{gap:6px}figure img{border-radius:6px}figcaption{font-size:12px}.labgrid{gap:19px}h2{font-size:23px}header .button{font-size:15px}body{font-size:15px}}
+@media print{body,section,.lab,header{color:#111;background:white}nav,.button{display:none}header,header *{color:#111!important}header,section{border:1px solid #ddd;padding:16px}section,figure,.row{break-inside:avoid}a{color:#111}.gallery{max-width:400px}}
+</style>
+</head>
+<body>
+<nav aria-label="页内导航"><strong>三星　SM-G5309W　/　Rev11</strong><a href="#files">刷机文件</a><a href="#phone">真机结果</a><a href="#tools">使用工具</a><a href="#lab">64 位实验</a><a href="#archive">全部资料</a></nav>
+<main>
+<header>
+<div>
+<div class="eyebrow">SM-G5309W　·　Rev11　·　C4.3 Lite</div>
+<h1>Android 12L 精简版</h1>
+<div class="chips"><span>LineageOS 19.1</span><span>ARM 32 位</span><span>Magisk 31.1</span><span>中文 TWRP</span></div>
+<p>这台手机运行 ARM 32 位 Android 12L，使用单一的 Trebuchet Go 桌面。已修复 Wi‑Fi 默认路由，更新系统根证书，保留系统相机和小企鹅输入法。本页收录真机结果、完整安装包及回退方法。</p>
+<div class="buttons"><a class="button" href="Display12L-Rev11/实验报告.html">当前版本与实机测试</a><a href="../SM-G5309W-12L-C3-Lab/请先阅读.html">安装与回退说明</a></div>
+</div>
+<div class="stats">
+<div><small>系统版本</small><b>12L · API 32</b></div>
+<div><small>显示分辨率</small><b>540 × 960</b></div>
+<div><small>压缩内存配置</small><b>512 MiB</b></div>
+<div><small>恢复环境</small><b>TWRP FB1</b></div>
+<div class="stamp">仅限本机 Rev11 主板。<br>电脑保有 Android 11 HW1 完整回退包。</div>
+</div>
+</header>
+<div class="notice"><b>仅限这台 SM-G5309W Rev11。</b>　固件 G5309WKEU1AOI1。旧硬件与驱动已停止维护。两版均为非官方测试系统，使用测试密钥并含 Root 引导。请勿用于支付或保存敏感资料。</div>
+<section id="files">
+<span class="eyebrow">01　/　真机文件</span>
+<h2>常驻版与恢复文件</h2>
+<p>本机的启动镜像与系统分区已逐项核对，正常使用无需重复刷机。故障恢复前先核对机型、分区、供电和接线。跨版本清理会删除应用和设置。</p>
+<ul class="details">
+<li><a href="../SM-G5309W-12L-C3-Lab/Packages/SM-G5309W-Rev11-Android12L-ARM32-C4.3-Lite-Magisk311.zip">Android 12L C4.3 整包</a><p>约 582 MiB，内含 Magisk 31.1 和配套内核。<a href="../SM-G5309W-12L-C3-Lab/请先阅读.html">安装说明</a>　<a href="../SM-G5309W-12L-C3-Lab/SHA256SUMS.txt">校验值</a></p></li>
+<li><a href="Display12L-Rev11/Evidence/install43.json">常驻版刷入记录</a><p>初装、逐次升级与分区独立回读结果。<a href="Display12L-Rev11/实验报告.html">实机报告</a></p></li>
+<li><a href="../SM-G5309W-R11.4-Lite-HW1/请先阅读.html">Android 11 HW1 回退整包</a><p>保留高通硬解的旧版系统。跨版本回退需清理数据和缓存并安装完整 ZIP。不要使用只改启动分区的小包。</p></li>
+<li><a href="../SM-G5309W-TWRP-FB1/请先阅读.html">中文 Recovery</a><p>已安装 TWRP 3.7.0_9-0 FB1。含本机首帧显示修复。<a href="../SM-G5309W-TWRP-FB1/Packages/SM-G5309W-Rev11-TWRP-3.7.0-FB1.tar.md5">查看配套 AP 文件</a></p></li>
+<li><a href="../SM-G5309W-R11.4-Lite-HW1/Packages/SM-G5309W-R11-01-CHECK-ONLY.zip">只读检查包</a><p>用于按说明在配套 Recovery 检查目标设备。检查不通过时停止写入，保留界面提示。</p></li>
+</ul>
+</section>
+<div class="cols" id="phone">
+<section>
+<span class="eyebrow">02　/　Android 11 回退版播放实测</span>
+<h2>720p 视频解码开销</h2>
+<p class="sub">同一段 8 秒视频，按正常速度播放。每种方案测试 3 次，下图是解码服务累计占用 CPU 时间的中位数。</p>
+<div class="row"><div class="rhead"><span>软件解码</span><b>11.15 秒</b></div><div class="track"><i style="width:100%"></i></div></div>
+<div class="row"><div class="rhead"><span>高通硬件解码</span><b>0.73 秒</b></div><div class="track"><i class="green" style="width:6.5471%"></i></div></div>
+<p>每轮 240 帧的色标与时间戳全部正确。解码服务 CPU 时间下降约 <strong>93%</strong>。多核时间可累加，这个比例只适用于这段视频和这个进程。</p>
+<div class="meta"><a href="../SM-G5309W-R11.4-Lite-HW1/Verification/playback.json">原始测量记录</a>　<a href="../SM-G5309W-R11.4-Lite-HW1/Verification/interfaces.json">接口变化</a></div>
+</section>
+<section>
+<span class="eyebrow">03　/　原系统的测试范围</span>
+<h2>仅适用于 Android 11 HW1 的历史实测</h2>
+<p><strong>已验证</strong>　Wi-Fi 联网，主用小米、备用华为的网络检测，阿里授时和上海时区。Adreno 306 图形测试、AAC 往返、前摄预览与传感器事件均通过。</p>
+<p><strong>后摄</strong>　在亮处采样 192 帧，自动曝光平均亮度从平放时的 3.97 升至 136.98。现场确认 Snap 取景、移动与对焦正常。</p>
+<p><strong>蓝牙</strong>　系统发现 8 台设备，低功耗扫描发现 14 台，可能重复。指定耳机的型号、配对与音频仍待测试。</p>
+<p><strong>仍待确认</strong>　拍照与录像成片、通话和移动数据、定位、扬声器与麦克风，以及偶发自动进入 Recovery 的原因。</p>
+<div class="meta"><a href="HW1-Retest/实机复测.html">后摄与蓝牙复测</a>　<a href="HW1-Checks/说明.html">早期记录</a>　<a href="@POINT@">HW1 最后一次采样</a></div>
+</section>
+</div>
+<section id="tools">
+<span class="eyebrow">04　/　日常使用</span>
+<h2>装应用、打字与投屏</h2>
+<div class="help">
+<div><h3><a href="APK-Check-13/使用说明.html">安装前检查 APK</a></h3><p>手机优先选 <code>armeabi-v7a</code>。用<a href="APK-Check-13/launch.cmd">离线检查工具</a>核对最低系统版本与原生库。Android 13 一行只适用于电脑实验。</p></div>
+<div><h3>小企鹅中文输入</h3><p>当前手机默认使用小企鹅拼音。图标在内置桌面上隐藏，可从「设置 → 系统 → 语言和输入法 → 屏幕键盘」打开配置。重装后请在屏幕键盘中启用小企鹅，按需开启「默认激活输入法」。两版均保留系统基础组件，移除了简易相机和 FM 收音机。</p></div>
+<div><h3>桌面 scrcpy 快捷方式</h3><p>手机接稳后双击电脑桌面的 scrcpy。快捷方式使用 <code>--audio-codec=aac</code>。12L 上也测过 Opus。USB 调试需由机主授权。</p></div>
+<div><h3><a href="Boot-Check/使用说明.html">开机和黑屏检查</a></h3><p>Android 11 若出现黑屏，运行检查目录里的 <code>launch.cmd</code> 查看系统状态。工具不会强制重启。先看状态，避免反复按键或拔插。</p></div>
+</div>
+</section>
+<section id="lab" class="lab">
+<div class="labgrid">
+<div>
+<span class="eyebrow">05　/　真机试验和电脑验证</span>
+<h2>原生 64 位与安卓升级</h2>
+<p><strong>自编译引导两次进入本机 TWRP。</strong>　<a href="Boot64-R11/实验报告.html">R11a 首测</a>和 <a href="Boot64-R11b/实验报告.html">R11b 复测</a>都读到 64 位交接能力为 0。第二次增加的两项对照均为 1。当前 AOI1 固件没有声明支持这条交接路径，手机尚未运行 64 位内核。</p>
+<p>两种架构的内核均匹配到 267 个真机绑定节点。<a href="Rev11-Drivers/实验报告.html">查看背光修正与驱动接口核对</a>。64 位内核尚未在手机上启动。</p>
+<p>骁龙 410 支持 64 位指令。<a href="ARM64-Startup/实验报告.html">四个核心的启动配置</a>已与内核核对。现用系统仍为 32 位，装应用时请优先选择含 <code>armeabi-v7a</code> 的版本。</p>
+<p><strong>第六轮试机确认 12L 亮屏、触控与再次唤醒正常。</strong>　常驻版继续调整了电池、Wi-Fi、相机、桌面及应用存储。<a href="Display12L-Rev11/实验报告.html">查看 12L 真机结果和限制</a>。</p>
+<p>安卓版本可以直接适配目标版本。此处其他版本的电脑实验记录仅供查阅。</p>
+<p>Android 13 在电脑上通过 32 位与 64 位应用、中文输入、色卡和音频测试。启动窗口默认分配 1.5 GiB 内存，首次冷启动约需数分钟。媒体服务曾超时，自动重试后恢复。</p>
+<p>Android 12L 在 3.10.28 内核的 1 GiB 虚拟机上运行。每轮切回应用 12 次，三档内存设置下平均有 0、8、11 次保留了原进程。真机采用 512 MiB zRAM，下方次数仅来自电脑测试。</p>
+<div class="notice"><strong>虚拟机镜像和板级实验文件不能刷入手机。</strong>　电脑使用 QEMU 翻译指令，虚拟显示和编解码无法代替实机驱动验证。</div>
+<div class="buttons"><a href="Android13-A53/实验报告.html" class="button">Android 13 图文报告</a><a href="Android13-A53/launch.cmd">在电脑启动</a><a href="Android13-A53/check.cmd">核对 D 盘镜像</a></div>
+<div class="meta"><a href="Native64-12L-Core/实验报告.html">12L 双架构与内存</a>　<a href="Android12L-ARM32-R3/实验报告.html">12L ARM32 第三版</a>　<a href="Native64-Mix/实验报告.html">12L 交互版说明</a></div>
+</div>
+<div class="gallery">
+<figure><a href="Mobile64/Evidence/armv7-63.png"><img width="540" height="960" src="Mobile64/Evidence/armv7-63.png" alt="Android 11 真机位尺应用显示 ARMv7 和 2 的 63 次方"></a><figcaption><b>真机</b>ARMv7</figcaption></figure>
+<figure><a href="Native64-12L-Core/Evidence/Boot/apps03/maximum.png"><img width="540" height="960" src="Native64-12L-Core/Evidence/Boot/apps03/maximum.png" alt="Android 12L 虚拟机的 ARM64 计算器"></a><figcaption><b>电脑</b>ARM64</figcaption></figure>
+<figure><a href="Android13-A53/Screens/1055.png"><img width="544" height="960" src="Android13-A53/Screens/1055.png" alt="在 Android 13 虚拟机中用小企鹅提交中文你好"></a><figcaption><b>电脑</b>13 中文输入</figcaption></figure>
+</div>
+</div>
+</section>
+<section id="archive">
+<span class="eyebrow">06　/　资料目录</span>
+<h2>归档和校验</h2>
+<p><a href="HW1-Rebuild/说明.html">只用 HW1 复建三个安装包</a>。工具沿用正式版系统分区，重编内核和安装程序。旧版整包已清理。</p>
+<p>在当前目录双击 <a href="核验全部.cmd">核验全部.cmd</a>，用本机 Python 重新计算各发布目录的 SHA-256。校验程序只读文件，不会连接手机或启动虚拟机。</p>
+<div class="lablinks"><a href="Status/index.json">版本与清单索引</a><a href="SHA256SUMS.txt">入口校验值</a><a href="核验全部.py">校验源码</a><a href="Mobile64/实验报告.html">位尺与指令实验</a><a href="ARM64-Lite/实验报告.html">内存对照</a><a href="Media-Compat/实验报告.html">音视频兼容</a></div>
+<details><summary>查看驱动、内核和各代实验</summary>
+<div class="lablinks"><a href="Native64-12L/实验报告.html">3.10 内核与 ION 共享内存</a><a href="Native64-12L-Core/实验报告.html">双架构核心与驱动</a><a href="Android12L-ARM32-R3/实验报告.html">12L ARM32 R3</a></div>
+<div class="lablinks"><a href="Native64-IO2/实验报告.html">双卡板型</a><a href="Native64-IO1/实验报告.html">显示与音频</a><a href="Native64-Rev11/实验报告.html">Rev11 内核</a><a href="Android12L-ARM32-R2/实验报告.html">12L ARM32 R2</a><a href="Android12L-ARM64-R2/实验报告.html">12L ARM64 R2</a><a href="ARM64-View/使用说明.html">交互窗口</a></div>
+<div class="lablinks"><a href="Android12L/实验报告.html">12L 初版</a><a href="Android12L-ARM64/实验报告.html">12L ARM64 初版</a><a href="Board64/实验报告.html">板级早期记录</a><a href="ARM64/实验报告.html">ARM64 早期记录</a></div>
+</details>
+<details><summary>查看开机记录和试机前后对照</summary>
+<p class="sub">六轮 12L 临时试机均已结束。保留 HW1 整包和 FB1 Recovery。以下历史采样跨越多次重启，不能合并为连续运行时长。</p>
+<div class="lablinks"><a href="Status/phone-idle17.json">R11b 试机前</a><a href="Boot64-R11b/session.json">R11b 试机与回退</a><a href="../SM-G5309W-12L-C3-Lab/Verification/trial.json">12L 第三次试机</a><a href="Status/phone-idle18.json">第三次回到 HW1 后</a><a href="Display12L-Rev11/Evidence/install42.json">常驻版安装</a></div>
+<div class="lablinks"><a href="Status/phone-idle12.json">12L 首测前</a><a href="Status/phone-idle13.json">12L 首测后</a><a href="Status/phone-idle14.json">12L 复测前</a><a href="Status/phone-idle15.json">12L 复测后</a><a href="Status/phone-idle16.json">R11a 回退后</a><a href="Status/uptime.json">开机时长与采样间隔</a></div>
+</details>
+</section>
+</main>
+<footer><div><span>三星电信版 SM-G5309W　·　非官方系统适配</span><a href="#files">返回刷机文件</a></div></footer>
+</body>
+</html>

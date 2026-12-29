@@ -1,0 +1,20 @@
+{
+  "drivers/crypto/msm/compat_qcedev.c": "9963bde34c97676c04121dfef62f00e5ef1d1da55ad586bd12e9f2ea0f55c2ac",
+  "drivers/crypto/msm/qce.h": "8a774859bca805248b0152d959fa4cb8da64446c030fcbeee2957641263a8e6b",
+  "drivers/crypto/msm/qce50.c": "ee9a4257362bf490f3939d239716870c9040c3a05b679531c44163852e57bb29",
+  "drivers/crypto/msm/qce50.h": "f146d0ebaeb3d3fce66105e2c4eb5d1358b46b8e2eb552af795bdd85b4074dde",
+  "drivers/crypto/msm/qce_ota.h": "813280eae58e8371904d8575c9ff952a094f03ace9a8e3c14c44beaa4468c753",
+  "drivers/crypto/msm/qcedev.c": "b78be4266dc81ad08eb708f14e07e5fb97cfc279039bc51c4372cfde8b4e3a41",
+  "drivers/crypto/msm/qcedevi.h": "bc0c3d4bcfaa2ad1600163d027ee42a4fda626520ee6d596196e7e86704884a0",
+  "drivers/crypto/msm/qcryptohw_50.h": "82471219be22400789f15e5677faf727083c7d6375117ba4b8b46ba226821ba4",
+  "drivers/misc/compat_qseecom.c": "17d54901774acd0fd0726e908bb8aa8230920ad3d77300579dc900fa7f3c23b8",
+  "drivers/misc/qseecom.c": "0fa471c6b2911d36b4f8a1e36409c93d38762fbae2503b5a313f241e00f1a069",
+  "drivers/misc/qseecom_kernel.h": "004e56e1fe591b5e63417be92dcfd0fb713ca095b2df0c5e2651e9c79e537b94",
+  "drivers/misc/qseecom_legacy.h": "5684b567592e43981ef9b3e912b2e56a7b6e4e2361c46874a15fcdff2049f8a4",
+  "include/linux/qcrypto.h": "b683deeb5fb23682d811de2c7cf45fb0c5b0a58f69732f953203452c2760b35f",
+  "include/soc/qcom/qseecomi.h": "d3cdb240f27143afd33411beaa8fbfa57d2d7978fa31b3c612410e38ad2be56f",
+  "include/uapi/linux/compat_qcedev.h": "6ebcf3186390ec31397a8d15a625279e35aa23925b5d4c5c52c68cfe5579fdeb",
+  "include/uapi/linux/compat_qseecom.h": "eaf196f92d04181ec59401a62b88e3deb7403f5a3e76fac1ba1767a94a4d22a9",
+  "include/uapi/linux/qcedev.h": "d0f6a0577886b7268635a2956d02b46bd12e981311dc0e8f7cb3c2da72ed5a9a",
+  "include/uapi/linux/qseecom.h": "4d536d4b6304c726f0b338ca945535c02f95e97f1f80b9bea53226340654f316"
+}

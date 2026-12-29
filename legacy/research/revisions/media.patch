@@ -1,0 +1,205 @@
+--- a/Media01/Source/lab_codec.py
++++ b/Media01/Source/lab_codec.py
+@@ -5,7 +5,6 @@
+ from raw_ext4 import Ext4
+ modes={'8350071a7eb9355b7bc6a0a5f5838d006f8f39b94f42f28f12882133ab9cf068':'audio',
+        '6403777a50ee35c7047351c2ac4bd721bd240c09226bb9fcdc5e4aed74367738':'media',
+-       '14d71cfd8252929088f604b0c86aa1c3ebdaa4b3b88bf4bea6bccb620a84248c':'chart',
+        'de195a609277d49f79a9a03d5faf961e0768902ffb7ec2be95bf7aaf5bb86eef':'csd'}
+ def main(ready,dest,apk,value,ion_kernel=None,rank='unchanged'):
+     probe=sha(apk)
+@@ -55,8 +54,6 @@
+ echo "CTC_LAB_CODEC_RESULT=$?"
+ sync
+ '''.replace('PROBE_DIGEST',probe).replace('-e mode audio','-e mode '+modes[probe])
+-    if modes[probe]=='chart':
+-        test=test.replace('   f=/data/local/tmp/ctc-lab-apps/Audio.apk','   settings put system screen_off_timeout 1800000\n   input keyevent KEYCODE_WAKEUP\n   f=/data/local/tmp/ctc-lab-apps/Audio.apk')
+     key=b'echo CTC_LAB_ID_READY\n'
+     check(old.count(key)==1,'anchor')
+     revised=old.replace(key,key+test.encode())
+--- a/Media01/Source/media_lab/dual_media.py
++++ b/Media01/Source/media_lab/dual_media.py
+@@ -1,10 +1,10 @@
+ """Run the same neutral test APK in both zygotes of the ARM64 R3 virtual device."""
+-import os,sys,shutil,subprocess as sp,json,hashlib
++import os,sys,shutil,subprocess as sp,json
+ from pathlib import Path
+ from raw_ext4 import Ext4
+ from run_android_lab import sha,check
+-probe='14d71cfd8252929088f604b0c86aa1c3ebdaa4b3b88bf4bea6bccb620a84248c'
+-def main(prev,src,dest,apk,gfx=None,diagnostics=None,hidl=None):
++probe='6403777a50ee35c7047351c2ac4bd721bd240c09226bb9fcdc5e4aed74367738'
++def main(prev,src,dest,apk):
+     check(os.getuid()!=0 and not dest.exists() and not dest.is_symlink(),'new directory, Linux user')
+     check(sha(apk)==probe,'media APK')
+     check(sha(prev/'guest.json')=='b80f536c1d2f7bc6de3e974f90c004327dfba6859065bd0f12b9e13c3b27a554','R2')
+@@ -22,21 +22,6 @@
+     check(sha(img)==desc['guest_system'],'R3 copy')
+     shutil.copyfile(apk,out/'Audio.apk')
+     edit=Ext4(img,readonly=False)
+-    if gfx is not None:
+-        pairs={'lib':('507d17b0aa3c2ea1d537d01b0222cd88c6b355a541bd0b7cc322343b66a62254',
+-                      'c37022fd245ba7c721b45724ca9d1b0034c291c8025df7116ca55de4f15e8f99'),
+-               'lib64':('d8b6982dd62a873354e146cd3893b52528f1fc42096c26530c2bd1388d0c24e4',
+-                        'c20a1ad1ac668b161369ac617434919fd13743e82d7ddfc981b3e1bdc4a957a8')}
+-        for lib,(before,after) in pairs.items():
+-            p='/system/vendor/'+lib+'/hw/gralloc.default.so'
+-            q=gfx/lib/'gralloc.default.so'
+-            check(hashlib.sha256(edit.read(p)).hexdigest()==before and sha(q)==after,lib)
+-            edit.replace(p,q.read_bytes())
+-            check(edit.read(p)==q.read_bytes(),lib)
+-    if hidl is not None:
+-        from yuv_lab.hidl_pair import update
+-        check(gfx is not None,'YUV required')
+-        update(edit,hidl)
+     post='/system/etc/ctc-postboot.sh'
+     b=edit.read(post)
+     key=b'echo CTC_LAB_ID_READY\n'
+@@ -48,10 +33,6 @@
+     [ "$(getprop ro.product.device)" = ctcvirt64 ]
+     [ "$(getprop ro.zygote)" = zygote64_32 ]
+     [ "$(getprop ro.build.version.sdk)" = 32 ]
+-    # This test runs before the normal screen timeout is configured. Keep this
+-    # virtual machine awake until both transient instrumentation runs finish.
+-    settings put system screen_off_timeout 1800000
+-    input keyevent KEYCODE_WAKEUP
+     file=/data/local/tmp/ctc-lab-apps/Audio.apk
+     echo "ccodec=$(getprop debug.stagefright.ccodec)"
+     echo "swcodec=$(getprop init.svc.media.swcodec)"
+@@ -68,11 +49,6 @@
+ echo "CTC_LAB_CODEC_RESULT=$?"
+ sync
+ '''.replace('APKHASH',probe)
+-    if str(diagnostics)=='clean':diagnostics=None
+-    if diagnostics is not None:
+-        check(str(diagnostics)=='trace','diagnostic mode')
+-        actions=actions.replace('        echo "DONE $abi"',r'''        logcat -d -v threadtime -s CCodec:V CCodecBufferChannel:V CCodecBuffers:V C2AllocatorGralloc:V C2SoftAvcEnc:V C2BqBuffer:V MediaCodec:V GraphicBufferAllocator:V |tail -520 > "trace-$abi.log" || true
+-        echo "DONE $abi"''')
+     new=b.replace(key,key+actions.encode())
+     sp.run(['bash','-n'],input=new,check=True)
+     edit.replace(post,new)
+@@ -85,9 +61,6 @@
+                 ("if name=='data' and (apps or a.ui_cycle or a.ime or a.weichi) else []","if name=='data' else []")]:
+         check(text.count(a)==1,a)
+         text=text.replace(a,b)
+-    if diagnostics is not None:
+-        check(text.count("names=['codec.txt'")==1,'capture')
+-        text=text.replace("names=['codec.txt'","names=['trace-arm64-v8a.log','trace-armeabi-v7a.log','codec.txt'")
+     compile(text,'runner','exec')
+     runner.write_text(text)
+     desc['guest_system']=sha(img)
+--- a/Media01/replay_media.py
++++ b/Media01/replay_media.py
+@@ -13,7 +13,7 @@
+     ensure(shutil.disk_usage(dest.parent).free>6*2**30,'6 GiB required on Linux')
+     verify_files(here)
+     os.environ['LAB']=str(lab)
+-    os.environ['PATH']=str(sd/'usr/bin')+':/usr/bin:/bin:/usr/sbin:/sbin'
++    os.environ['PATH']=str(sd/'usr/bin')+':/usr/bin:/bin'
+     os.environ['QEMU_SHARE_DIR']=str(sd/'usr/share/qemu')
+     os.environ['LD_LIBRARY_PATH']=str(sd/'usr/lib/x86_64-linux-gnu')
+     if target.startswith('r-'):
+@@ -36,8 +36,7 @@
+             root=Path(temp)/'stage'
+             if dual:
+                 from media_lab.dual_media import main
+-                main(lab/'guest-tests/a5311/demo',lab/'display64/r3-04/demo',root,here/'VM/dual.apk',
+-                     here/'VM/graphics',None,here/'VM/hidl')
++                main(lab/'guest-tests/a5311/demo',lab/'display64/r3-04/demo',root,here/'VM/dual.apk')
+             else:
+                 from lab_codec import main
+                 apk='dual.apk' if target=='s32' else 'csd.apk'
+@@ -47,12 +46,6 @@
+             sp.run([sys.executable,'-IBu',root/'demo/run_android_lab.py',dest/'run','--limit','3000',*(['--multi'] if dual else [])],check=True)
+             text=(dest/'run/codec.txt').read_text()
+             ensure('CTC_MEDIA_TEST_END' in text and text.count('INSTRUMENTATION_CODE: -1')==(2 if dual else 1),'test execution')
+-            if target!='s32-csd':
+-                from check_graphics import validate_text
+-                validate_text(text,dual)
+-                ensure(sha(dest/'run/codec.txt')==json.loads((dest/'run/checked.json').read_bytes())['codec.txt'],'saved results')
+-            else:
+-                ensure('opus-default unavailable=' not in text and 'count=25 bytes=75 decoder=c2.android.opus.decoder decoded=25 decoded_bytes=47376' in text,'Opus')
+             print('\n'.join(s for s in text.splitlines() if any(k in s for k in ('BEGIN sdk','FAILED','SIGNAL','unavailable','COMPLETE'))))
+     print('Virtual test finished. Saved diagnostic output in',dest)
+ if __name__=='__main__':
+--- a/Media01/verify_media.py
++++ b/Media01/verify_media.py
+@@ -3,7 +3,6 @@
+ import sys,hashlib,re,json
+ from xml.etree import ElementTree as ET
+ here=Path(__file__).resolve().parent
+-sys.path.insert(0,str(here))
+ sys.path.insert(0,str(here/'Source/media_lab'))
+ def sha(p):
+     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+@@ -89,10 +88,5 @@
+     parse_inputs(here)
+     parse11(here/'Evidence/Android11')
+     parse12(here/'Evidence/Android12L')
+-    from check_graphics import check_all,check_libraries
+-    if (here/'Evidence/Android12L/dual64/codec.txt').exists():
+-        check_all()
+-    else:
+-        check_libraries()
+     print('PASS',len(files),'files')
+ if __name__=='__main__':main()
+--- a/Media02/replay_media.py
++++ b/Media02/replay_media.py
+@@ -36,8 +36,7 @@
+             root=Path(temp)/'stage'
+             if dual:
+                 from media_lab.dual_media import main
+-                main(lab/'guest-tests/a5311/demo',lab/'display64/r3-04/demo',root,here/'VM/dual.apk',
+-                     here/'VM/graphics',None,here/'VM/hidl')
++                main(lab/'guest-tests/a5311/demo',lab/'display64/r3-04/demo',root,here/'VM/dual.apk')
+             else:
+                 from lab_codec import main
+                 apk='dual.apk' if target=='s32' else 'csd.apk'
+@@ -47,12 +46,6 @@
+             sp.run([sys.executable,'-IBu',root/'demo/run_android_lab.py',dest/'run','--limit','3000',*(['--multi'] if dual else [])],check=True)
+             text=(dest/'run/codec.txt').read_text()
+             ensure('CTC_MEDIA_TEST_END' in text and text.count('INSTRUMENTATION_CODE: -1')==(2 if dual else 1),'test execution')
+-            if target!='s32-csd':
+-                from check_graphics import validate_text
+-                validate_text(text,dual)
+-                ensure(sha(dest/'run/codec.txt')==json.loads((dest/'run/checked.json').read_bytes())['codec.txt'],'saved results')
+-            else:
+-                ensure('opus-default unavailable=' not in text and 'count=25 bytes=75 decoder=c2.android.opus.decoder decoded=25 decoded_bytes=47376' in text,'Opus')
+             print('\n'.join(s for s in text.splitlines() if any(k in s for k in ('BEGIN sdk','FAILED','SIGNAL','unavailable','COMPLETE'))))
+     print('Virtual test finished. Saved diagnostic output in',dest)
+ if __name__=='__main__':
+--- a/Media03/check_graphics.py
++++ b/Media03/check_graphics.py
+@@ -104,32 +104,8 @@
+     ensure(logs[0]['allocation_failures']>0 and logs[1]['allocation_failures']==0 and logs[1]['hidl_warnings']>0
+         and logs[1]['codec_errors']>0 and logs[2]['codec_errors']==0 and logs[2]['allocation_failures']==0
+         and logs[2]['missing_graphics']==0,'negative controls')
+-    ensure([(r['allocation_failures'],r['missing_graphics'],r['codec_errors']) for r in logs]==[(14,57,2),(0,58,4),(0,0,0)],'reported counts')
+-    diag=root/'trace64'
+-    parse_run(diag,True,'yuv')
+-    parse_run(root/'tracePass64',True)
+-    ensure(sha(diag/'guest.json')==sha(root/'tracePass64/guest.json'),'same trace guest')
+-    for abi in ('arm64-v8a','armeabi-v7a'):
+-        name='trace-'+abi+'.log'
+-        ensure(sha(diag/name)==obj(diag/'checked.json')[name] and b'[c2.android.avc.encoder] previous call to configure exceeded timeout' in (diag/name).read_bytes(),'configure timeout')
+-    live=obj(here/'Evidence/handset.json')
+-    ensure(live['completed'] and live['removed'] and live['same_boot'] and live['mode']=='audio'
+-           and 'REGULAR_CODECS total=34' in live['results'] and any('opus unavailable=IllegalArgumentException' in x for x in live['results']),'live AAC')
+     if (root/'repeat64').is_dir():
+         parse_run(root/'repeat64',True)
+         ensure(sha(root/'dual64/guest.json')==sha(root/'repeat64/guest.json'),'second boot system')
+-        for group in ('dual32','dual64'):
+-            run=here/'Evidence/Replay'/group
+-            info=obj(run/'replay.json')
+-            ensure(info['completed'] and info['fatal']==0 and info['guest']==sha(root/group/'guest.json'),'replay '+group)
+-            ensure(info['output']==obj(run/'checked.json')['codec.txt']==sha(run/'codec.txt'),'replay media')
+-            validate_text((run/'codec.txt').read_text(encoding='utf8'),group=='dual64')
+-        window=here/'Evidence/Desktop'
+-        for name in ['calculator','typing']:
+-            stages=obj(window/(name+'.json'))
+-            ensure('booted' in stages['states'] and stages['states'][-1]=='ready' and stages['frames']>0,'desktop '+name)
+-        for name in ['initial','maximum','language','candidate','committed']:
+-            ensure((window/(name+'.png')).read_bytes()[:8]==b'\x89PNG\r\n\x1a\n','frame '+name)
+-        ensure(sha(window/'initial.png')!=sha(window/'maximum.png') and sha(window/'candidate.png')!=sha(window/'committed.png'),'interactive changes')
+         print('PASS cold boot repeated from identical guest')
+ if __name__=='__main__':check_all()

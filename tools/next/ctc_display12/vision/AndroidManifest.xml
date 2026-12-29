@@ -1,0 +1,7 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ctclab.livecam">
+    <uses-sdk android:minSdkVersion="32" android:targetSdkVersion="32"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <application android:allowBackup="false" android:label="预览帧自检" android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name=".Live" android:screenOrientation="portrait" android:excludeFromRecents="true" android:exported="true"/>
+    </application>
+</manifest>

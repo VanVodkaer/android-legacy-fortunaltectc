@@ -1,0 +1,90 @@
+--- a/system/core/init/init.cpp
++++ b/system/core/init/init.cpp
+@@ -101,6 +101,7 @@
+ 
+ namespace android {
+ namespace init {
++void HandleCtcSessionTimeout();
+ 
+ static int property_triggers_enabled = 0;
+ 
+@@ -900,7 +901,16 @@
+ 
+     // Restore prio before main loop
+     setpriority(PRIO_PROCESS, 0, 0);
++    SetFatalRebootTarget(std::string("recovery"));
++    const auto ctc_deadline = boot_clock::now() + std::chrono::seconds(480);
++    bool ctc_requested = false;
++    LOG(INFO) << "CTC_SESSION return window 480";
+     while (true) {
++        if (!ctc_requested && !IsShuttingDown() && boot_clock::now() >= ctc_deadline) {
++            ctc_requested = true;
++            LOG(INFO) << "CTC_SESSION requesting recovery through Android shutdown";
++            trigger_shutdown("reboot,recovery");
++        }
+         // By default, sleep until something happens.
+         auto epoll_timeout = std::optional<std::chrono::milliseconds>{};
+ 
+@@ -908,7 +918,11 @@
+         if (shutdown_command) {
+             LOG(INFO) << "Got shutdown_command '" << *shutdown_command
+                       << "' Calling HandlePowerctlMessage()";
+-            HandlePowerctlMessage(*shutdown_command);
++            if (ctc_requested && *shutdown_command == "reboot,recovery") {
++                HandleCtcSessionTimeout();
++            } else {
++                HandlePowerctlMessage(*shutdown_command);
++            }
+             shutdown_state.set_do_shutdown(false);
+         }
+ 
+@@ -931,6 +945,11 @@
+             if (am.HasMoreCommands()) epoll_timeout = 0ms;
+         }
+ 
++        if (!ctc_requested && !IsShuttingDown()) {
++            auto remaining = std::chrono::ceil<std::chrono::milliseconds>(ctc_deadline - boot_clock::now());
++            if (remaining < 0ms) remaining = 0ms;
++            if (!epoll_timeout || remaining < *epoll_timeout) epoll_timeout = remaining;
++        }
+         auto pending_functions = epoll.Wait(epoll_timeout);
+         if (!pending_functions.ok()) {
+             LOG(ERROR) << pending_functions.error();
+--- a/system/core/init/reboot.cpp
++++ b/system/core/init/reboot.cpp
+@@ -971,7 +971,7 @@
+     return false;
+ }
+ 
+-void HandlePowerctlMessage(const std::string& command) {
++static void HandlePowerctlMessageImpl(const std::string& command, bool local_return) {
+     unsigned int cmd = 0;
+     std::vector<std::string> cmd_params = Split(command, ",");
+     std::string reboot_target = "";
+@@ -1017,6 +1017,10 @@
+                                   "bootloader_message: "
+                                << err;
+                 }
++            } else if (local_return && command == "reboot,recovery") {
++                // Our disposable trial disk deliberately has no bootloader message partition.
++                // Preserve the kernel recovery target and use Android's normal shutdown queue.
++                LOG(INFO) << "CTC_SESSION isolated recovery target, no BCB";
+             } else if (reboot_target == "recovery") {
+                 bootloader_message boot = {};
+                 if (std::string err; !read_bootloader_message(&boot, &err)) {
+@@ -1082,6 +1086,15 @@
+     EnterShutdown();
+ }
+ 
++void HandlePowerctlMessage(const std::string& command) {
++    HandlePowerctlMessageImpl(command, false);
++}
++
++void HandleCtcSessionTimeout();
++void HandleCtcSessionTimeout() {
++    HandlePowerctlMessageImpl("reboot,recovery", true);
++}
++
+ bool IsShuttingDown() {
+     return shutting_down;
+ }

@@ -1,0 +1,20 @@
+{
+  "Image32.apk": {
+    "abi": "armeabi-v7a",
+    "dex_sha256": "d4c25831821ea2353d40a1416c1ff1501e91ae0077246a8e137f3b9aafa75304",
+    "native_sha256": "ce3b3abe29b674de25637a88d430a702ba16c2112162efd92035fb121f7b38b0",
+    "package": "org.ctclab.image32",
+    "permissions": [],
+    "sha256": "7c32484149eeedc4c4ee80a8df8995fcc008afca1cfdbbfdb18face15156654d",
+    "verified": true
+  },
+  "Image64.apk": {
+    "abi": "arm64-v8a",
+    "dex_sha256": "d4c25831821ea2353d40a1416c1ff1501e91ae0077246a8e137f3b9aafa75304",
+    "native_sha256": "207f90699fdf1bc59aa14d5590dc6fed1bd187c23550f9f0ded95bf6ce61313c",
+    "package": "org.ctclab.image64",
+    "permissions": [],
+    "sha256": "fc1012642d97c13b4b2f5baecfca932a26199422d6183d1f5d4678dbf5895a95",
+    "verified": true
+  }
+}

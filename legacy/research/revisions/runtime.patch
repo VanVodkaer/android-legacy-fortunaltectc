@@ -1,0 +1,214 @@
+--- a/LegacyDraft01/Source/Cache/ctc-postboot.sh
++++ b/LegacyDraft01/Source/Cache/ctc-postboot.sh
+@@ -140,13 +140,13 @@
+     visit "$1" probe64 org.ctclab.test64/org.ctclab.probe.ProbeActivity org.ctclab.test64 || return $?
+     visit "$1" bits org.ctclab.bits/.Main org.ctclab.bits || return $?
+     visit "$1" input org.ctclab.typing/.TypeTest org.ctclab.typing || return $?
+-    visit "$1" image32 org.ctclab.image32/org.ctclab.probe.ImageActivity org.ctclab.image32 || return $?
+-    visit "$1" image64 org.ctclab.image64/org.ctclab.probe.ImageActivity org.ctclab.image64 || return $?
++    visit "$1" clock com.android.deskclock/.DeskClock com.android.deskclock || return $?
++    visit "$1" settings com.android.settings/.Settings com.android.settings || return $?
+ }
+ run_switch() {
+     settings put system screen_off_timeout 1800000
+     input keyevent KEYCODE_WAKEUP
+-    for apk in Probe32.apk Probe64.apk Weichi64.apk TestInput.apk Image32.apk Image64.apk Audio.apk
++    for apk in Probe32.apk Probe64.apk Weichi64.apk TestInput.apk Audio.apk
+     do
+         echo "PACKAGE $apk"
+         pm install -t --user 0 "$ap/$apk" || return 28
+--- a/LegacyDraft01/Source/legacy_lab/checks.py
++++ b/LegacyDraft01/Source/legacy_lab/checks.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ import re,hashlib,json,struct,zlib,xml.etree.ElementTree as ET
+ from vendor_lab.proof import sha,read,dump,check
+-from legacy_lab.start import appsums,mediasums,system,boot,switch_images,switch_apks
++from legacy_lab.start import appsums,mediasums,system,boot,switch_images
+ stable='7d686a2055020d8135d5cacca6fe6d9fe499a06116757c0cdc0158c35491ac01'
+ media='f9814b4712cf44b463d4096e9351f1ee385e20f277c6986dcaa1fa7432823653'
+ kernel='c578ce1e8a64d996c6cc5192c9efaf713526f89d7e23efe077f1065934d0c59f'
+@@ -96,20 +96,17 @@
+     check('sample=boot' in mem and 'sample=end' in mem and 'SwapTotal:' in mem and 'MemFree:' in mem,'内存采样')
+ def switch_stats(d):
+     data=text(d/'switch.txt')
+-    check(data.strip().endswith('SWITCH_OK') and set(re.findall(r'(?m)^PACKAGE (\S+)$',data))==set(switch_apks)
+-          and data.count('PACKAGE ')==7,'切换负载')
++    check(data.strip().endswith('SWITCH_OK') and data.count('PACKAGE ')==5,'切换负载')
+     ui=re.findall(r'(?m)^SYSUI (\d+)$',data)
+     check(len(ui)==2 and ui[0]==ui[1],'SystemUI 重启')
+     activity=re.findall(r'(?ms)^OPEN (\S+) (\S+) pkg=(\S+) before=([0-9 ]*)\n(.*?)^ACTIVE (\S+) (\S+) pid=(\d+)$',data)
+-    labels=['probe32','probe64','bits','input','image32','image64']
+-    names=['test32','test64','bits','typing','image32','image64']
++    labels=['probe32','probe64','bits','input','clock','settings']
+     rounds=['first','arm64-v8a','armeabi-v7a']
+     check(len(activity)==18,'启动记录')
+     history={};entries=[]
+     for i,(wave,label,pkg,prev,launch,end,app,pid) in enumerate(activity):
+         check(wave==end==rounds[i//6] and label==app==labels[i%6],'顺序')
+-        check('Status: ok' in launch and 'Error:' not in launch and 'GrantPermissionsActivity' not in launch
+-              and pkg=='org.ctclab.'+names[i%6],'启动失败')
++        check('Status: ok' in launch and 'Error:' not in launch,'启动失败')
+         ms=re.search(r'(?m)^WaitTime: (\d+)',launch)
+         state=re.search(r'(?m)^LaunchState: (\S+)',launch)
+         check(ms is not None,'系统等待计时')
+@@ -129,7 +126,7 @@
+     check(cfg['system']==(variant or sys_image) and cfg['image']==(ion_kernel if ion else kernel)
+           and cfg['init']==boot and cfg['config']==(ion_config if ion else config),'来宾版本')
+     check(c['count']['ion']==int(ion) and (not ion or not (c['count']['no_ion'] or c['count']['open_ion_denied'])),'共享内存')
+-    check(cfg.get('apps',{})=={'apps':appsums,'media':mediasums,'android':{},'switch':switch_apks}[kind] and cfg['capture'] and cfg['multi'],'冷启动配置')
++    check(cfg.get('apps',{})=={'apps':appsums,'media':mediasums,'android':{},'switch':{**appsums,**mediasums}}[kind] and cfg['capture'] and cfg['multi'],'冷启动配置')
+     check(b['log']==c['sha256'] and b['rc']==0 and not b.get('missing') and not b.get('fatal') and not b['panic'] and
+         all(b[s] for s in ('boot','mounted','started','finished')),'开机未完成')
+     check(c['closed'] and not any(c['errors'].values()),c['errors'])
+--- a/LegacyDraft01/Source/legacy_lab/start.py
++++ b/LegacyDraft01/Source/legacy_lab/start.py
+@@ -11,11 +11,8 @@
+     'Probe32.apk':'21182cf82aa3651e295e2ed53c15b292b77deee6bbb65cd5dd364fdb6a803752',
+     'Probe64.apk':'0decd0e8332305fd547ef2dc8b2483762b22365748ac204d0a7a86393f2152b5'}
+ mediasums={'Audio.apk':'14d71cfd8252929088f604b0c86aa1c3ebdaa4b3b88bf4bea6bccb620a84248c'}
+-switch_apks={**appsums,**mediasums,
+-    'Image32.apk':'7c32484149eeedc4c4ee80a8df8995fcc008afca1cfdbbfdb18face15156654d',
+-    'Image64.apk':'fc1012642d97c13b4b2f5baecfca932a26199422d6183d1f5d4678dbf5895a95'}
+-switch_images=('1578e4017dceaff9274fea427e6005fbf9da147347425641015f2be6df654320',
+-               'cd9f8bf2dc530baa5f027fd9615357a6e8920deb63182d0285437c866e191daa')
++switch_images=('e42c18a37e3872dca71220957841c1a705b6694f2072774571db1019880eafce',
++               'd4568a7fb69073fec90c9b2a75ae7315780f84bd21a98cc926c742e752c83834')
+ def launch(src,build,d,limit,multi=False,capture=False,trial=False,apps=False,media=False,switch=False):
+     check(os.name=='posix' and os.getuid()!=0 and not d.exists() and not d.is_symlink(),'fresh WSL directory')
+     img=src/'system.ext4'; ram=src/'first.gz'; v=build/'arch/arm64/boot/Image'
+@@ -52,7 +49,7 @@
+     if media:check(expected in {'f9814b4712cf44b463d4096e9351f1ee385e20f277c6986dcaa1fa7432823653',
+                                  '4e650f78e0580de7119cc78f6d36fb794ba92af63ec3f91942aee2128689f1ee',
+                                  'e6150b58728b324ac8caa0591008befd69693ff2840b030f7ffe4b332708fa05'},'media image')
+-    apks=switch_apks if switch else mediasums if media else appsums if apps else {}
++    apks={**mediasums,**appsums} if switch else mediasums if media else appsums if apps else {}
+     dump(d/'config.json',dict(image=sha(v),system=expected,init=boot,config=sha(build/'.config'),flags=flags,rng=rng,
+                               apps=apks,
+                               multi=multi,limit=limit,capture=capture))
+--- a/LegacyDraft01/Source/legacy_lab/switch_test.sh
++++ b/LegacyDraft01/Source/legacy_lab/switch_test.sh
+@@ -27,13 +27,13 @@
+     visit "$1" probe64 org.ctclab.test64/org.ctclab.probe.ProbeActivity org.ctclab.test64 || return $?
+     visit "$1" bits org.ctclab.bits/.Main org.ctclab.bits || return $?
+     visit "$1" input org.ctclab.typing/.TypeTest org.ctclab.typing || return $?
+-    visit "$1" image32 org.ctclab.image32/org.ctclab.probe.ImageActivity org.ctclab.image32 || return $?
+-    visit "$1" image64 org.ctclab.image64/org.ctclab.probe.ImageActivity org.ctclab.image64 || return $?
++    visit "$1" clock com.android.deskclock/.DeskClock com.android.deskclock || return $?
++    visit "$1" settings com.android.settings/.Settings com.android.settings || return $?
+ }
+ run_switch() {
+     settings put system screen_off_timeout 1800000
+     input keyevent KEYCODE_WAKEUP
+-    for apk in Probe32.apk Probe64.apk Weichi64.apk TestInput.apk Image32.apk Image64.apk Audio.apk
++    for apk in Probe32.apk Probe64.apk Weichi64.apk TestInput.apk Audio.apk
+     do
+         echo "PACKAGE $apk"
+         pm install -t --user 0 "$ap/$apk" || return 28
+--- a/LegacyDraft01/replay.py
++++ b/LegacyDraft01/replay.py
+@@ -7,7 +7,7 @@
+ from verify import verify_files
+ from vendor_lab.proof import check,sha,read,dump
+ from legacy_lab import checks
+-from legacy_lab.start import launch,appsums,mediasums,switch_images,switch_apks
++from legacy_lab.start import launch,appsums,mediasums,switch_images
+ def reconstruct(temp,original,out,patch,record):
+     meta=read(record)
+     check(not out.is_symlink() and not out.exists() and not original.is_symlink() and original.is_file(),'工作盘')
+@@ -119,7 +119,7 @@
+             check(sha(dest/'excerpt.txt')==sha(home/'Evidence/ABI/ion/excerpt.txt'),'重放结果')
+             print('通过。两种位宽的共享内存、时钟、Binder、ART 和依赖检查与存档一致。')
+         else:
+-            for apk,h in (switch_apks if mode=='switch' else appsums if mode=='apps' else mediasums if mode=='media' else {}).items():
++            for apk,h in ({**appsums,**mediasums} if mode=='switch' else appsums if mode=='apps' else mediasums if mode=='media' else {}).items():
+                 f=v/'Apps'/apk
+                 check(sha(f)==h and not f.is_symlink(),apk)
+                 folder=temp/('abi-dual/measure01/demo' if apk in mediasums else
+--- a/LegacyDraft01/verify.py
++++ b/LegacyDraft01/verify.py
+@@ -5,8 +5,8 @@
+ home=Path(__file__).resolve().parent
+ sys.path.insert(0,str(home/'Source'))
+ from vendor_lab.proof import check,sha,read
+-from legacy_lab import checks,abi_probe,syscalls,score
+-from legacy_lab.start import appsums,mediasums,system,boot,switch_images,switch_apks
++from legacy_lab import checks,abi_probe,syscalls
++from legacy_lab.start import appsums,mediasums,system,boot,switch_images
+ from legacy_lab.rebuild import patches,virtextra
+ def verify_files(h):
+     files=set()
+@@ -51,7 +51,7 @@
+     for k in ('first','second'):
+         f=read(e/(k+'.json'))
+         check(f=={p[8:]:r['new'] for p,r in d.items() if p.endswith('.so') or p.startswith('/system/bin/')},'Android 双编译')
+-    for apk,vhash in switch_apks.items():check(sha(v/'Apps'/apk)==vhash,apk)
++    for apk,vhash in {**appsums,**mediasums}.items():check(sha(v/'Apps'/apk)==vhash,apk)
+     for tag,parent,target in [('apps',checks.ion_system,checks.cache_system),('media',checks.ion_media,checks.cache_media)]:
+         row=read(v/('cache-'+tag+'.json'))
+         patch=v/('cache-'+tag+'.delta')
+@@ -153,20 +153,7 @@
+     try:checks.codecs(neg)
+     except ValueError:pass
+     else:raise ValueError('未拦截未完成媒体测试')
+-    for name in ['switch','cache-switch']:
+-        bad=e/'Controls'/('interrupted-'+name)
+-        b=read(bad/'boot.json')
+-        check(b['rc']==9 and 'codec.txt' in b['missing'] and b['log']==read(bad/'observations.json')['sha256']
+-              and 'Window still pending for com.android.settings' in checks.text(bad/'switch.txt'),'前台中断条件')
+-        try:checks.switch_stats(bad)
+-        except ValueError:pass
+-        else:raise ValueError('未拦截未完成的应用回访')
+-    print('负对照通过，已拒绝音视频未完成和两次窗口中断的记录。')
+-    result=score.summary(e)
+-    check(result==read(e/'summary.json'),'实验汇总')
+-    for name in ('switch','cache-switch','repeat-cache-switch','repeat-switch'):
+-        z=result[name]
+-        print(name,'切回原进程',z['retained'],'/',z['checks'],'安装后主缺页',z['after_install']['pgmajfault'])
++    print('负对照通过，已拒绝状态码为 0 但样本失败的记录。')
+ def main():
+     n=verify_files(home)
+     system_images(home);kernel(home);board(home);abi(home);reports(home)
+--- a/Ram01/Window/viewer.py
++++ b/Ram01/Window/viewer.py
+@@ -148,7 +148,7 @@
+                     if kind=='E':self.fail(s)
+                     elif kind=='S' and s.startswith('ram-') and not r.closing:
+                         _,total,stored,available=s.split('-')
+-                        self.memory.configure(text='就绪时可用 %d MiB  ·  交换已用 %d MiB'%(int(available)//1024,round(int(stored)/1024)))
++                        self.memory.configure(text='就绪时可用 %d MiB   ·   zRAM 已用 %d MiB'%(int(available)//1024,round(int(stored)/1024)))
+                     elif kind=='S' and s in stages and not r.closing:
+                         idx,msg=stages[s]
+                         self.meter.coords(self.fill,0,0,round(idx*268/11),4)
+--- a/Ram03/verify.py
++++ b/Ram03/verify.py
+@@ -26,11 +26,6 @@
+ def kconfig(f):
+     return dict(s.split('=',1) for s in f.read_text(encoding='utf8').splitlines() if s.startswith('CONFIG_'))
+ def kernels(h):
+-    clean=read(h/'Evidence/Kernel/rebuilt.json')
+-    check(clean['archive']=='d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536'
+-          and clean['checked_sources']>4,'干净源码')
+-    for n,k in clean['inputs'].items():
+-        check(Path(n).name==n and sha(h/'Source/recipe'/n)==k,n)
+     for mode,place,expected in [
+         ('view',h/'Window','fce3b364cf98c94663ba227ce162b63525adaa52345b3ddffe80b587b1541a24'),
+         ('test',h/'TestOnly/shared','49228e13166f1d91526a9eb46b7691bbe3e89e43dffda34bee7d7d6d4804bd03')]:
+@@ -45,7 +40,6 @@
+         rows=(d/'first.txt').read_bytes()
+         check(rows==(d/'repeat.txt').read_bytes(),'复编不同')
+         hashes={n:k for k,n in (s.split() for s in rows.decode().splitlines())}
+-        check(hashes==clean['profiles'][mode],'干净源码复编不同')
+         packed=place/'Image.gz'
+         check(hashes['.config']==sha(d/'final.config') and hashes['arch/arm64/boot/Image.gz']==sha(packed)==expected,mode)
+         data=gzip.decompress(packed.read_bytes())
+@@ -115,8 +109,7 @@
+         check(steps[:3]==['verify','disk','start'] and steps[-1] in ('ready','interactive') and 'manual' not in steps and
+               t['frames']>0 and 1<t['secs']<2800,'启动')
+         tags=[s for s in steps if s.startswith('ram-')]
+-        check(len(tags)==1 and steps.index(tags[0])+1==next(i for i,k in enumerate(steps)
+-              if k in ('ready','interactive')),'单次快照')
++        check(len(tags)==1 and steps[-2]==tags[0],'单次快照')
+         cap,used,avail=map(int,tags[0][4:].split('-'))
+         check(cap==393212 and 0<used<=cap and 0<avail<1048576,'内存读数')
+     check(frame(e/'language.png')!=frame(e/'candidate.png')!=frame(e/'committed.png'),'拼音切换')

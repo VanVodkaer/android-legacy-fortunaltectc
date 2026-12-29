@@ -1,0 +1,64 @@
+{
+  "hashes": {
+    "Image": "fe5049b8a23705e52c87ecf649782677ea22fda3b644c7f66b84818a61234d72",
+    "System.map": "690ed8ad0f045a0cc672c161fa810d033cf1bc0fb4b730443f93ccc7dea40360",
+    "config": "20ac1175f63c20bf98753bd41544191d5885b4c7853497f079d17e00614e267d",
+    "vmlinux": "bf223ca8152b88ec11e060e394c6df71fc5acbc0980653e2dbf3d55c232bc610",
+    "zImage": "5b1215d3dedd46f994d40f74471d9e2a2a7285fba4a95083600abd445dff01bb"
+  },
+  "patches": {
+    "notify32.diff": "f3a1e081eeeb3836437891831889dab9ce2eadb4277a2e3ee177ad6836898c0b",
+    "vfs32.diff": "14b7be09f254b5d6c2c71c9dd60f01ed916f8e00bee19946defe2ecc8dec9aba"
+  },
+  "r2": {
+    "binder-context.patch": "c01a148c4ea4cbeceea261c7f245f5515ee3e6265a38f46ef5275bfd60918755",
+    "brightness.patch": "d189cc2117ed5a36be004e0104f292774ad77dba3007050023bc595f8a562fae",
+    "compat32.patch": "1c78e979a18e64660c3d8413f7a7f64c5507e93aad8d26c5dee2796ee726e637",
+    "sid_board.sh": "f3a4c5cf6132ed478dc27b871110d30388064ce5b5a379faa7d63043bf76c7eb",
+    "vidc-priority.patch": "8950cabc547d53bed5559c33fb6f17cfe037ce79c59ecdc8a0ea7fcea4d0f565"
+  },
+  "source": {
+    "SM-G5309W-R11.2-source.tar.gz": "b7ce8775cf57323ea6746bed1a32e0499cf6177c3e5f898cd9ce916347322355",
+    "build_v32.sh": "05a4ad56abe368d5b285b7b6154e4d179a063202a47c77f74c8d096a07b4fb6a",
+    "virtual/arm32-virt.json": "0dd827743efb24e99fd0505f5764ba7f98cb14ef3f264412cbca06d0aee84506",
+    "virtual/arm32-virt.patch": "0e6cd98a9dc006b37e405433d766b4fe0b26d9e8f42e4659dfdebffcde5d37e9",
+    "virtual/config.virt": "d9476a3f5194e1d4378ea2d7a167578518a6fe5bf8c02cd28e714c8c6dd5450c"
+  },
+  "target": "board",
+  "test": {
+    "checked": {
+      "263": "sys_clock_gettime",
+      "264": "sys_clock_getres",
+      "383": "sys_seccomp",
+      "384": "sys_getrandom",
+      "385": "sys_memfd_create",
+      "386": "sys_ni_syscall",
+      "387": "sys_ni_syscall",
+      "388": "sys_ni_syscall",
+      "389": "sys_ni_syscall",
+      "390": "sys_ni_syscall",
+      "391": "sys_ni_syscall",
+      "392": "sys_ni_syscall",
+      "393": "sys_ni_syscall",
+      "394": "sys_ni_syscall",
+      "395": "sys_ni_syscall",
+      "396": "sys_ni_syscall",
+      "397": "sys_statx",
+      "398": "sys_ni_syscall",
+      "399": "sys_ni_syscall"
+    },
+    "dispatch_offset": 1041156,
+    "msm": [
+      "mdss_dsi_panel_init",
+      "mdss_fb_probe",
+      "kgsl_device_platform_probe",
+      "adreno_probe",
+      "wcnss_wlan_probe",
+      "msm_ion_probe",
+      "msm_vidc_init",
+      "msm_sensor_driver_init"
+    ],
+    "test_vfb": false,
+    "zoffset": 13980
+  }
+}

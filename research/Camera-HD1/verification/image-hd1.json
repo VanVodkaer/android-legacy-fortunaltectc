@@ -1,0 +1,57 @@
+{
+  "abi": {
+    "vendor/lib/camera.device@1.0-impl.so": {
+      "delta_bytes": 2408,
+      "exports": 358,
+      "sha256": "16548312b7a6c3238aceac98a13bd2b62944da096be63438ca1c07c83f03db16"
+    },
+    "vendor/lib/hw/camera.msm8916.so": {
+      "delta_bytes": 2056,
+      "exports": 1,
+      "sha256": "ec7dd9739744d8a62426555754f6a5b97e0bb9f48e41c6aa802bf3bc588d2a24"
+    }
+  },
+  "channel": "12L-C4.4-HD1",
+  "edits": [
+    {
+      "context": "u:object_r:vendor_file:s0",
+      "file": "/system/vendor/lib/hw/camera.msm8916.so",
+      "gid": "0",
+      "mode": "100644",
+      "new": "ec7dd9739744d8a62426555754f6a5b97e0bb9f48e41c6aa802bf3bc588d2a24",
+      "old": "ebeed25480268a44adb25f8abfe869ebce31540bdfa2ee768999b42e6dbde923",
+      "size": 13476,
+      "uid": "0"
+    },
+    {
+      "context": "u:object_r:vendor_file:s0",
+      "file": "/system/vendor/lib/camera.device@1.0-impl.so",
+      "gid": "0",
+      "mode": "100644",
+      "new": "16548312b7a6c3238aceac98a13bd2b62944da096be63438ca1c07c83f03db16",
+      "old": "3d6f7e2a11addae40d8f1e2025f7c79760be51c369276406cf48151c96ccc38f",
+      "size": 139856,
+      "uid": "0"
+    },
+    {
+      "context": "u:object_r:system_file:s0",
+      "file": "/system/build.prop",
+      "gid": "0",
+      "mode": "100600",
+      "new": "dbd34969594c5c0c7f83cd8cbea60b91efa2e499ac5c7758b522aba751d17598",
+      "old": "02c96cc6266687a810ad251006289f5a3df840e48bec7197324be807e4b623e2",
+      "size": 13351,
+      "uid": "0"
+    }
+  ],
+  "parent": "255f6e511806fafe634fec4faba05ae4da74288b4af723fa9ff5ed239da6c18b",
+  "size_bytes": 1468006400,
+  "system": "028b2efb46a06036258f23462aefc37e730cf8254f9d33005467504cfa5212fa",
+  "unchanged": {
+    "lib/libhwui.so": "5f1be984255b26a094931fc797c2ae508a310f643603f43ef4fd76baaf4200cb",
+    "vendor/etc/media_codecs.xml": "fb8226a3e7d58d7d88828eae4966adc2a6e3da3c1a7f36fdd4d857488e259963",
+    "vendor/etc/media_profiles_V1_0.xml": "7c0ccb31fc7601223fc71c37348eba7526091002b7d285ed4568b046ca3dcd3d",
+    "vendor/lib/hw/camera.vendor.msm8916.so": "f0562ec34aca02887d3b58675d1bedb1591a62594ccf4f535b6d014849cb7ca5",
+    "vendor/lib/libOmxVenc.so": "03dbdd466548a6861d5bdbcead30c22c8b6f10c8333586af8b72d982bcfe309d"
+  }
+}

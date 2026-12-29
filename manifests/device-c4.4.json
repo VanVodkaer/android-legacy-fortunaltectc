@@ -1,0 +1,108 @@
+{
+  "model": "SM-G5309W",
+  "rev": 11,
+  "arch": "armv7l",
+  "sdk": 32,
+  "channel": "12L-C4.4",
+  "kernel": "3.10.28-g5309w-r",
+  "time_zone": "Asia/Shanghai",
+  "magisk": "31.1",
+  "selinux": "Enforcing",
+  "previous": "12L-C4.3",
+  "package_sha256": "7aa82e8fc3f2b425b3f28f10871e9841a2bed2842fea4b34405860a64ff45d5c",
+  "system_sha256": "255f6e511806fafe634fec4faba05ae4da74288b4af723fa9ff5ed239da6c18b",
+  "boot_sha256": "b8a6c993d0b52aa111c28e3d9046e170a8885d3e28900cc0e1f092b893c4aa64",
+  "recovery_sha256": "5dae41ee7ecd3838fab280219dc22c2832a924552285de26bb081a6f8d920779",
+  "libhwui_sha256": "5f1be984255b26a094931fc797c2ae508a310f643603f43ef4fd76baaf4200cb",
+  "partition_readback": true,
+  "running_system_verified": true,
+  "boot_preserved": true,
+  "recovery_unchanged": true,
+  "kept_app_data": true,
+  "write_bytes": 6082560,
+  "zram_bytes": 536870912,
+  "vm_swappiness": 100,
+  "vm_page_cluster": 0,
+  "installer": {
+    "method": "system-only",
+    "recovery": "TWRP 3.7.0_9-0 FB1",
+    "full_zip_on_phone": false,
+    "ranges": [
+      [
+        45130,
+        1
+      ],
+      [
+        130078,
+        994
+      ],
+      [
+        131584,
+        490
+      ]
+    ],
+    "preflight": true,
+    "reverse_preflight": true,
+    "reverse_applied": false,
+    "offline_checks": {
+      "full": 38,
+      "NoRoot": 20,
+      "Magisk311": 20,
+      "forward": 10,
+      "reverse": 10
+    }
+  },
+  "observation": {
+    "hardware_interfaces": 9,
+    "camera_devices": 2,
+    "home_resolves": true,
+    "wifi_validated": true,
+    "bluetooth_enabled": true,
+    "ime_default": true,
+    "settings_search": true,
+    "pinyin_ok": true,
+    "actual_bluetooth_pairing_tested": false,
+    "camera_capture_tested": false,
+    "emergency_restart": false,
+    "screen_off_ms": 30000,
+    "trace_disabled": true,
+    "test_field_uninstalled": true,
+    "release_toggle_default": true
+  },
+  "upgrade_after": {
+    "first_boot_seconds": 82,
+    "at": "2026-12-28T21:07:39+08:00",
+    "ordinary_boot_seconds": 100.4,
+    "ordinary_at": "2026-12-28T21:24:39+08:00"
+  },
+  "screen_size": "540x960",
+  "bootloader": "G5309WKEU1AOI1",
+  "recovery_note": "Standard reboot recovery request rejected by init. Used the existing kernel's one-shot recovery reason, no FOTA or policy change.",
+  "log_windows": [
+    {
+      "after": "upgrade and interactive tests",
+      "uptime_s": 983,
+      "am_crash": 0,
+      "am_anr": 0,
+      "watchdog": 0,
+      "fatal": 0,
+      "am_kill": 2,
+      "selected_kills": 0
+    },
+    {
+      "after": "ordinary restart",
+      "uptime_s": 119,
+      "am_crash": 0,
+      "am_anr": 0,
+      "watchdog": 0,
+      "fatal": 0,
+      "am_kill": 15,
+      "selected_kills": 1,
+      "selected_kill_reason": "com.android.settings / empty #17"
+    }
+  ],
+  "log_scope": "Counts in available event and crash buffers at the two checks. Selected kills cover settings and search, launcher, IME and SystemUI.",
+  "memory_observation": "memory-c4.4.json",
+  "rom_reproduced_twice": true,
+  "artifact_boot_kernel_unchanged": true
+}

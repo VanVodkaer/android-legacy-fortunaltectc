@@ -1,0 +1,37 @@
+{
+  "build": {
+    ".config": "8757de5ba1a7d057131667f45f7f6af8bfc3e79a1896baf04601d8399b7720fb",
+    "arch/arm64/boot/Image": "c578ce1e8a64d996c6cc5192c9efaf713526f89d7e23efe077f1065934d0c59f",
+    "arch/arm64/boot/Image.gz": "d4dee2f3c809aed29da1b67c30f021881da28370a7836569a28f7a8b5c3bf2ac",
+    "vmlinux": "b4e6d550fd993d3a610545cb6801f3dc7896e8b98e6ad859558dca67411b22e0"
+  },
+  "config": {},
+  "delta": {
+    "abi-calls.diff": "36a56f603e6611b09bbc0971ff27ce8a5fdf8f4c659aa7281464773992d9a816",
+    "binder-context.diff": "9a230f6744baf44b2c5fd8e7d878c99f5de28baba4b935e6ef62436ecf2fe5f4",
+    "clock-abi.diff": "1643189185bda8c78740a529725754a4e802c91e48ea603873efceaf1b591c7d",
+    "mmap-abi.diff": "2610109de905ff2285178393787fc307bfe89bb9e1c1b125abcd6c8e3f220fd8",
+    "time64-compat.diff": "878e9c222d7fad3a8401edd6983890386daae7ae63d8d0f7eaa9775365ec5312",
+    "virt-display.diff": "70671cf42ccfc6a20d17e5e117aff240733cde44cd2b8548c9aab0faf723e2c6"
+  },
+  "inputs": {
+    "IO1/compile.sh": "44f017904cdcf1b0e568d3447296b13d765d85e263b81c9d5728444b31d4ed16",
+    "IO1/edits.json": "65a14c3800652dbfbc18b2dcfe4b5e85324c5eb56c747c4c72cc5155d890e9d0",
+    "IO1/io1.patch": "a934896bc99b3da95b22e0605c8bb242211ffbd22fbbf7b7aaee99ba8b6a5c07",
+    "slot_lab/ctc_slot.c": "623ec4de73dd74aacc1ebf9bff0ee3a8da06d079cdf6a37f5f907aa8ce2b7611",
+    "slot_lab/slot_kernel.py": "fd76b8db159b8315978d29edb4c6d4d7901fac2a6bfedc1509c8dbee3de08e86"
+  },
+  "symbols": [
+    "sys_clock_gettime",
+    "sys_clock_getres",
+    "sys_getrandom",
+    "sys_memfd_create",
+    "sys_seccomp",
+    "linux_arm32_domain_init",
+    "sys_call_table",
+    "compat_sys_call_table",
+    "binder_transaction",
+    "ext4_set_acl"
+  ],
+  "version": "virt"
+}

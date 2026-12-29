@@ -1,0 +1,15 @@
+{
+  "android_common": "35a60552944778e3b7010844d6ac41b0f0784ea2",
+  "base_diff_sha256": "9a230f6744baf44b2c5fd8e7d878c99f5de28baba4b935e6ef62436ecf2fe5f4",
+  "diff_sha256": "c01a148c4ea4cbeceea261c7f245f5515ee3e6265a38f46ef5275bfd60918755",
+  "source": {
+    "drivers/staging/android/binder.c": {
+      "after": "47869cde42e6fd899cd15ca14bcf37189fb702347ab27fc7d6efbef045beefdb",
+      "before": "ab78cebc1c8f606a549b51fd8fb9c517ad342d251ca2df0b3bbfe5156d2bc37e"
+    },
+    "drivers/staging/android/uapi/binder.h": {
+      "after": "c35c424c396ac1688ad3a77607c5dc415d07f27a8ebcad87e4b801a74c3fa289",
+      "before": "18a13726c6e73981cb4f90d55e38c4ff1aa60f11262f04a6cebe204ae04911a1"
+    }
+  }
+}

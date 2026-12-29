@@ -1,0 +1,503 @@
+{
+  "schema": 1,
+  "device": "SM-G5309W",
+  "device_name": "fortunaltectc",
+  "board_revision": "000b",
+  "bootloader": "G5309WKEU1AOI1",
+  "api": 32,
+  "abi": "armeabi-v7a",
+  "date": "2026-12-29",
+  "timezone": "Asia/Shanghai",
+  "stable_channel": "12L-C4.4",
+  "candidate_channel": "12L-C4.4-HD1",
+  "stable_system": "255f6e511806fafe634fec4faba05ae4da74288b4af723fa9ff5ed239da6c18b",
+  "candidate_system": "028b2efb46a06036258f23462aefc37e730cf8254f9d33005467504cfa5212fa",
+  "candidate_zip": "e54923e27e3aed7605ae7e06824c6fda4dea89836ff40da3f00c58c1fc481e0f",
+  "full_image_installed": false,
+  "phone": {
+    "method": "temporary RAM mount of two files, reload vendor.camera-provider-2-4",
+    "boot_changed": false,
+    "system_partition_written": false,
+    "recovery_changed": false,
+    "recordings_retained": false,
+    "original_libraries_and_loaded_inodes_verified": true,
+    "both_cameras_idle_at_handoff": true,
+    "selinux": "Enforcing",
+    "camera_server_pid_changed": false,
+    "media_server_pid_changed": false,
+    "sensor_resolution_chart": false,
+    "continuous_recording_test": false,
+    "audio_tested": false,
+    "front_tested_on_hd1": false,
+    "android_camera2_level": "LEGACY",
+    "camera2_rear_mediacodec": [
+      "1440x1080",
+      "1280x720",
+      "640x480",
+      "640x360",
+      "352x288",
+      "320x240",
+      "176x144"
+    ],
+    "camera1_rear_new_preview": [
+      "1920x1080",
+      "1440x1080",
+      "1280x720"
+    ],
+    "active_encoder": "OMX.qcom.video.encoder.avc",
+    "video_node": "/dev/video33",
+    "hd1_idle_fds_after_warmup_and_after_trials": {
+      "camera_provider": 23,
+      "cameraserver": 9,
+      "mediaserver": 7
+    },
+    "old_build_refused_before_recording": true
+  },
+  "labels": {
+    "frames": "MP4 samples",
+    "fps": "(samples - 1) * 1e6 / (last_pts_us - first_pts_us)",
+    "rgb": "luma proxy on 192 spatial samples per decoded bitmap, first/middle/last by requested PTS",
+    "nv21_y": "6912 samples of one independent preview before recording",
+    "software_y": "6912 samples of first OMX.google.h264.decoder Y plane after recording",
+    "nulls": "not sampled or unavailable, never zero-filled"
+  },
+  "trials": [
+    {
+      "index": 1,
+      "method": "direct",
+      "lighting": "dark",
+      "requested_fps": 30,
+      "bitrate": 12000000,
+      "preview": [
+        1280,
+        720
+      ],
+      "mp4": [
+        1280,
+        720
+      ],
+      "sps_coded": [
+        1280,
+        720
+      ],
+      "sps_display": [
+        1280,
+        720
+      ],
+      "decoded": [
+        1280,
+        720
+      ],
+      "frames": 236,
+      "first_pts_us": 0,
+      "last_pts_us": 7835333,
+      "fps": 29.992,
+      "max_gap_us": 33467,
+      "sync_samples": 8,
+      "bytes": 11818069,
+      "decoded_frames": 3,
+      "rgb_means": [
+        0,
+        0,
+        0
+      ],
+      "nv21_length": null,
+      "nv21_y": null,
+      "software_y": null
+    },
+    {
+      "index": 2,
+      "method": "surface",
+      "lighting": "dark",
+      "requested_fps": 30,
+      "bitrate": 6000000,
+      "preview": [
+        1280,
+        720
+      ],
+      "mp4": [
+        1280,
+        720
+      ],
+      "sps_coded": [
+        1280,
+        720
+      ],
+      "sps_display": [
+        1280,
+        720
+      ],
+      "decoded": [
+        1280,
+        720
+      ],
+      "frames": 241,
+      "first_pts_us": 0,
+      "last_pts_us": 8000833,
+      "fps": 29.997,
+      "max_gap_us": 43877,
+      "sync_samples": 9,
+      "bytes": 5968324,
+      "decoded_frames": 3,
+      "rgb_means": [
+        1.2,
+        1.4,
+        1.5
+      ],
+      "nv21_length": null,
+      "nv21_y": null,
+      "software_y": null
+    },
+    {
+      "index": 3,
+      "method": "direct",
+      "lighting": "dark",
+      "requested_fps": 30,
+      "bitrate": 17000000,
+      "preview": [
+        1920,
+        1080
+      ],
+      "mp4": [
+        1920,
+        1080
+      ],
+      "sps_coded": [
+        1920,
+        1088
+      ],
+      "sps_display": [
+        1920,
+        1080
+      ],
+      "decoded": [
+        1920,
+        1080
+      ],
+      "frames": 235,
+      "first_pts_us": 0,
+      "last_pts_us": 7801900,
+      "fps": 29.993,
+      "max_gap_us": 33445,
+      "sync_samples": 8,
+      "bytes": 16527260,
+      "decoded_frames": 3,
+      "rgb_means": [
+        0,
+        0,
+        0
+      ],
+      "nv21_length": null,
+      "nv21_y": null,
+      "software_y": null
+    },
+    {
+      "index": 4,
+      "method": "direct",
+      "lighting": "changing",
+      "requested_fps": 30,
+      "bitrate": 17000000,
+      "preview": [
+        1920,
+        1080
+      ],
+      "mp4": [
+        1920,
+        1080
+      ],
+      "sps_coded": [
+        1920,
+        1088
+      ],
+      "sps_display": [
+        1920,
+        1080
+      ],
+      "decoded": [
+        1920,
+        1080
+      ],
+      "frames": 239,
+      "first_pts_us": 0,
+      "last_pts_us": 7935144,
+      "fps": 29.993,
+      "max_gap_us": 33445,
+      "sync_samples": 8,
+      "bytes": 16946870,
+      "decoded_frames": 3,
+      "rgb_means": [
+        13.5,
+        32.4,
+        30.8
+      ],
+      "nv21_length": 3110400,
+      "nv21_y": {
+        "mean": 20.18,
+        "sd": 22.71,
+        "gt32": 645,
+        "samples": 6912
+      },
+      "software_y": null
+    },
+    {
+      "index": 5,
+      "method": "direct",
+      "lighting": "lit",
+      "requested_fps": 30,
+      "bitrate": 12000000,
+      "preview": [
+        1280,
+        720
+      ],
+      "mp4": [
+        1280,
+        720
+      ],
+      "sps_coded": [
+        1280,
+        720
+      ],
+      "sps_display": [
+        1280,
+        720
+      ],
+      "decoded": [
+        1280,
+        720
+      ],
+      "frames": 234,
+      "first_pts_us": 0,
+      "last_pts_us": 7768511,
+      "fps": 29.993,
+      "max_gap_us": 33445,
+      "sync_samples": 8,
+      "bytes": 11843348,
+      "decoded_frames": 3,
+      "rgb_means": [
+        32.8,
+        32,
+        32.6
+      ],
+      "nv21_length": 1382400,
+      "nv21_y": {
+        "mean": 35.06,
+        "sd": 46.21,
+        "gt32": 2044,
+        "samples": 6912
+      },
+      "software_y": null
+    },
+    {
+      "index": 6,
+      "method": "direct",
+      "lighting": "lit",
+      "requested_fps": 30,
+      "bitrate": 17000000,
+      "preview": [
+        1920,
+        1080
+      ],
+      "mp4": [
+        1920,
+        1080
+      ],
+      "sps_coded": [
+        1920,
+        1088
+      ],
+      "sps_display": [
+        1920,
+        1080
+      ],
+      "decoded": [
+        1920,
+        1080
+      ],
+      "frames": 240,
+      "first_pts_us": 0,
+      "last_pts_us": 7968500,
+      "fps": 29.993,
+      "max_gap_us": 33544,
+      "sync_samples": 8,
+      "bytes": 16879421,
+      "decoded_frames": 3,
+      "rgb_means": [
+        31.5,
+        30.2,
+        32
+      ],
+      "nv21_length": 3110400,
+      "nv21_y": {
+        "mean": 34.51,
+        "sd": 45.3,
+        "gt32": 2010,
+        "samples": 6912
+      },
+      "software_y": null
+    },
+    {
+      "index": 7,
+      "method": "direct",
+      "lighting": "lit",
+      "requested_fps": 30,
+      "bitrate": 17000000,
+      "preview": [
+        640,
+        360
+      ],
+      "mp4": [
+        1920,
+        1080
+      ],
+      "sps_coded": [
+        1920,
+        1088
+      ],
+      "sps_display": [
+        1920,
+        1080
+      ],
+      "decoded": [
+        1920,
+        1080
+      ],
+      "frames": 240,
+      "first_pts_us": 0,
+      "last_pts_us": 7968688,
+      "fps": 29.992,
+      "max_gap_us": 33466,
+      "sync_samples": 8,
+      "bytes": 16829870,
+      "decoded_frames": 3,
+      "rgb_means": [
+        31.8,
+        31.6,
+        29.9
+      ],
+      "nv21_length": 345600,
+      "nv21_y": {
+        "mean": 34.92,
+        "sd": 47.24,
+        "gt32": 1913,
+        "samples": 6912
+      },
+      "software_y": null
+    },
+    {
+      "index": 8,
+      "method": "direct",
+      "lighting": "lit",
+      "requested_fps": 30,
+      "bitrate": 17000000,
+      "preview": [
+        1920,
+        1080
+      ],
+      "mp4": [
+        1920,
+        1080
+      ],
+      "sps_coded": [
+        1920,
+        1088
+      ],
+      "sps_display": [
+        1920,
+        1080
+      ],
+      "decoded": [
+        1920,
+        1080
+      ],
+      "frames": 240,
+      "first_pts_us": 0,
+      "last_pts_us": 7968677,
+      "fps": 29.992,
+      "max_gap_us": 33455,
+      "sync_samples": 8,
+      "bytes": 17117350,
+      "decoded_frames": 3,
+      "rgb_means": [
+        33.3,
+        33.2,
+        31.6
+      ],
+      "nv21_length": 3110400,
+      "nv21_y": {
+        "mean": 37.29,
+        "sd": 49.71,
+        "gt32": 2120,
+        "samples": 6912
+      },
+      "software_y": {
+        "mean": 37.33,
+        "sd": 49.51,
+        "gt32": 2163,
+        "samples": 6912
+      }
+    },
+    {
+      "index": 9,
+      "method": "surface",
+      "lighting": "lit",
+      "requested_fps": 30,
+      "bitrate": 10000000,
+      "preview": [
+        1920,
+        1080
+      ],
+      "mp4": [
+        1920,
+        1080
+      ],
+      "sps_coded": [
+        1920,
+        1088
+      ],
+      "sps_display": [
+        1920,
+        1080
+      ],
+      "decoded": [
+        1920,
+        1080
+      ],
+      "frames": 218,
+      "first_pts_us": 0,
+      "last_pts_us": 7970288,
+      "fps": 27.226,
+      "max_gap_us": 67988,
+      "sync_samples": 8,
+      "bytes": 9776742,
+      "decoded_frames": 3,
+      "rgb_means": [
+        40.8,
+        40.6,
+        41
+      ],
+      "nv21_length": 3110400,
+      "nv21_y": {
+        "mean": 37.6,
+        "sd": 49.72,
+        "gt32": 2197,
+        "samples": 6912
+      },
+      "software_y": {
+        "mean": 48.25,
+        "sd": 42.35,
+        "gt32": 3367,
+        "samples": 6912
+      }
+    }
+  ],
+  "offline": {
+    "android_baseline_libraries_equal": 5,
+    "cpp_checks_per_arch": 403761,
+    "cpp_arch": [
+      "x86_64-asan-ubsan",
+      "ARMv7-qemu"
+    ],
+    "java_parser_checks": 5080,
+    "temporary_session_cases": 9
+  }
+}

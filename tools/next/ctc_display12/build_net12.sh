@@ -1,0 +1,66 @@
+#!/bin/bash
+# Build only the Android 12L netd for the ARMv7 phone in a private, read-only source view.
+set -euo pipefail
+: "${LAB:?Set LAB to the parent of los19}"
+a="${CTC_NET_WORK:?Choose a new local Linux work directory}"
+test "$(realpath -m "$a")" = "$a"
+test "$a" != "$LAB/los19"
+test "$a" != /
+if [ "${1:-}" != private ]; then
+    if [ "${CTC_BUILD_LOCK:-0}" != 1 ];then
+        export CTC_BUILD_LOCK=1
+        exec flock "$LAB/los-build.lock" bash "$0" "$@"
+    fi
+    mkdir -p -m 700 "$a/port1"
+    if [ "${CTC_NET_VARIANT:-}" = rev11 ];then
+        python3 -IBu "$TD/ctc_display12/net43.py" "$LAB/los19" "$a/port1"
+    else
+        test "${CTC_NET_VARIANT:-}" = base
+        test ! -e "$a/port1/system/netd/server/RouteController.cpp"
+    fi
+    mkdir -p -m 700 "$a/out" "$a/view" "$a/port1/out"
+    test ! -L "$a/port1" && test ! -L "$a/port1/out"
+    test -z "$(find "$a/port1" \( -name '*.rej' -o -type l \) -print -quit)"
+    test ! -L "$a" && test ! -L "$a/out" && test ! -L "$a/view"
+    test -z "$(ls -A "$a/view")"
+    if mountpoint -q /mnt/c && [ "$(df --output=avail -BG /mnt/c |tail -1|tr -dc 0-9)" -lt 140 ];then exit 85;fi
+    exec unshare -rm --propagation private bash "$0" private
+fi
+shift
+test "$(id -u)" = 0
+mount -t overlay -o "ro,userxattr,lowerdir=$a/port1:$LAB/los19" overlay "$a/view"
+mount --bind "$a/out" "$a/view/out"
+cd /
+cd -P "$a/view"
+test "$PWD/out" -ef "$a/out"
+test out -ef "$a/out"
+test ! out -ef "$LAB/los19/out"
+test -w out && test ! -w build/soong/soong_ui.bash
+test "$(findmnt -n -o OPTIONS "$PWD" |cut -d, -f1)" = ro
+if [ "$CTC_NET_VARIANT" = base ];then
+    cmp "$LAB/los19/system/netd/server/RouteController.cpp" system/netd/server/RouteController.cpp
+else
+    cmp "$a/port1/system/netd/server/RouteController.cpp" system/netd/server/RouteController.cpp
+fi
+dest=prebuilts/clang/host/linux-x86/clang-3289846
+mkdir -p out/{,soong/}host/linux-x86/lib64
+for lib in libncurses.so.5 libtinfo.so.5;do
+    src=prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8/sysroot/usr/lib/$lib
+    cmp -s "$src" "$dest/lib64/$lib"
+    for hostdir in out/{,soong/}host/linux-x86/lib64;do
+        dst="$hostdir/$lib"
+        if [ ! -e "$dst" ];then ln -sr "$src" "$dst";fi
+        cmp -s "$src" "$dst"
+    done
+done
+export PATH=/usr/bin:/bin:/usr/sbin:/sbin:"$LAB/host/bin"
+unset LD_LIBRARY_PATH PYTHONPATH LIBRARY_PATH BISON_PKGDATADIR PKG_CONFIG_PATH CC CXX
+export LANG=C.UTF-8 LC_ALL=C.UTF-8
+export BUILD_USERNAME=ctc BUILD_HOSTNAME=lab
+export USE_CCACHE=0 GOMAXPROCS=4 ANDROID_BUILD_TOP=$PWD
+export TARGET_PRODUCT=lineage_fortunaltectc TARGET_BUILD_VARIANT=userdebug TARGET_BUILD_TYPE=release
+export LINEAGE_BUILD=fortunaltectc LINEAGE_BUILDTYPE=UNOFFICIAL
+export OUT_DIR=out
+ulimit -n 65536 2>/dev/null || true
+echo "netd build started $(date -u +%FT%TZ)"
+exec nice -n 8 build/soong/soong_ui.bash --make-mode -j"${JOBS:-5}" netd

@@ -1,0 +1,42 @@
+--- a/arch/arm64/kernel/vdso/gettimeofday.S
++++ b/arch/arm64/kernel/vdso/gettimeofday.S
+@@ -88,12 +88,11 @@
+ /* int __kernel_clock_gettime(clockid_t clock_id, struct timespec *tp); */
+ ENTRY(__kernel_clock_gettime)
+ 	.cfi_startproc
++	mov	x2, x30
++	.cfi_register x30, x2
+ 	cmp	w0, #CLOCK_REALTIME
+ 	ccmp	w0, #CLOCK_MONOTONIC, #0x4, ne
+ 	b.ne	2f
+-
+-	mov	x2, x30
+-	.cfi_register x30, x2
+ 
+ 	/* Get kernel timespec. */
+ 	adr	vdso_data, _vdso_data
+@@ -116,11 +115,14 @@
+ 2:
+ 	cmp	w0, #CLOCK_REALTIME_COARSE
+ 	ccmp	w0, #CLOCK_MONOTONIC_COARSE, #0x4, ne
+-	b.ne	8f
++	b.ne	7f
+ 
+ 	/* Get coarse timespec. */
+ 	adr	vdso_data, _vdso_data
+ 3:	seqcnt_acquire
++	cbnz	use_syscall, 7f
++	/* xtime_coarse is in nanoseconds already. */
++	mov	x12, xzr
+ 	ldp	x10, x11, [vdso_data, #VDSO_XTIME_CRS_SEC]
+ 
+ 	/* Get wtm timespec. */
+@@ -159,7 +161,7 @@
+ 	ret	x2
+ 7:
+ 	mov	x30, x2
+-8:	/* Syscall fallback. */
++	/* Syscall fallback. */
+ 	mov	x8, #__NR_clock_gettime
+ 	svc	#0
+ 	ret

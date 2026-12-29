@@ -1,0 +1,50 @@
+{
+  "inputs": {
+    "SM-G5309W-Lab/Android12L-ARM32-R2/SM-G5309W-Rev11-Android12L-ARM32-R2-lab.tar.gz": {
+      "sha256": "c53818562467a454dd8a0ffef3a366ae784d189c11b01960b0d95e25a7044553",
+      "size": 909099686
+    },
+    "SM-G5309W-Lab/Android12L-ARM32-R3/BoardOnly/image.delta.gz": {
+      "sha256": "220a08f8e4c71aa5e809f62f8c90a1eedb2c9414b42db43d8156b3f6e0ddcc1a",
+      "size": 496158
+    },
+    "SM-G5309W-R11.4-Lite-HW1/Apps/Magisk-v31.1.apk": {
+      "sha256": "89cefac0a318afa39fb3880c45c87b036c05bc1ebf02a7a715b7f8d7c26ac6e7",
+      "size": 10679283
+    },
+    "SM-G5309W-R11.4-Lite-HW1/Packages/SM-G5309W-R11-01-CHECK-ONLY.zip": {
+      "sha256": "c11fee091fee6b3751b5daaf8d8d3cce9f3d14b192f6132503b8d2931d1cae85",
+      "size": 521688
+    },
+    "SM-G5309W-R11.4-Lite-HW1/Source/downloads/mbedtls.tar.gz": {
+      "sha256": "828ed5cde86688ff0c9de511cabd1598544006336759a75aa917cb2c58f1128f",
+      "size": 5672964
+    },
+    "SM-G5309W-R11.4-Lite-HW1/Source/downloads/zlib.tar.gz": {
+      "sha256": "b99a0b86c0ba9360ec7e78c4f1e43b1cbdf1e6936c8fa0f6835c0cd694a495a1",
+      "size": 1566911
+    },
+    "SM-G5309W-TWRP-FB1/Packages/SM-G5309W-Rev11-TWRP-3.7.0-FB1.tar.md5": {
+      "sha256": "2e3e8c9899b806ca0377f54905c5001f42b023ac62800b706369265fd592b566",
+      "size": 12810309
+    }
+  },
+  "stock_kernel": {
+    "sha256": "8f717226e37989524762be979751bde5e30416e4c92ffc9906ecec3f40e2f567",
+    "size": 127601090
+  },
+  "workspace": {
+    "lab/armv7-handoff/check-firmware01/audio.primary.msm8916.so": {
+      "sha256": "c193cc0f93b4519a1a43cf364776869f397da2c7049694e3f68f40642a4aacf0",
+      "size": 172452
+    },
+    "lab/armv7-r3/image03/lab-only.boot.bin": {
+      "sha256": "7c5761f3aa9b04631badbb179edb7995f5a77822c9a2a329dc46fcba4888f0c4",
+      "size": 6977552
+    },
+    "lab/ctc12-tools/aapt2-8.7": {
+      "sha256": "5c2d1f8c7a78809bddac9be986b28f1d59c5d7bc6d3c28ce58a6dd13ff328bd5",
+      "size": 6448048
+    }
+  }
+}

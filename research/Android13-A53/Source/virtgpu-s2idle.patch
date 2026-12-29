@@ -1,0 +1,61 @@
+--- a/drivers/virtio/virtio_mmio.c
++++ b/drivers/virtio/virtio_mmio.c
+@@ -63,6 +63,9 @@
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm.h>
++#include <linux/of.h>
++#include <linux/suspend.h>
++#include <uapi/linux/virtio_ids.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <linux/virtio.h>
+@@ -548,16 +551,48 @@
+ };
+ 
+ #ifdef CONFIG_PM_SLEEP
++/*
++ * A QEMU Arm "virt" machine keeps its devices powered in s2idle.
++ * This 5.15 virtgpu driver has no freeze/restore pair, so resetting its
++ * live scanout on resume destroys the only copy of the host resources.
++ * Keep the transport and the queues intact for this case alone. Never
++ * take this path on hibernation, storage, input or non-virt boards.
++ */
++static bool ctc_virt_gpu_retained(struct virtio_mmio_device *vm_dev)
++{
++	struct virtio_device *vdev = &vm_dev->vdev;
++	struct virtio_driver *drv;
++
++	if (pm_suspend_target_state != PM_SUSPEND_TO_IDLE ||
++	    vm_dev->version != 2 || vdev->id.device != VIRTIO_ID_GPU ||
++	    !of_machine_is_compatible("linux,dummy-virt") ||
++	    !vdev->dev.driver)
++		return false;
++
++	drv = drv_to_virtio(vdev->dev.driver);
++	return !drv->freeze && !drv->restore;
++}
++
+ static int virtio_mmio_freeze(struct device *dev)
+ {
+ 	struct virtio_mmio_device *vm_dev = dev_get_drvdata(dev);
+ 
++	if (ctc_virt_gpu_retained(vm_dev)) {
++		dev_info(dev, "retaining virtio-gpu state for s2idle\n");
++		return 0;
++	}
++
+ 	return virtio_device_freeze(&vm_dev->vdev);
+ }
+ 
+ static int virtio_mmio_restore(struct device *dev)
+ {
+ 	struct virtio_mmio_device *vm_dev = dev_get_drvdata(dev);
++
++	if (ctc_virt_gpu_retained(vm_dev)) {
++		dev_info(dev, "resuming virtio-gpu state for s2idle\n");
++		return 0;
++	}
+ 
+ 	if (vm_dev->version == 1)
+ 		writel(PAGE_SIZE, vm_dev->base + VIRTIO_MMIO_GUEST_PAGE_SIZE);

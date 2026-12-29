@@ -1,0 +1,1077 @@
+{
+  "external": {
+    "device/samsung/fortunaltectc/prebuilt/dt.img": {
+      "after": "76f92de7d50d0b707777a232f7f1a4eb0df7eaaee2261b27faf8b21f0fa93baa",
+      "before": null,
+      "mode": 493,
+      "size": 157696
+    },
+    "device/samsung/fortunaltectc/prebuilt/zImage": {
+      "after": "02b2d307752a8185085672f464cdcb2597a4e50723567bbbc264111c2791677f",
+      "before": null,
+      "mode": 493,
+      "size": 5436504
+    },
+    "device/samsung/msm8916-common/configs/wifi/WCNSS_qcom_wlan_nv.bin": {
+      "after": "f71f3f1d2d0b00bf4326c7a6298f988ef8a826c31e3182e3bcd59caf1bbe0c6f",
+      "before": "59cb52fc1eda2aa070258a903a9cea0c86d7a76714fef6766ecc8e574c02badc",
+      "mode": 420,
+      "size": 29816
+    },
+    "vendor/samsung/fortunaltectc/proprietary/etc/Bluetooth_cal.acdb": {
+      "after": "d3a5984ed89a1be5695bc604643cd7546898305b635a2cd23b34be67740f16e8",
+      "before": null,
+      "mode": 420,
+      "size": 201202
+    },
+    "vendor/samsung/fortunaltectc/proprietary/etc/General_cal.acdb": {
+      "after": "d7106b348f9c5d444f1a9faa560bb25a462ea60984b0ab26a43d2c5bf8e71537",
+      "before": null,
+      "mode": 420,
+      "size": 3488
+    },
+    "vendor/samsung/fortunaltectc/proprietary/etc/Global_cal.acdb": {
+      "after": "f35f16566741f13e0b9081b6cd3d42a53f563cb2069a3aae3eccc88b0d478a3f",
+      "before": null,
+      "mode": 420,
+      "size": 3234
+    },
+    "vendor/samsung/fortunaltectc/proprietary/etc/Handset_cal.acdb": {
+      "after": "d5050d343a14a7e175165b40b561ce062ac4a754a964334bdb5c36c3a686cb84",
+      "before": null,
+      "mode": 420,
+      "size": 213330
+    },
+    "vendor/samsung/fortunaltectc/proprietary/etc/Hdmi_cal.acdb": {
+      "after": "b7a697d157ad3f4ffb110558ecfffaa833a3d77ca6f0cf7006af8c4bf3b06c8e",
+      "before": null,
+      "mode": 420,
+      "size": 1336
+    },
+    "vendor/samsung/fortunaltectc/proprietary/etc/Headset_cal.acdb": {
+      "after": "1692455508273046041a44f89694310ee60858b48f751ed7c9f165d5e11b554f",
+      "before": null,
+      "mode": 420,
+      "size": 96729
+    },
+    "vendor/samsung/fortunaltectc/proprietary/etc/Speaker_cal.acdb": {
+      "after": "ad10e563960a9ae694d78bf82ab302c00e1fc78b93e6cc3c588427e12c99a94c",
+      "before": null,
+      "mode": 420,
+      "size": 94916
+    },
+    "vendor/samsung/fortunaltectc/proprietary/etc/calib_SI_matrix_data_file.dat": {
+      "after": "677bcef40924ade939c4ec72bf8932de4da06a19fbba734500389220c2e3ce73",
+      "before": null,
+      "mode": 420,
+      "size": 134
+    },
+    "vendor/samsung/fortunaltectc/proprietary/etc/sec_s3fwrn5_rfreg.bin": {
+      "after": "428199e394386e0a3658c3565c3f01021e983164a126c38f81ba8b9853e75459",
+      "before": null,
+      "mode": 420,
+      "size": 2032
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/firmware/sec_s3fwrn5_firmware.bin": {
+      "after": "05ed1126ed820aa5b9b66ea597406b660282983ae03f23cb14d5668ff0bfe54b",
+      "before": null,
+      "mode": 420,
+      "size": 119084
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/hw/camera.vendor.msm8916.so": {
+      "after": "f0562ec34aca02887d3b58675d1bedb1591a62594ccf4f535b6d014849cb7ca5",
+      "before": null,
+      "mode": 420,
+      "size": 268508
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/hw/nfc_nci.msm8916.so": {
+      "after": "f6c907b14a4cbbe1339ab61caa3b1cf402b65049ef2e31e93de0d4f97b58ddc2",
+      "before": null,
+      "mode": 420,
+      "size": 69528
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/hw/sensors.vendor.msm8916.so": {
+      "after": "0504fef1b4b813b8dc560243f6eeb9d9e4b53a57207782ac7ad511617d5d540c",
+      "before": null,
+      "mode": 420,
+      "size": 17760
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/lib-sec-disp.so": {
+      "after": "b2d52546eb1909bd34774744dffeade2f4d8c022c96252bea79154d06c6e110e",
+      "before": null,
+      "mode": 420,
+      "size": 9396
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libAl_Awb.so": {
+      "after": "c3e61d775ab598644646d7fbd19c2a27d22d3747cb25dfeb13686ea12421ebb6",
+      "before": null,
+      "mode": 420,
+      "size": 103760
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libAl_Awb_Sp.so": {
+      "after": "d0fe9a03c6ba5a1775407a93b3c23c7d6e41552f5a0cee0ea08816adbcf7c330",
+      "before": null,
+      "mode": 420,
+      "size": 84552
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libactuator_dw9804_kleos_camcorder.so": {
+      "after": "100a3de5cca967d6aac4f6c35b3ce656f90085f5fcff1a3c173c2c5041e65b85",
+      "before": null,
+      "mode": 420,
+      "size": 8768
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libactuator_dw9804_kleos_camera.so": {
+      "after": "06039ee9c695297b026d07075702e5260a9e9c6ba4964bef8dce44ef04514658",
+      "before": null,
+      "mode": 420,
+      "size": 8768
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libaec_algo_front.so": {
+      "after": "4bddbef30ffe7d61e332cf3bf9b3b9188ae73d63fcbf31d8adfca46d84ba60b4",
+      "before": null,
+      "mode": 420,
+      "size": 54596
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libaec_algo_rear.so": {
+      "after": "de45dfaeba95f18256a19f943a5dad09666236d812df816a47c78b36f0349c59",
+      "before": null,
+      "mode": 420,
+      "size": 70904
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libaf_algo_rear.so": {
+      "after": "f812219a5cb4a4dad575dc27364342ea30cac8223357d91f4bc32988ce505e08",
+      "before": null,
+      "mode": 420,
+      "size": 63280
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libawb_algo_front_al.so": {
+      "after": "525be26c60e7087d43de5f4d65cf984f029c3880440dc1ab95aa4632a05b3de9",
+      "before": null,
+      "mode": 420,
+      "size": 9256
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libawb_algo_rear_al.so": {
+      "after": "5fb73efabdc1b5e029e37f779c2707c522c3e5db264e54860d315d56720639cb",
+      "before": null,
+      "mode": 420,
+      "size": 9256
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_imx219_common.so": {
+      "after": "75be69e99d4a26895e1b270c434f2f6335a155adeec4e47ca98088c7bfdd7a2b",
+      "before": null,
+      "mode": 420,
+      "size": 72300
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_imx219_common_res0.so": {
+      "after": "4c1bf6687180d986bcd616b647fb1c9ca591fd8466b6f45e4426e8a9f0ec2707",
+      "before": null,
+      "mode": 420,
+      "size": 72300
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_imx219_default_video.so": {
+      "after": "89c89514ff17f260045a0348e26f5d327fb7dca0d320131b3eaec91662839b66",
+      "before": null,
+      "mode": 420,
+      "size": 114752
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_imx219_liveshot.so": {
+      "after": "440ab0edc7e56e97fd52a600ff9a6a3e9536441f445c3644b27dc93a809bef1d",
+      "before": null,
+      "mode": 420,
+      "size": 114752
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_imx219_panorama.so": {
+      "after": "599901d370885c70d67ee5887d1930abddc69359070d9ceff95101eef162c04f",
+      "before": null,
+      "mode": 420,
+      "size": 114752
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_imx219_preview.so": {
+      "after": "213d6a0f84d6360f41ff57b8073ac265517e5247f60fd0fb9b268da8ce79122a",
+      "before": null,
+      "mode": 420,
+      "size": 114752
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_imx219_snapshot.so": {
+      "after": "383ff3b4d0bd1dc71f6324c0a690817c620263cccf7b97ebeffd3a08c163d723",
+      "before": null,
+      "mode": 420,
+      "size": 114752
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_imx219_zslshot.so": {
+      "after": "829a58860e771ccb5206af11d9f718c2818d2e327b99c20ae14e102a7c65f123",
+      "before": null,
+      "mode": 420,
+      "size": 114752
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_s5k5e3yx_wide_common.so": {
+      "after": "4acc8919701a0c50133944eadbfe7a49b586787d5915f092859cc1e093818ac2",
+      "before": null,
+      "mode": 420,
+      "size": 72300
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_s5k5e3yx_wide_pip.so": {
+      "after": "e1688e50180b7bb55715222b92d4a706e4f70bcdad270e40d370dca233231b72",
+      "before": null,
+      "mode": 420,
+      "size": 114752
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_s5k5e3yx_wide_preview.so": {
+      "after": "2f83a8898ddb3bfc5fe2ba2c5d6405ba9a9b7af464f0489a1e8892c4a13a8203",
+      "before": null,
+      "mode": 420,
+      "size": 114752
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_s5k5e3yx_wide_snapshot.so": {
+      "after": "e4be5dce3bf66f6420900f6a82daa105be95119a1736b7dceb88c524f62c37b6",
+      "before": null,
+      "mode": 420,
+      "size": 114660
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_s5k5e3yx_wide_video.so": {
+      "after": "1167b591a49132f3d35584509a2e4b92684abfd9ab9a460960807f8a2f16f484",
+      "before": null,
+      "mode": 420,
+      "size": 114660
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_s5k5e3yx_wide_vt.so": {
+      "after": "630783ada8464ec566b7ff8cf88d3d6426d73f78823a84256c2437e7f9960e8b",
+      "before": null,
+      "mode": 420,
+      "size": 114752
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_s5k5e3yx_wide_vt_hd.so": {
+      "after": "063724e92b2e9c8b59597f38e1ba6fa5ba7527898aafdbee5a734834d1c1835d",
+      "before": null,
+      "mode": 420,
+      "size": 114752
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libchromatix_s5k5e3yx_wide_zslshot.so": {
+      "after": "1bf2f06aee108d0a315c96cfbbe1d7e15683b15011d1cf8210cc9a6ccba3784a",
+      "before": null,
+      "mode": 420,
+      "size": 114660
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libdiag.so": {
+      "after": "9b80d587b517888c906bdb3cdfa78db0f5547a2987d62a7934b619d548b31607",
+      "before": null,
+      "mode": 420,
+      "size": 68584
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libdsutils.so": {
+      "after": "420b998bd77e94f133324be212406e8abf3a25c6b86858e3602a3c16cc2ee3f4",
+      "before": null,
+      "mode": 420,
+      "size": 38056
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libidl.so": {
+      "after": "33797470b1159a2b3c1c09c25b0cacd0286f20181b01e5c86ad15de814298270",
+      "before": null,
+      "mode": 420,
+      "size": 9228
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libk303c.so": {
+      "after": "a5ba4e073d83cd616c47d5f7ff328f3a89e458a9a7593f1de3dafcddc4f564f3",
+      "before": null,
+      "mode": 420,
+      "size": 21784
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_c2d_module.so": {
+      "after": "66cc15989e5fb1c940a1a7ea98bf1cecc512bd98e8bd6da361f0a67c8647312a",
+      "before": null,
+      "mode": 420,
+      "size": 42108
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_cpp_module.so": {
+      "after": "72351e2a49d352c3bf29d8f24967efd2c46f6d61ecb629dfd82fdb31ba9b9d53",
+      "before": null,
+      "mode": 420,
+      "size": 70760
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_frame_algorithm.so": {
+      "after": "05d6563c30f026d45db41c56a75a6606850748a2803d0ea6eb5770e5420ed1a0",
+      "before": null,
+      "mode": 420,
+      "size": 9364
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_iface_modules.so": {
+      "after": "3b06a9097108b76f5b2dc14803718fdafbb5e0fa2729d9855cf23b906fd0acd1",
+      "before": null,
+      "mode": 420,
+      "size": 21608
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_imglib_modules.so": {
+      "after": "9338b71b602b3194bdd6a73cdcf8e9687993136719e11ec942e068f31f7dc382",
+      "before": null,
+      "mode": 420,
+      "size": 70832
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_is.so": {
+      "after": "efb86e1a38acf1f440e5fe68ec6a5444a8ddc113d8c68abce5a5ce490a8605bd",
+      "before": null,
+      "mode": 420,
+      "size": 25784
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_isp_modules.so": {
+      "after": "b15378ef003f1164307e5640c496dbe25558e386d90ed87bc9a8c2a9ead2084a",
+      "before": null,
+      "mode": 420,
+      "size": 309016
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_pproc_modules.so": {
+      "after": "0eed737441afa3580977fabf22d121841c6b20d0ce0aa4d01a412d1d921efbbb",
+      "before": null,
+      "mode": 420,
+      "size": 25704
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_sensor_modules.so": {
+      "after": "c0a7c1b43f944721596f9a84d01a88ca8b9528fffccdf04319ecdf6d14d4067d",
+      "before": null,
+      "mode": 420,
+      "size": 210436
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_stats_algorithm.so": {
+      "after": "9435f09853068c0a5c6ec4f4cbf8f62659e02d4e0d33016c6ef6bc06ebb40871",
+      "before": null,
+      "mode": 420,
+      "size": 17516
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_stats_modules.so": {
+      "after": "14168e84d996d9c4160b46112b2fd56b3bf8eb17fe31af074cecb9827ead015d",
+      "before": null,
+      "mode": 420,
+      "size": 70816
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_vpe_module.so": {
+      "after": "bd7e0f19cd7d90a90606e100b17cd990a5ac03e5720f38c7d18486dfaa22e1b2",
+      "before": null,
+      "mode": 420,
+      "size": 5080
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera2_wnr_module.so": {
+      "after": "723e541381833d02cb55908ec48c36ae762a521b4c42bff9df092b6964edbd98",
+      "before": null,
+      "mode": 420,
+      "size": 5080
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_cac2_lib.so": {
+      "after": "996b4a517cb77b38d842656da42e23991fb951570ce9428a9d8e52cf3436cc37",
+      "before": null,
+      "mode": 420,
+      "size": 72216
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_dw_dw9806b_eeprom.so": {
+      "after": "3b4d122296ea2cc6019f467d0f57eeb9644580047ec2bbc42f22f9fbdf7a813a",
+      "before": null,
+      "mode": 420,
+      "size": 9312
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_hdr_gb_lib.so": {
+      "after": "d8e533301077d0977277ffc76585ac5dabf1bcd0830985c9a0b05d9ceeecd736",
+      "before": null,
+      "mode": 420,
+      "size": 91628
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_hdr_lib.so": {
+      "after": "ee4dbc778bcc7b8ed3056d26d82a6ea74b028a080fe9a9d11e88f191c69d1159",
+      "before": null,
+      "mode": 420,
+      "size": 38224
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_image_stab.so": {
+      "after": "03b32d249992288338bb1a9083f27139bd1e559bd28a280e558c79a1d0798713",
+      "before": null,
+      "mode": 420,
+      "size": 17580
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_imglib.so": {
+      "after": "bfc434617dc69a00f08b1dd350945c8bedb2e7044d6a5ad0b942bd744ba0b33b",
+      "before": null,
+      "mode": 420,
+      "size": 75756
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_imx219.so": {
+      "after": "bac0f4f1a483dfe3fdb433127b5a046f1c780ddf03d3f9af76264064c457e2ad",
+      "before": null,
+      "mode": 420,
+      "size": 10412
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_lsi_s5k5e3yx_eeprom.so": {
+      "after": "30b864756dbebe47c38105bfb35113d2cfb88b9c6196956b57eac5fa89626746",
+      "before": null,
+      "mode": 420,
+      "size": 13408
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_rohm_brce064gwz_eeprom.so": {
+      "after": "a0fd7d517eba0d90f79be1cbca0a394302f7fb5aaf5eba38445551984a4274bc",
+      "before": null,
+      "mode": 420,
+      "size": 9312
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_s5k5e3yx.so": {
+      "after": "2e0c879264cf640814275478d0ee2bbf586da0dd945d7a37bf329e4c8bafc2aa",
+      "before": null,
+      "mode": 420,
+      "size": 8964
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_silicon_sr544_eeprom.so": {
+      "after": "4cee6c9a761f0f0b83c261024bc733cede370557a78553f267cae3f19dd3527d",
+      "before": null,
+      "mode": 420,
+      "size": 13408
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_sunny_p12v01m_eeprom.so": {
+      "after": "885424f75e58696abc939259725e9016943136aa1e11df106c61178cc98662b6",
+      "before": null,
+      "mode": 420,
+      "size": 5208
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_sunny_p5v23c_eeprom.so": {
+      "after": "4a689a79afef30e57b6edceca7f0f675111506030bc66822cb4343b75e8c7731",
+      "before": null,
+      "mode": 420,
+      "size": 5208
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_tintless_algo.so": {
+      "after": "5ba09244dab794fd9db976aca858c4cef577d6046b588ff50e834a8958023869",
+      "before": null,
+      "mode": 420,
+      "size": 17556
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_tintless_bg_pca_algo.so": {
+      "after": "6930a964bb3ec09baa5f20e72af76f525743edadfdd7a56da54e6167d492dafa",
+      "before": null,
+      "mode": 420,
+      "size": 13512
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmcamera_wavelet_lib.so": {
+      "after": "fcaa8d830aed1f98c65a2ad2a468fe1a38e14c1f7a6bfb9f14ae08dada13834e",
+      "before": null,
+      "mode": 420,
+      "size": 34208
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmipl.so": {
+      "after": "0a1665df3a93e1456c1622c7559618e698b01fc4c9f57a98bfd12bf219309958",
+      "before": null,
+      "mode": 420,
+      "size": 522564
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmjpeg.so": {
+      "after": "09c538f54d671696e0ed7f44ab55eafbf761c7e3c75c9496179ae2d2479bae8f",
+      "before": null,
+      "mode": 420,
+      "size": 116636
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libmmqjpeg_codec.so": {
+      "after": "a2665a1a342d10532fea6bc9dcda662b9efeabe48d03cd305fb0ad8fc960a363",
+      "before": null,
+      "mode": 420,
+      "size": 132208
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/liboemcamera.so": {
+      "after": "7e6ea2d03e60bcaff9c777dc6276c6a0863a0978a72e3caeb1ac8abe7518926a",
+      "before": null,
+      "mode": 420,
+      "size": 33896
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libqcci_legacy.so": {
+      "after": "55b01ce2f4f61abebce0218930aac1971f00213a3a11f785af46ca8f13da8753",
+      "before": null,
+      "mode": 420,
+      "size": 9320
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libqmi.so": {
+      "after": "762110f7eee4ea439d183823ee63b183c7ab3b6113dfc4fe2daae2b29e9a8efd",
+      "before": null,
+      "mode": 420,
+      "size": 148748
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libqmi_cci.so": {
+      "after": "83cf01d38e1cd93f12fb3898557463c118f26220fa2e21f17f8c3525e922d483",
+      "before": null,
+      "mode": 420,
+      "size": 29904
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libqmi_client_qmux.so": {
+      "after": "ba291375a0123c1e043f20f7c094862d73f30b176848e485ae38a295a0c4365e",
+      "before": null,
+      "mode": 420,
+      "size": 25772
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libqmi_common_so.so": {
+      "after": "e4c65547638438fcba0d564da408eda17158a0e87a34f48dbd3469d430c3b020",
+      "before": null,
+      "mode": 420,
+      "size": 5140
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libqmi_csi.so": {
+      "after": "526d5d9efe748b57c0310cb290c0e10ea98b7deabdceeee6e7f9511c097a8876",
+      "before": null,
+      "mode": 420,
+      "size": 17604
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libqmi_encdec.so": {
+      "after": "dbfc4132738dbf72d569023a53893fc24277092e35980441b896b1302f82e93e",
+      "before": null,
+      "mode": 420,
+      "size": 13272
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libqmiservices.so": {
+      "after": "f9413ab960e0b34728c5705b3983b0c7d35497be22a163dd45094ac5a32dd0eb",
+      "before": null,
+      "mode": 420,
+      "size": 92748
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libqomx_jpegenc.so": {
+      "after": "0d1bc4a11534ceff49b9c56f0bea3b62293f5ab0d2958c165f20213e7eba7e42",
+      "before": null,
+      "mode": 420,
+      "size": 95344
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libsec-ril-dsds.so": {
+      "after": "37cf20ada576e70e8c27255051ba599055d5d6e927b88f9e8ff621878b892820",
+      "before": null,
+      "mode": 420,
+      "size": 2979988
+    },
+    "vendor/samsung/fortunaltectc/proprietary/vendor/lib/libsec-ril.so": {
+      "after": "4708a988ca3c040f30b424dee19020225b2802a1a721880fdffd3f254c462fbb",
+      "before": null,
+      "mode": 420,
+      "size": 2980040
+    }
+  },
+  "files": {
+    "art/libartbase/base/memfd.cc": {
+      "after": "fee04aad43ce0497f37efe54b412c8fb26ff101981025fd2cf730a3c42045b08",
+      "before": "6e8bc67792a61c6abda0a0e2568383a608a9de2ed9ced85fa38549314358ff0c",
+      "mode": 420,
+      "size": 4348
+    },
+    "build/make/target/product/aosp_product.mk": {
+      "after": "0aa5e2397fee6a585065132d7243717f50e44287c36e588c9a658f3cb1df1a5a",
+      "before": "567c67cc0a8d0a95ebe8022914b0b5320a1571f759287431dceccd0c164467e8",
+      "mode": 420,
+      "size": 1660
+    },
+    "build/make/target/product/full_base.mk": {
+      "after": "68cc57d252fb80fc8c91144ae5967cc6a7ec6d454f2fc55a97cc0be67d166e28",
+      "before": "baaed5e0f8e4fd5d861b8b480916f407e10259abfa28ef6366e0ff1077c0bc3f",
+      "mode": 420,
+      "size": 2415
+    },
+    "build/make/target/product/handheld_system.mk": {
+      "after": "af5217168120b9016ea9c464b70326cd28614fa03452f4fe1bcef8c9b666016e",
+      "before": "fd812025a06c13c2a12f4129b6ad394cbc1d8e8152a9af9dee4e1ee5bc9bf38a",
+      "mode": 420,
+      "size": 3253
+    },
+    "device/lineage/sepolicy/common/private/backuptool.te": {
+      "after": "bf8a9df892b53af62bdd04a7873db29aeb8238e6a9333c0068fbe54bdb72f198",
+      "before": "6ca72b5bf144227a2fd7088013ca34fb4369f51148f2e22a584186b2854a4133",
+      "mode": 420,
+      "size": 220
+    },
+    "device/qcom/sepolicy-legacy-um/generic/private/qti-testscripts.te": {
+      "after": "d0a1a7832dedec08c029e029f550c8db0afb623f0c206f4e16040ec8b2b4b503",
+      "before": "39c3294f131e886a27f069af0dbaf9cf0406d5e83ed31aa34a1cdc0966ca9d6d",
+      "mode": 420,
+      "size": 5073
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/bootanim.te": {
+      "after": "218e478d261bd17f0239887bda6b3d46a63ba4086c6c5ab282e357a0080dac71",
+      "before": "3dfbcc5be490e35d7bd997ec8e8c1f1e63303034c0698accb8798602b45f41db",
+      "mode": 420,
+      "size": 1789
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_bluetooth_qti.te": {
+      "after": "f0976f8ab367bc39052f7903710c6a9dcb987153f0e82973eff5d0c87fea3e84",
+      "before": "1d79d8c16c6dbc28c6b3e76553f042dca10a35a5d88505e158870fd19a1f8903",
+      "mode": 420,
+      "size": 3668
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_bootctl.te": {
+      "after": "c66b5fa4a3eb175f6df1a20ea2fcbb70e3c2f8fe75878de456fb61949cecd99f",
+      "before": "6c60b768778f74c7379b92f0c6601b32e1369b3e81f61ef7cf200a709077f299",
+      "mode": 420,
+      "size": 3205
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_camera.te": {
+      "after": "1d886a057b982bba8e1aa47d69ee203cc5446476ca9ba994c2bb86ed155edb86",
+      "before": "b16eac3998fea69aa19f9eac39537d194ee9fddb108e3b14b132951eb595b59d",
+      "mode": 420,
+      "size": 3869
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_display_color.te": {
+      "after": "d0cbc02f554ce007c78fb67d533f8c74670a3321d1770cbbff5e5122fd0aa725",
+      "before": "91261b5191cbf5230133ef0cab41c567f2bbde1deef7b1d8883c0bb35fdaac40",
+      "mode": 420,
+      "size": 2798
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_factory_qti_default.te": {
+      "after": "aec32ec7ea3657dadab845ec2aed9e81c541d32e7ce92d65f816afab974d8f06",
+      "before": "8f04c93fdafdd5b2542e3be474357fc61cc0995640ea0239fe515fb35e75b321",
+      "mode": 493,
+      "size": 2487
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_gnss_qti.te": {
+      "after": "80e95b01338ab9efe8feb4bcfd0ab0238955a3805b92c2d2cd4e84fb60843c68",
+      "before": "6033d920a86a259c73cb57d73853a5ef29bf18d313ab6049479bae68f9ceb9ff",
+      "mode": 420,
+      "size": 2983
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_nfc.te": {
+      "after": "05ad1e4bf178ea734a66fc6c57b4d00a8c903f25357e461d85c2eb9b358f4f86",
+      "before": "89f463d568a68c1583352d7be087be3bb5176f3abe28094ba32cf7302bde7c3d",
+      "mode": 420,
+      "size": 2158
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_perf_default.te": {
+      "after": "d808f75977ace9b79ec1ce51996b2b93fffbcefdb881e82bbcccee3f2c04580b",
+      "before": "0ccc487ffbfbf76e198981ee6da73b4b2b9d5f4ef4e349f12a939a35c7f5ca44",
+      "mode": 420,
+      "size": 3918
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_sensors.te": {
+      "after": "bab086f9caf02d7edd3e609174a4b39f3e9229fa562ac32c0d15cb5e6a6e90b6",
+      "before": "65285cdc6900237272c61e4bc9aee454365d0969550b0f729f0f0126971aae63",
+      "mode": 420,
+      "size": 2909
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_usb_gadget_qti.te": {
+      "after": "aa7e0b865ee83baf126402097acff2cfb209813db58a5b7e9d8fd3be89548170",
+      "before": "d9bf9ea664ef006a9e28bf0d32791fd444c140b7e75f9bb547218025f051a511",
+      "mode": 420,
+      "size": 2214
+    },
+    "device/qcom/sepolicy-legacy-um/legacy/vendor/common/wigighalsvc.te": {
+      "after": "48dd30e7d70c03765b17f2e85961ab447d9e700ee9576e78fbc1756d630ee15a",
+      "before": "5d5bfdabc23402f0f028c3c2546169ab14270cab1ea49279e9733bc2f75202c8",
+      "mode": 420,
+      "size": 3460
+    },
+    "device/samsung/fortunaltectc/Android.mk": {
+      "after": "c36776c053c593be2692d564ac1ce20589087f9c8bcf0af4f5280e05586b1854",
+      "before": null,
+      "mode": 420,
+      "size": 197
+    },
+    "device/samsung/fortunaltectc/AndroidProducts.mk": {
+      "after": "293995d83fd599d6a57421c72c9585c7673a08d614ed369d03bd0cf779328ec8",
+      "before": null,
+      "mode": 420,
+      "size": 224
+    },
+    "device/samsung/fortunaltectc/BoardConfig.mk": {
+      "after": "df23f6ca6570f13d5b6ea5b48c73217f4c7c55e1f9965564c3b789c3a1914031",
+      "before": null,
+      "mode": 420,
+      "size": 2689
+    },
+    "device/samsung/fortunaltectc/boot.mk": {
+      "after": "2337fe3ca7a2c600fd83ebaef856661b4012b296242dac4dcc59e1b730bb7c67",
+      "before": null,
+      "mode": 420,
+      "size": 656
+    },
+    "device/samsung/fortunaltectc/configs/nfc/libnfc-brcm.conf": {
+      "after": "37e6c6f2cf654169ca26b70f1f8e1b83d91cbbb00480b390275702f46f0b6bf5",
+      "before": null,
+      "mode": 420,
+      "size": 940
+    },
+    "device/samsung/fortunaltectc/configs/nfc/libnfc-nxp.conf": {
+      "after": "8686b0e8a80dc9c936e20fcf70734084e643b79cfd64192f66899e00db9975af",
+      "before": null,
+      "mode": 420,
+      "size": 3987
+    },
+    "device/samsung/fortunaltectc/configs/nfc/libnfc-sec-hal.conf": {
+      "after": "45a55b1a9fd71bcfe5f93085dd2b684b8c5e03576be19dd479f333a785befdd2",
+      "before": null,
+      "mode": 420,
+      "size": 973
+    },
+    "device/samsung/fortunaltectc/configs/nfc/libnfc-sec.conf": {
+      "after": "04fd21a64dc0617e02e5537fefa1405cfd4cd1c3c4c30e1d88e205e949456177",
+      "before": null,
+      "mode": 420,
+      "size": 13745
+    },
+    "device/samsung/fortunaltectc/configs/nfc/nfcee_access.xml": {
+      "after": "ebde4e902efb4f3b4b27fe84954dfa6fcfc44bc08cf796a6e26526540f10febf",
+      "before": null,
+      "mode": 420,
+      "size": 9040
+    },
+    "device/samsung/fortunaltectc/device.mk": {
+      "after": "3e4784d297d40730f2c9af28cd16fe5e7594798d8839e83d5de0decd2d2f0682",
+      "before": null,
+      "mode": 420,
+      "size": 1544
+    },
+    "device/samsung/fortunaltectc/lineage_fortunaltectc.mk": {
+      "after": "521251d8412ab09db9c079cbdf5903279b56eca6e79b7298ddd3f8cf071efbce",
+      "before": null,
+      "mode": 420,
+      "size": 880
+    },
+    "device/samsung/fortunaltectc/manifests/public-source-pins.xml": {
+      "after": "3dc7396ec554d63a17928f865e9338acb449f4a4607bd9085a5411c92e70771c",
+      "before": null,
+      "mode": 420,
+      "size": 169263
+    },
+    "device/samsung/fortunaltectc/overlay/frameworks/base/core/res/res/values-mcc460/ctc_time.xml": {
+      "after": "3efde1a2bae20318bff4c10a9515a0331962a19990004cffbee5ffa999896280",
+      "before": null,
+      "mode": 420,
+      "size": 145
+    },
+    "device/samsung/fortunaltectc/overlay/frameworks/base/core/res/res/values/config.xml": {
+      "after": "d09410219791d67490c2895c354ffc5ca55389cec649c164ed1993a2ac46c8a7",
+      "before": null,
+      "mode": 420,
+      "size": 1161
+    },
+    "device/samsung/fortunaltectc/overlay/frameworks/base/core/res/res/values/ctc_time.xml": {
+      "after": "3efde1a2bae20318bff4c10a9515a0331962a19990004cffbee5ffa999896280",
+      "before": null,
+      "mode": 420,
+      "size": 145
+    },
+    "device/samsung/fortunaltectc/overlay/frameworks/base/packages/SettingsProvider/res/values/regional_defaults.xml": {
+      "after": "beedfdfdedf3c6e449473df611b9265b58c02325e184fc0fb783c949beb6365e",
+      "before": null,
+      "mode": 420,
+      "size": 689
+    },
+    "device/samsung/fortunaltectc/regional/ctc-regional.rc": {
+      "after": "2930a89b94cfd096607e007550b1fa099dbf6d908e263bcd7819a8eea94960c9",
+      "before": null,
+      "mode": 420,
+      "size": 351
+    },
+    "device/samsung/fortunaltectc/regional/ctc-regional.sh": {
+      "after": "41058671ba863d7054850a24000481bce7244c8bc935652de13534445ad90edc",
+      "before": null,
+      "mode": 420,
+      "size": 1422
+    },
+    "device/samsung/fortunaltectc/sepolicy/vendor/ctc_qmi_mask.te": {
+      "after": "093d5d88c6d26bbceb05753195242bf6a958a8039d21548886c056beb4e880c0",
+      "before": null,
+      "mode": 420,
+      "size": 289
+    },
+    "device/samsung/fortunaltectc/sepolicy/vendor/property_contexts": {
+      "after": "ccfcf3270beb3eee516d2d5480da168c364eecd9af39ffe72e0e85248de10df9",
+      "before": null,
+      "mode": 420,
+      "size": 234
+    },
+    "device/samsung/fortunaltectc/system_prop.mk": {
+      "after": "5518b1aade255d308d86e2b159dff849a0565a0d1fe2b93f0b6ce628c5f64319",
+      "before": null,
+      "mode": 420,
+      "size": 126
+    },
+    "device/samsung/fortunaltectc/vendor.prop": {
+      "after": "702e90bf26b12791c74e4be2e65d0ba5463b1e13e012a972e8a3955109b7e0be",
+      "before": null,
+      "mode": 420,
+      "size": 260
+    },
+    "device/samsung/gprimelte-common/init/init_gprimelte.cpp": {
+      "after": "8ce466dc57678770183540bb61aa7fa402300f610f1d6f5049dd1527055d4d8f",
+      "before": "4e47c6ac54f6e303b674bceaca4b45cce26876d5738b2568310cce0b9a72e586",
+      "mode": 420,
+      "size": 7140
+    },
+    "device/samsung/gprimelte-common/lineage.mk": {
+      "after": "8653eb1a15d4d23383fef97aac3e630c00ba7138d17fd34d1175f29a499709a0",
+      "before": "1a6d163de1ae72f254955d5169d1450c450c8a511ab6c91decd5577c252202b9",
+      "mode": 420,
+      "size": 521
+    },
+    "device/samsung/msm8916-common/BoardConfigCommon.mk": {
+      "after": "ea6181d0c8479f1235d651b17897032260771ed7b3dc41cd67549c79ffb0363b",
+      "before": "18adf2052e50da7936c79582be197f90c189dda2c64a17984c5879935e2ede21",
+      "mode": 420,
+      "size": 8725
+    },
+    "device/samsung/msm8916-common/manifest.xml": {
+      "after": "30a375b2237585683f363969e958b914c0a1fb23cd746e4cb2fc7780107d0315",
+      "before": "a4cc1657e255e96f59589989ed5e812b1ba0342a8c1509b84a9c886831c95ddc",
+      "mode": 420,
+      "size": 8359
+    },
+    "device/samsung/msm8916-common/msm8916.mk": {
+      "after": "74540d9733005ecd21aa362cf26af55321155d32939bbc97e65ffedcb2523d08",
+      "before": "3d6f73918421c3f2412c61e1311822ef0c523e644a0b7a00fb0bdd851af8b50a",
+      "mode": 420,
+      "size": 14582
+    },
+    "device/samsung/msm8916-common/overlay/frameworks/base/packages/SettingsProvider/res/values/defaults.xml": {
+      "after": "91c1e1b9a17931cd511a9192373a27080e6a435a3c1b0f72cf06fba972de2651",
+      "before": "882e90b70e8d96f1202bc6ece15e28e3ed7afe3ed47b3854dde97133c7dd1a34",
+      "mode": 420,
+      "size": 1143
+    },
+    "device/samsung/msm8916-common/rootdir/Android.mk": {
+      "after": "9447e0e74e720db8a67cec86aeca4f9e73782f7476b180e072ed28dd7e05c14c",
+      "before": "03f3859b57a60b9e90df48957f24f322580f28a1d326b2b0f8f870069dfae3db",
+      "mode": 420,
+      "size": 3558
+    },
+    "device/samsung/msm8916-common/rootdir/etc/init.fortunaltectc.rc": {
+      "after": "e2222f7a2c373f1287f3fa6c2284367472228b3243eeee88beb79ebaf0baea96",
+      "before": null,
+      "mode": 420,
+      "size": 33098
+    },
+    "device/samsung/msm8916-common/rootdir/etc/init.qcom.rc": {
+      "after": "654e6774534efbebed9fbeb0884fcf82423a61935b0e9c2be951e7d9d90cbf8e",
+      "before": "715741d4c1203de9e2459dff2a70d9b60fcdf5f8416938ad7f9adf60a4920516",
+      "mode": 420,
+      "size": 34269
+    },
+    "device/samsung/msm8916-common/sepolicy/vendor/file.te": {
+      "after": "de47e75c866f953f833c8ada87e198b15a5452a7f9f5f4f33ad7c0ba0c64c890",
+      "before": "9803d36c185cceffe4364e9b425863d9b8f75331d1ecf27d7a850efcc755defe",
+      "mode": 420,
+      "size": 148
+    },
+    "device/samsung/msm8916-common/sepolicy/vendor/file_contexts": {
+      "after": "42d1c721f6ab20b62181dce8488b6be23bdd571c7995ba0821f05e8d862c4efc",
+      "before": "6a58faf897f53271121c2dcbe488eedd02de72a0c245b67c4da46ae9b1a2c51c",
+      "mode": 420,
+      "size": 1329
+    },
+    "device/samsung/msm8916-common/sepolicy/vendor/genfs_contexts": {
+      "after": "539ef05b3bf77f95204599d7802f7a25d4be4682bd9be6dbded92bcad85401bd",
+      "before": null,
+      "mode": 420,
+      "size": 122
+    },
+    "device/samsung/msm8916-common/sepolicy/vendor/property_contexts": {
+      "after": "954e3b0e28a961818c7ce38320c7a6311710d1841fac41990ab9005567177026",
+      "before": null,
+      "mode": 420,
+      "size": 83
+    },
+    "device/samsung/msm8916-common/system_prop.mk": {
+      "after": "232fcdbc645e4dcb8c33c6dbd026dafed70f096c988e4ab91178fdd5ddb63cb5",
+      "before": "969ba11bbe6f240dd0792998cea4e4b93393c00b80cb443d1f2e788c6bb5759f",
+      "mode": 420,
+      "size": 6667
+    },
+    "frameworks/base/packages/SettingsProvider/res/values/regional_defaults.xml": {
+      "after": "a36de279931f899e350af2c4989aad911558516d20204afe2bda57a5359ebf65",
+      "before": null,
+      "mode": 420,
+      "size": 477
+    },
+    "frameworks/base/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java": {
+      "after": "1bdd8e2fea9064ebabade3b7e2551c8851734855e7aa1902c934fb9cfed0f147",
+      "before": "f40ba28a04faf298c6de5ba2f9f0f81e56d8ced049858c1cb6de726999cc9d6b",
+      "mode": 420,
+      "size": 113828
+    },
+    "frameworks/base/packages/SystemUI/src/com/android/systemui/statusbar/phone/fragment/CollapsedStatusBarFragment.java": {
+      "after": "086b7a4c151497ee0f4ba916ca10d81f5f96d03838982af66889ba02c6431620",
+      "before": "b1a49931509201d8ed92cac3be05a5966c2db9458f76ececb333d1e43f1d2e4b",
+      "mode": 420,
+      "size": 28607
+    },
+    "hardware/qcom-caf/msm8916/display/libhwcomposer/Android.mk": {
+      "after": "d67703c7a7fe4380e5106dd552bf2a7cd0d8a7181e2ae8200dc23de8cc337bf5",
+      "before": "94ecb10c828fd62edb946a08b3bddff17ea467b6d429665aa6c2136ea964b5e2",
+      "mode": 420,
+      "size": 2555
+    },
+    "hardware/qcom-caf/msm8916/display/libhwcomposer/hwc_vsync.cpp": {
+      "after": "8ad3c220ea32e3126ab9d1b830040f91ad39c66055366fe80e92dbcf94d9f2f9",
+      "before": "21bca6c2efe8983690d6510fc12de84841faa5cc851a2cf4c1a1ae03488b8cad",
+      "mode": 420,
+      "size": 8852
+    },
+    "hardware/qcom-caf/wlan/wcnss-service/Android.mk": {
+      "after": "80cd583719cba85e960b56e5961f87293c273818c3a92411d7d6fdb24ff37695",
+      "before": "0cdeff6c27c94e4dc367b3a02d8ced9c107018ffd26725d4097b2b2490c9ca28",
+      "mode": 420,
+      "size": 1990
+    },
+    "system/bpf/bpfloader/BpfLoader.cpp": {
+      "after": "9c2bb399284337941fb85af5eed1c3c5ee9cb37e36f295f7c67a891d10dfe722",
+      "before": "11c654155912d63a7649f40d684bc4f9b21939781cf10dcc1ffc273f5a22df0a",
+      "mode": 420,
+      "size": 4064
+    },
+    "system/bpf/libbpf_android/include/bpf/CtcTarget.h": {
+      "after": "161ab6f9798f1dc6b0c2bee46f32a516245715081013077e8d3d51ff1f739589",
+      "before": null,
+      "mode": 420,
+      "size": 680
+    },
+    "system/bpf/libbpf_android/include/bpf/CtcTraffic.h": {
+      "after": "8360dcf83bc88276d877f5851a0871e3fcab81b55f0ca9436bfaffbaf179305e",
+      "before": null,
+      "mode": 420,
+      "size": 602
+    },
+    "system/core/init/service_utils.cpp": {
+      "after": "6a12e9e78d225d816ee5804e34fa8777b8abea7c9cebc23fd0a7d2286d3f4859",
+      "before": "89a95e74bb916b5a499b3f6a68f2013e7673df8aa04a1ea99bf00193dd02cfac",
+      "mode": 420,
+      "size": 11946
+    },
+    "system/core/libprocessgroup/processgroup.cpp": {
+      "after": "0956d89741268ab3d8da54fc60427b55064647cbb41469c4fde2f9b3eff7ee15",
+      "before": "16309b19d02f09303ccd8efcfaf85af7dfedd006153fa86e5ccc434ef2991757",
+      "mode": 420,
+      "size": 18151
+    },
+    "system/core/libprocessgroup/profiles/Android.bp": {
+      "after": "24b106358dc761e357130ebf0b9c6d70893439a598ae610261b2f4130704fb46",
+      "before": "a053a85970b164b39f97d4343584fb27bd3e63234bf089ea02f5d7d8f0611e16",
+      "mode": 420,
+      "size": 3631
+    },
+    "system/core/libprocessgroup/profiles/task_profiles.ctc.json": {
+      "after": "a665d30f0e5b81c29a1f4a831182c1493d4ac5fcdc181a984aeb207fdea84e91",
+      "before": null,
+      "mode": 420,
+      "size": 6218
+    },
+    "system/core/libprocessgroup/setup/cgroup_map_write.cpp": {
+      "after": "19821fa66215e170aaca63734334cbe469bfa6deb9d8543c34284c3d25a9e540",
+      "before": "30ccc384b93d33a4c174bcbaa767fc7f3be95d046d61cc857434e467437e626e",
+      "mode": 420,
+      "size": 17248
+    },
+    "system/core/rootdir/Android.bp": {
+      "after": "e8792ef7baf12847a6e89c25fe89f11d3ec00aea93d1fd1f798fef1b1efc6bf6",
+      "before": "675389d238c5932bbb7ace6ac591c9814332071a0e5fce66075a26b32bf51599",
+      "mode": 420,
+      "size": 1717
+    },
+    "system/core/rootdir/init.ctc.rc": {
+      "after": "18e647c30837e7c847a9480442c700a360d996894ad6530b7da3e392e9adc327",
+      "before": null,
+      "mode": 420,
+      "size": 48940
+    },
+    "system/netd/server/BandwidthController.cpp": {
+      "after": "7f9f798243bab0f722aa522e08383a30d7f4da02bd5298d9e295c61fa45602be",
+      "before": "a0d7da525af5a1148d3a46f120a6eb345b8f7eccb09e94c7109587bd35b469f9",
+      "mode": 420,
+      "size": 30945
+    },
+    "system/netd/server/BandwidthController.h": {
+      "after": "43875a6b58fb7782ac053a7a11886dde533d222ab7cebe66711c5e97c65ebf1a",
+      "before": "a799201bd3505bd697e0467b14ace1a9e2e112d139b1417e9071e2804df4dbc8",
+      "mode": 420,
+      "size": 4680
+    },
+    "system/netd/server/Controllers.cpp": {
+      "after": "a92d2a567c061bf649618d9ba86464dc9eab0e9fc0b4a05ce7ecc904d093842a",
+      "before": "5b7aef69d27f7f27f2b0a95cffe69433726e889815adb223b31f5631f20edb83",
+      "mode": 420,
+      "size": 12825
+    },
+    "system/netd/server/CtcLegacyPolicy.h": {
+      "after": "4975300f4bc8cec2f961dd6447de6d1a974dc339bddc9d97f28e8e4928582a9c",
+      "before": null,
+      "mode": 420,
+      "size": 4277
+    },
+    "system/netd/server/FirewallController.cpp": {
+      "after": "e53b6c959da18f2f1c4ad1b50532c1b96db616532107792352dc12b66e782a18",
+      "before": "f29a2b3365c02da15e56756aa64818d56444ea440c8d8ba84907283a45eca7f6",
+      "mode": 420,
+      "size": 13930
+    },
+    "system/netd/server/TrafficController.cpp": {
+      "after": "1b5645a7308f09a0507b25a4eaed92df58503f225d48884bf73e1148226a4476",
+      "before": "9f1af7d8033a97d22e9fa74f17713cb87eac3a3815d84f80905c9d536384eced",
+      "mode": 420,
+      "size": 46954
+    },
+    "system/netd/server/TrafficController.h": {
+      "after": "afd1c7602a72947daedf9d01febbb8514e14097e06ba841bdab933fd2ae860df",
+      "before": "8af06595ddf8eb161660536e81ad7d6f2e20f92e75a2d42806201819919f4350",
+      "mode": 420,
+      "size": 10969
+    },
+    "system/netd/server/main.cpp": {
+      "after": "f06ebca0cef9f10bef64bfd426925b4ea3abcbff9020491d7119c0f17519d4ce",
+      "before": "715be43b677cd678bd878cd799e6d93081fed98b14ee1e99a57dd4e32d46ec67",
+      "mode": 420,
+      "size": 6621
+    },
+    "system/sepolicy/prebuilts/api/32.0/private/su.te": {
+      "after": "8756b7f518970b3ae74828bf7bf95d5546464a895445057872d991b6c9578471",
+      "before": "0884685a1d60558366d3471b63ebadf3d0135a1770c98d51433d221db3fb0122",
+      "mode": 420,
+      "size": 986
+    },
+    "system/sepolicy/private/su.te": {
+      "after": "8756b7f518970b3ae74828bf7bf95d5546464a895445057872d991b6c9578471",
+      "before": "0884685a1d60558366d3471b63ebadf3d0135a1770c98d51433d221db3fb0122",
+      "mode": 420,
+      "size": 986
+    },
+    "vendor/lineage/config/Android.mk": {
+      "after": "e65529f3db0c86fabd9d54de82f5ca480c1196757022ee2305b8ec7008df23ca",
+      "before": "5f24147dcfa94ee4f1168f2d66cc1951cbb6d5a3962f1f747dfcd8ff334d031c",
+      "mode": 420,
+      "size": 1474
+    },
+    "vendor/lineage/config/common.mk": {
+      "after": "655b1ac0a421c56401ec7c5f4ef30ab2bc4d7f79b42cb3e51e5909114552bb69",
+      "before": "ec2f98d09f99f75cecef0d71be4965ad5f24e32337c2e94915f1ffb4c3ea0f91",
+      "mode": 420,
+      "size": 6590
+    },
+    "vendor/lineage/config/common_mobile.mk": {
+      "after": "6899d925a72d3c4762c18cfd13ea6168f351c4b3a163923e0a4ffb63cd8fee96",
+      "before": "12c3b985cc341e796ef1357c2bc815e47690fccf455e4a6aceda9d764bc6b4f0",
+      "mode": 420,
+      "size": 1694
+    },
+    "vendor/samsung/fortunaltectc/Android.mk": {
+      "after": "fdb841bbcbe22f523aab5c53c89b4c53d49c071dc93cc112aed54590d42eb66f",
+      "before": null,
+      "mode": 420,
+      "size": 738
+    },
+    "vendor/samsung/fortunaltectc/BoardConfigVendor.mk": {
+      "after": "e82f2976e9cdabac0cab0154009d81820a1271ecc1cba0481f2e53a3a6beb289",
+      "before": null,
+      "mode": 420,
+      "size": 663
+    },
+    "vendor/samsung/fortunaltectc/fortunaltectc-vendor.mk": {
+      "after": "2c988705a422cf3f7e43e0119cfc991297fc3809bae389346f2d1a51f86ca735",
+      "before": null,
+      "mode": 420,
+      "size": 11737
+    },
+    "vendor/samsung/fortunaltectc/proprietary/etc/G08QU_imx219_module_info.xml": {
+      "after": "cd0024ecd49c5a94fdbc6af38275146b1bed33b1ef4af831af41730f6f2f152d",
+      "before": null,
+      "mode": 420,
+      "size": 373
+    },
+    "vendor/samsung/msm8916-common/msm8916-common-vendor.mk": {
+      "after": "f1dea32663075e86b7869c99de88fb2546a8a59344aeb382cfc3eadb88fc0fa5",
+      "before": "a836c2b1bf327eee499abcbe586080da6172d79614f170219f19d8b3cb135b44",
+      "mode": 420,
+      "size": 22987
+    }
+  },
+  "manifest_sha256": "70b67bc358c60de88ab0a79293f565596df7e5c540e0077e101733caa96cdd94",
+  "product": "lineage_fortunaltectc-userdebug",
+  "project_count": 1077
+}

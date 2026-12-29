@@ -1,0 +1,6 @@
+@echo off
+cd /d "%~dp0"
+python -IB -X utf8 verify_core.py
+set result=%ERRORLEVEL%
+pause
+exit /b %result%

@@ -1,0 +1,274 @@
+{
+  "base": "lineage-19.1/fortunaltectc",
+  "files": {
+    "external/skia/Android.bp": {
+      "after": "7fd7e8a80cd90db2bc5d84b69aee01a2893e39b95fea4a35a522f283023c4724",
+      "before": "f8ea0fb28ad9618a7d72f96e44f21adee54aafa8229a3c128163f98efb179aa3"
+    },
+    "frameworks/av/camera/Android.bp": {
+      "after": "9e7970eb006a9fdbbc6548e2c6b848513cdfd8ba078955a2735f6cf35eb3b1dc",
+      "before": "2aac12587c279acd91c7f3f82e8252c34d4eced4c1cd42c0c84da46f580f70c0"
+    },
+    "frameworks/av/camera/Camera.cpp": {
+      "after": "5d05d15c87bf719bbc737c68ba7bebd24d0b0b60f535d9e014e0c8b8589dfa20",
+      "before": "5dca00e7cedefcf553868c54a5ae9086c069c38609fcfdd38d94679ccc1fef62"
+    },
+    "frameworks/av/camera/ICameraRecordingProxy.cpp": {
+      "after": "8a1091b46bf5e043eaba7ea817e1bea4373f6a6ea099fecfd8544505566c0dda",
+      "before": "43668a1add6eaa17815451b722fd7db7164251cef7b07e03064ca955ca356e44"
+    },
+    "frameworks/av/camera/ICameraRecordingProxyListener.cpp": {
+      "after": "9890125b265757b256c99f48113e6f4aefd931ebe8f55dabf302284cfe91f008",
+      "before": null
+    },
+    "frameworks/av/camera/aidl/android/hardware/ICameraService.aidl": {
+      "after": "c2afae71b0afc3b57ed6e34d84d9b12db51d123487a22cfd01ae181684900552",
+      "before": "031dc850a4da07432e85449a2ced4b18caad309bd67de3ea1c123fdcfca15603"
+    },
+    "frameworks/av/camera/include/camera/Camera.h": {
+      "after": "b7b4bb2499aadeea5148e80d8f13a0cb758f17603690123e238e48fe87d1ea56",
+      "before": "c049c557892e4e432cdeaa6376ec4dc6c6304b7dba952588835f4cd567448475"
+    },
+    "frameworks/av/camera/include/camera/ICameraRecordingProxy.h": {
+      "after": "11acadb15d674005286e3212bb88077dcd1e698f8c5737a19777e3297fd0189c",
+      "before": "0373dd711030b089473327c9c3c4ef84ddc6822604421888d591673be1f9619a"
+    },
+    "frameworks/av/camera/include/camera/ICameraRecordingProxyListener.h": {
+      "after": "6d7c63edcd87946e599092c4d3b2d99ed3339cf9a221b94357f755ae5ea2b3a3",
+      "before": null
+    },
+    "frameworks/av/cmds/stagefright/record.cpp": {
+      "after": "921434ec2547023b98ff4264226acbe2d9853dcaf93717f8631a0515175ed43d",
+      "before": "6cc625668a29ffffecb260da5fe3d008a728b5700813ef547b60a39471df46e3"
+    },
+    "frameworks/av/media/libstagefright/CameraSource.cpp": {
+      "after": "83cac70255828134a6c69ed3d9c8c45afe716973e79a4bf28de6027f0539bb52",
+      "before": "2168bdec686c34b98363df8e9f88b2ef90f921f497e707e108179d810e3ee3b2"
+    },
+    "frameworks/av/media/libstagefright/CameraSourceTimeLapse.cpp": {
+      "after": "6a345d37d324c4d06800d8de3dfc0c5109d090311023d9a8eac9961148363ba5",
+      "before": "7a0d5a1d5b10302dbc27b831ebba1f250ff3344c221b8f00e3c044347774b977"
+    },
+    "frameworks/av/media/libstagefright/include/media/stagefright/CameraSource.h": {
+      "after": "003794e8af6a6fbc46224fac26caa6c11f5e7ddeb5088713a90b1ca4c3524715",
+      "before": "596e478641daeecd708a0b8218d218060ab766f442ac351d25fd7bb6336589e7"
+    },
+    "frameworks/av/media/libstagefright/include/media/stagefright/CameraSourceTimeLapse.h": {
+      "after": "6a357a1182d6b5b9be8f989e750c6886ca73ae6561b156008085e0f2affc2d40",
+      "before": "3689f0f33770e0871dc1e1efe3a0501300b612546cb73fd2dd156cec15bfcb6a"
+    },
+    "frameworks/av/services/camera/libcameraservice/Android.bp": {
+      "after": "3d9fcac5d522ab66c0d5f3f7c396a8e206e928476f9afdc10596ef23f54a3ceb",
+      "before": "cf784484729b7d254c5a004d61855d9a4d149e44fa74acd473c848e06ea6b5cb"
+    },
+    "frameworks/av/services/camera/libcameraservice/CameraFlashlight.cpp": {
+      "after": "185f07f76bced62e79871c134e1172886be3d2ed17d9bf88b666c68d9a48d8f3",
+      "before": "7e1a6024123c9590d51436edf6d666ce878954dd640f69ce0464f5228c67bc00"
+    },
+    "frameworks/av/services/camera/libcameraservice/CameraFlashlight.h": {
+      "after": "b44dd060c076e80697f8d93a166e5896091ffdc87cac4863de38e2d5c8383111",
+      "before": "8204b725f6044db3c5db0d95feaca42d0438b67fdefcf93f341bb62c62708fa3"
+    },
+    "frameworks/av/services/camera/libcameraservice/CameraService.cpp": {
+      "after": "5de5b68068314cb55a25abd5fd54840130ef480f1cacb90d703d028f0f0d7d54",
+      "before": "dc1b3327a1d6208b18bcb2e77f26397287e5c56c31f551ca2b630dcc78a78c66"
+    },
+    "frameworks/av/services/camera/libcameraservice/CameraService.h": {
+      "after": "e4fdd9a1aa4011587628634e43cb321bf26933b6c8a75f5574eb7fb02ba840b2",
+      "before": "fd9f2196fa3850529bd2acabac2a1a7af59797751b9298febff617cbf69358f9"
+    },
+    "frameworks/av/services/camera/libcameraservice/api1/CameraClient.cpp": {
+      "after": "ff0f296d2ba7ab9ef1739e5d326a041607f6040b4cea38f8f53b849059920dc7",
+      "before": null
+    },
+    "frameworks/av/services/camera/libcameraservice/api1/CameraClient.h": {
+      "after": "92fdf2a7db9fcac1411db144e190a4b1d5b71d37da4c85b336d43e52d51ae120",
+      "before": null
+    },
+    "frameworks/av/services/camera/libcameraservice/common/CameraProviderManager.cpp": {
+      "after": "9af401fec13c01cf75c0f4d608719edf2680d540cd3a0abcb7d8e0d1ee2d8434",
+      "before": "8d7ffc1ecd53257a9b6b56deda1e7207e0730ef510d4929500cabb5f066453fe"
+    },
+    "frameworks/av/services/camera/libcameraservice/common/CameraProviderManager.h": {
+      "after": "5a7b21b9a56bb8c8aa3b5d6d3c62c014de2e3c7436f589d6787e2c8917dc34f1",
+      "before": "35aa185f0dbfb701902d3e19bca513c34e6acb744c7778dacc93100399976e0e"
+    },
+    "frameworks/av/services/camera/libcameraservice/device1/CameraHardwareInterface.cpp": {
+      "after": "f8fd9445549dc3b4de772f1197dd6e2995a8a23257a5e16e245fb09d31ea761c",
+      "before": null
+    },
+    "frameworks/av/services/camera/libcameraservice/device1/CameraHardwareInterface.h": {
+      "after": "d6224732d3a52cdcc6742bd141771a62ec8bfada7deb72578e5d84195f61b99d",
+      "before": null
+    },
+    "frameworks/base/Android.bp": {
+      "after": "b7e4a0ffaa2d851c554212a6dec8c54abb3613a7f9ab4840b9d52b04f05c3318",
+      "before": "b36cbadfc5f90648d45c582f97c6ba2c49a98e4445ffe2680deada188b0b1dc5"
+    },
+    "frameworks/base/config/boot-image-profile.txt": {
+      "after": "5d32141dde961160920e3f16417d83ac4b78ab8c617d2c4e64c5c99d3fcb2617",
+      "before": "47180974385b4bcf9c3411a603d36574f16b6c0dd0d192e8ffb576bcce655f4a"
+    },
+    "frameworks/base/config/preloaded-classes": {
+      "after": "1d2aa4175141141ea1f0dad9ad4b57fc434938b16c9bd60a798f35d0d45bd9f9",
+      "before": "57fe4ac021b5e0468bcfca3d45a50a53bfe03ed1b20279472312e30047560348"
+    },
+    "frameworks/base/core/java/android/hardware/Camera.java": {
+      "after": "ed03446803280930b5bec821c21e7ebb348e730d6beb210f727aca326ef30bc6",
+      "before": "5581dc873f0c8b286ba5e410979454664c6a793a7d46225a6d96bc15500a82f6"
+    },
+    "frameworks/base/core/java/android/hardware/camera2/CameraManager.java": {
+      "after": "1fa176bbd5512b7051fbd3d838fd1ac2acc14f81ca1a3e5cd95e261aea8fff11",
+      "before": "a6250f7623c6eb1dad65239865613f29e359fd1e78efb3ccabe364aa788b0bdc"
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/BurstHolder.java": {
+      "after": "ac8333e174363dfea76ea63bea88cea68c4a05d6f4898aa4f8162541c26bd1bc",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/CameraDeviceState.java": {
+      "after": "d822d97d284a9879ca10697ec1d452c234b7baf17b200957765d9756ad7c8f27",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/CameraDeviceUserShim.java": {
+      "after": "3d1e05d5f328931c7b905db0660878dd4ee40ff859c2d689e2e63e56aafae2c5",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/CaptureCollector.java": {
+      "after": "d6bd3418da2683373260963eb8d9b6f3760fe7715f13f0dff03b56539e11abe7",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/GLThreadManager.java": {
+      "after": "e065b3d5b800f76773808b9a4a3249dbb892d3c58356cb93e2268ed4f53c119c",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/LegacyCameraDevice.java": {
+      "after": "d10d6c03366596d6f9fc74d7ad06210b587e59b72620cd950e83f950f9d15594",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/LegacyExceptionUtils.java": {
+      "after": "bf1ab656f5e39fd9b230ea37bfe06fbdeb374aa9bdd34292404c0f5e40fa4479",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/LegacyFaceDetectMapper.java": {
+      "after": "2c278235635ecef8a12cf4222c7b5422befbf2bc46569d53eaf52c19b799aad5",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/LegacyFocusStateMapper.java": {
+      "after": "f0097da4e38eae0c9b47fe100b36381a0896f2bcedce2c68b09ee393d1862e42",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/LegacyMetadataMapper.java": {
+      "after": "9baebff98822b2f157deeef944bd414d3a8450e58c6abe742de54b6c266ac9be",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/LegacyRequest.java": {
+      "after": "2d6c51de601468fbf3b81e9f00e08e60db8e3b572684c2bd1382fe02d1359946",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/LegacyRequestMapper.java": {
+      "after": "f3da3a5f2636c18f2bf328f13e381a47717942a628a3c738aae30e8ffb76a3b9",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/LegacyResultMapper.java": {
+      "after": "9ffac98137ee9e91589b7e5ef461d569771d762dcc5f98d46f89fada9093aa3a",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/ParameterUtils.java": {
+      "after": "927b3b04f2f554a3396299e98229b8f1788f7b6d5b6e39f29ffd0ca424efbffd",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/PerfMeasurement.java": {
+      "after": "f789faf445ac9425223a06763503b47b3d245b5d0643bf49d8b1311cfc15e9bb",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/RequestHandlerThread.java": {
+      "after": "c04d0e48c07d104603c6b207301a67f0106c04912b27debfde18fc36291a86fe",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/RequestHolder.java": {
+      "after": "8a090054e60d8f9c82e4e8a76148743f9dfb4025f2b82e22ae05aec8ac59d2b2",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/RequestQueue.java": {
+      "after": "d1763b38366b57ef9881d5a630dc1dad474fd099da5ced1e81544fe7192c63b2",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/RequestThreadManager.java": {
+      "after": "60241fe3983f3d58fcffeaaf0cec3b8b1f6c58b6a5291a28dc46a9efa508153a",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/SizeAreaComparator.java": {
+      "after": "9d98a846d451d971da637e2b733124dde04469c75150339ac7fb7272a07500c5",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/SurfaceTextureRenderer.java": {
+      "after": "c010f8f3515e90c032f985b091cad625665955e26be3b6413d1d463622dc8b2c",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/legacy/package.html": {
+      "after": "17f5c98726ee526fbac9b242068614359dd674ea7ef1cca8a388dc78445feae8",
+      "before": null
+    },
+    "frameworks/base/core/java/android/hardware/camera2/params/StreamConfigurationMap.java": {
+      "after": "ddcb45d47d33eed440528950d8a266933bbc55abc361f8bb5b4c961f1705a2d2",
+      "before": "4cb4b08834f432f1241a3d83851c5acb5e87cf1330198ba1d42c21246c5e0ed5"
+    },
+    "frameworks/base/core/java/android/hardware/camera2/utils/SurfaceUtils.java": {
+      "after": "fdb2bb28c550bf9aaf661892b5e169acfa47ae2746fbc96dba0309864902dcef",
+      "before": "2b2deccfc2c343ce1ea58e3e81ea31dfa80392a2b6f6c1e0af69366cf5514798"
+    },
+    "frameworks/base/core/jni/Android.bp": {
+      "after": "08dccc49fc1130d7f717d8388ad9bf0ffae83ba7d3a9d423ca5c29ffcaa4e27c",
+      "before": "a97a641de0072cd39e0d3041cdf3ec8961806016667c190306ddb437700d4b47"
+    },
+    "frameworks/base/core/jni/AndroidRuntime.cpp": {
+      "after": "d2707f2909d810c7c4dc9473d787a4edbcc779a064d4d639d0187c232b498139",
+      "before": "d1291f6e51c4ecd2117940ee85e3567ae24fd3de1581028545d6134495bedfd6"
+    },
+    "frameworks/base/core/jni/android_hardware_Camera.cpp": {
+      "after": "fa4b293b32aaa08710d374b5a6f637502644eb39a02626e6c732a10fe63bdffe",
+      "before": "00e0b50eb06899aa4aaf4ccf169226f592ed0214078c56dce5028c566789790d"
+    },
+    "frameworks/base/core/jni/android_hardware_camera2_legacy_LegacyCameraDevice.cpp": {
+      "after": "c554e168bdc982017592ad19002b141e0f0630989b3e92659888fedb8a982c99",
+      "before": null
+    },
+    "frameworks/base/core/jni/android_hardware_camera2_legacy_PerfMeasurement.cpp": {
+      "after": "0e767bba309efc29fc31b954abae36c483c4ddfac6094db6732b84fed2cf4e80",
+      "before": null
+    },
+    "frameworks/base/media/tests/MediaFrameworkTest/src/com/android/mediaframeworktest/integration/CameraBinderTest.java": {
+      "after": "fb1c21b750a860b41fa390d1e31da2775e6dcafb57b49b3e5c8382447f02030a",
+      "before": "d2306a6b3f1d2da63562a32b9fa5e2edfe37e0208a765dd8c98e8fb8668fb110"
+    },
+    "frameworks/base/media/tests/MediaFrameworkTest/src/com/android/mediaframeworktest/unit/CameraOpenTest.java": {
+      "after": "11889ab6c0020a28ae8f0883b1bdf5366bd20e3e7b6a9215c66cf841076fc2ed",
+      "before": null
+    },
+    "hardware/interfaces/bluetooth/1.0/default/bluetooth_address.cc": {
+      "after": "b2991887fbdc47adb5c7dd996fb06bfe240d8ae7cadb999844162ce764a40e3f",
+      "before": "ec4d611bc1bec913ca52d3705086486cf6221483a6cbb76ac708aa0fee641e36"
+    },
+    "hardware/qcom-caf/msm8916/display/libhwcomposer/hwc_mdpcomp.cpp": {
+      "after": "5fdc7053392f09af5f9a4ee5d95bd3700301bf523b5b6f414cf5f4c3b5fbdfac",
+      "before": "e27219cc500f53f0776c8405c0f53adf1ede74ebddbc17789982873e82ddcd8d"
+    },
+    "hardware/qcom-caf/msm8916/display/libhwcomposer/hwc_utils.cpp": {
+      "after": "090f93881e5a24ba86874b1e4cb1d2ec68f52060dbc7c462d1bd4428eecbe2a3",
+      "before": "a7e4ed2cffc950683a384b22077f46d51c83b217d679d1f08c52c238c09dc729"
+    }
+  },
+  "patch_sha256": "c2301072282937d96c1da4fe7133ffca2dfaba3d2cd231f08239b24303282a42",
+  "reviews": [
+    {
+      "commit": "ae412f41f4d39ddd684fc3ede37087c546053e0c",
+      "number": 320525,
+      "sha256": "a8641a6152015a6fbc0205da6f456740762e146e296127834c659f1346b1b501"
+    },
+    {
+      "commit": "71b2988c90a62caa3a1e3c460f03abbbb72028dc",
+      "number": 320526,
+      "sha256": "5cfec10e6da3b410d515d9dbec7cdb1629840e780218fd9424599449a5319e05"
+    }
+  ]
+}

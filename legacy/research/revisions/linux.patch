@@ -1,0 +1,489 @@
+--- a/lab/abi-dual/older/abi01/time_test.h
++++ b/lab/abi-dual/older/abi01/time_test.h
+@@ -3,17 +3,7 @@
+ #include <time.h>
+ #include <sys/syscall.h>
+ #include <sys/mman.h>
+-#include <linux/time_types.h>
+ #include <stdint.h>
+-/* Linux 3.10 returns two native ABI words. Ubuntu armel uses 64-bit time_t. */
+-static int sys_time(clockid_t id,struct timespec *t) {
+-    struct __kernel_old_timespec raw={0};
+-    _Static_assert(sizeof(raw)==2*sizeof(long),"syscall ABI");
+-    if (syscall(__NR_clock_gettime,id,&raw))return -1;
+-    t->tv_sec=raw.tv_sec;
+-    t->tv_nsec=raw.tv_nsec;
+-    return 0;
+-}
+ static int64_t to_ns(const struct timespec *t) {
+     return (int64_t)t->tv_sec * 1000000000 + t->tv_nsec;
+ }
+@@ -27,8 +17,8 @@
+         if (clock_getres(id,&resolution) || to_ns(&resolution)<=0) return 10+idx;
+         for(int j=0;j<2048;j++) {
+             struct timespec before={0},test={0},after={0};
+-            if (sys_time(id,&before) || clock_gettime(id,&test)
+-                || sys_time(id,&after)) return 20+idx;
++            if (syscall(__NR_clock_gettime,id,&before) || clock_gettime(id,&test)
++                || syscall(__NR_clock_gettime,id,&after)) return 20+idx;
+             int64_t now=to_ns(&test);
+             if (test.tv_nsec<0 || test.tv_nsec>=1000000000 || now<0 ||
+                 now<to_ns(&before)-to_ns(&resolution) || now>to_ns(&after)+to_ns(&resolution) ||
+@@ -36,17 +26,6 @@
+             latest=now;
+         }
+         printf("TIME_ABI bits=%zu id=%d count=2048 syscall_range=ok PASS\n",sizeof(void*)*8,id);
+-#ifdef __arm__
+-        struct __kernel_timespec t64, res64;
+-        struct timespec first, last;
+-        _Static_assert(sizeof(t64)==16,"time64 ABI");
+-        if (sys_time(id,&first) || syscall(__NR_clock_gettime64,id,&t64) ||
+-            sys_time(id,&last) || syscall(__NR_clock_getres_time64,id,&res64))return 50+idx;
+-        int64_t val=t64.tv_sec*1000000000LL+t64.tv_nsec;
+-        if (val<to_ns(&first) || val>to_ns(&last) || t64.tv_nsec<0 || t64.tv_nsec>=1000000000 ||
+-            res64.tv_sec!=resolution.tv_sec || res64.tv_nsec!=resolution.tv_nsec) return 60+idx;
+-        printf("TIME64_COMPAT id=%d value=ok resolution=ok PASS\n",id);
+-#endif
+     }
+     return 0;
+ }
+--- a/lab/abi-dual/older/abi02/time_test.h
++++ b/lab/abi-dual/older/abi02/time_test.h
+@@ -36,17 +36,6 @@
+             latest=now;
+         }
+         printf("TIME_ABI bits=%zu id=%d count=2048 syscall_range=ok PASS\n",sizeof(void*)*8,id);
+-#ifdef __arm__
+-        struct __kernel_timespec t64, res64;
+-        struct timespec first, last;
+-        _Static_assert(sizeof(t64)==16,"time64 ABI");
+-        if (sys_time(id,&first) || syscall(__NR_clock_gettime64,id,&t64) ||
+-            sys_time(id,&last) || syscall(__NR_clock_getres_time64,id,&res64))return 50+idx;
+-        int64_t val=t64.tv_sec*1000000000LL+t64.tv_nsec;
+-        if (val<to_ns(&first) || val>to_ns(&last) || t64.tv_nsec<0 || t64.tv_nsec>=1000000000 ||
+-            res64.tv_sec!=resolution.tv_sec || res64.tv_nsec!=resolution.tv_nsec) return 60+idx;
+-        printf("TIME64_COMPAT id=%d value=ok resolution=ok PASS\n",id);
+-#endif
+     }
+     return 0;
+ }
+--- a/lab/abi-dual/settings/composer13/test01/gralloc.patch
++++ b/lab/abi-dual/settings/composer13/test01/gralloc.patch
+@@ -21,26 +21,7 @@
+          numInts = sNumInts();
+ --- a/gralloc.cpp
+ +++ b/gralloc.cpp
+-@@ -74,7 +74,7 @@
+-         .open = gralloc_device_open
+- };
+- 
+--struct private_module_t HAL_MODULE_INFO_SYM = {
+-+__attribute__((visibility("default"))) struct private_module_t HAL_MODULE_INFO_SYM = {
+-     .base = {
+-         .common = {
+-             .tag = HARDWARE_MODULE_TAG,
+-@@ -235,6 +235,9 @@
+-     size_t size = align(height, tileHeight) * stride * bytesPerPixel + 4;
+- 
+-     int err;
+-+    // QEMU only. The graphics allocator and fbdev composer are separate
+-+    // processes. Use the existing fb_post copy path and share ordinary buffers.
+-+    usage &= ~GRALLOC_USAGE_HW_FB;
+-     if (usage & GRALLOC_USAGE_HW_FB) {
+-         err = gralloc_alloc_framebuffer(dev, size, format, usage, pHandle);
+-     } else {
+-@@ -245,6 +248,13 @@
++@@ -245,6 +245,13 @@
+          return err;
+      }
+  
+@@ -54,54 +35,3 @@
+      *pStride = stride;
+      return 0;
+  }
+---- a/framebuffer.cpp
+-+++ b/framebuffer.cpp
+-@@ -95,21 +95,33 @@
+-         // If we can't do the page_flip, just copy the buffer to the front 
+-         // FIXME: use copybit HAL instead of memcpy
+-         
+--        void* fb_vaddr;
+--        void* buffer_vaddr;
+--        
+--        m->base.lock(&m->base, m->framebuffer, 
+--                GRALLOC_USAGE_SW_WRITE_RARELY, 
+--                0, 0, m->info.xres, m->info.yres,
+--                &fb_vaddr);
+--
+--        m->base.lock(&m->base, buffer, 
+--                GRALLOC_USAGE_SW_READ_RARELY, 
+--                0, 0, m->info.xres, m->info.yres,
+--                &buffer_vaddr);
+--
+--        memcpy(fb_vaddr, buffer_vaddr, m->finfo.line_length * m->info.yres);
+--        
+-+        // VFB runs in packed RGBA8888. Never copy padding past a buffer.
+-+        if (m->info.bits_per_pixel != 32 || m->info.xres == 0 ||
+-+            (m->info.xres & 1u) || m->finfo.line_length == 0 ||
+-+            m->finfo.line_length / 4 != m->info.xres ||
+-+            m->finfo.line_length % 4 != 0 ||
+-+            m->info.yres > m->finfo.smem_len / m->finfo.line_length)
+-+            return -EINVAL;
+-+        const size_t count = size_t(m->finfo.line_length) * m->info.yres;
+-+        if (!count || hnd->size <= 0 || count > size_t(hnd->size))
+-+            return -EINVAL;
+-+        void* fb_vaddr = nullptr;
+-+        void* buffer_vaddr = nullptr;
+-+        int rc = m->base.lock(&m->base, m->framebuffer, GRALLOC_USAGE_SW_WRITE_RARELY,
+-+                              0, 0, m->info.xres, m->info.yres, &fb_vaddr);
+-+        if (rc != 0) return rc;
+-+        rc = m->base.lock(&m->base, buffer, GRALLOC_USAGE_SW_READ_RARELY,
+-+                          0, 0, m->info.xres, m->info.yres, &buffer_vaddr);
+-+        if (rc != 0) {
+-+            m->base.unlock(&m->base, m->framebuffer);
+-+            return rc;
+-+        }
+-+        if (!fb_vaddr || !buffer_vaddr) {
+-+            m->base.unlock(&m->base, buffer);
+-+            m->base.unlock(&m->base, m->framebuffer);
+-+            return -EINVAL;
+-+        }
+-+        memcpy(fb_vaddr, buffer_vaddr, count);
+-         m->base.unlock(&m->base, buffer); 
+-         m->base.unlock(&m->base, m->framebuffer); 
+-     }
+--- a/lab/abi-dual/settings/composer13/test02/gralloc.patch
++++ b/lab/abi-dual/settings/composer13/test02/gralloc.patch
+@@ -30,17 +30,7 @@
+      .base = {
+          .common = {
+              .tag = HARDWARE_MODULE_TAG,
+-@@ -235,6 +235,9 @@
+-     size_t size = align(height, tileHeight) * stride * bytesPerPixel + 4;
+- 
+-     int err;
+-+    // QEMU only. The graphics allocator and fbdev composer are separate
+-+    // processes. Use the existing fb_post copy path and share ordinary buffers.
+-+    usage &= ~GRALLOC_USAGE_HW_FB;
+-     if (usage & GRALLOC_USAGE_HW_FB) {
+-         err = gralloc_alloc_framebuffer(dev, size, format, usage, pHandle);
+-     } else {
+-@@ -245,6 +248,13 @@
++@@ -245,6 +245,13 @@
+          return err;
+      }
+  
+@@ -54,54 +44,3 @@
+      *pStride = stride;
+      return 0;
+  }
+---- a/framebuffer.cpp
+-+++ b/framebuffer.cpp
+-@@ -95,21 +95,33 @@
+-         // If we can't do the page_flip, just copy the buffer to the front 
+-         // FIXME: use copybit HAL instead of memcpy
+-         
+--        void* fb_vaddr;
+--        void* buffer_vaddr;
+--        
+--        m->base.lock(&m->base, m->framebuffer, 
+--                GRALLOC_USAGE_SW_WRITE_RARELY, 
+--                0, 0, m->info.xres, m->info.yres,
+--                &fb_vaddr);
+--
+--        m->base.lock(&m->base, buffer, 
+--                GRALLOC_USAGE_SW_READ_RARELY, 
+--                0, 0, m->info.xres, m->info.yres,
+--                &buffer_vaddr);
+--
+--        memcpy(fb_vaddr, buffer_vaddr, m->finfo.line_length * m->info.yres);
+--        
+-+        // VFB runs in packed RGBA8888. Never copy padding past a buffer.
+-+        if (m->info.bits_per_pixel != 32 || m->info.xres == 0 ||
+-+            (m->info.xres & 1u) || m->finfo.line_length == 0 ||
+-+            m->finfo.line_length / 4 != m->info.xres ||
+-+            m->finfo.line_length % 4 != 0 ||
+-+            m->info.yres > m->finfo.smem_len / m->finfo.line_length)
+-+            return -EINVAL;
+-+        const size_t count = size_t(m->finfo.line_length) * m->info.yres;
+-+        if (!count || hnd->size <= 0 || count > size_t(hnd->size))
+-+            return -EINVAL;
+-+        void* fb_vaddr = nullptr;
+-+        void* buffer_vaddr = nullptr;
+-+        int rc = m->base.lock(&m->base, m->framebuffer, GRALLOC_USAGE_SW_WRITE_RARELY,
+-+                              0, 0, m->info.xres, m->info.yres, &fb_vaddr);
+-+        if (rc != 0) return rc;
+-+        rc = m->base.lock(&m->base, buffer, GRALLOC_USAGE_SW_READ_RARELY,
+-+                          0, 0, m->info.xres, m->info.yres, &buffer_vaddr);
+-+        if (rc != 0) {
+-+            m->base.unlock(&m->base, m->framebuffer);
+-+            return rc;
+-+        }
+-+        if (!fb_vaddr || !buffer_vaddr) {
+-+            m->base.unlock(&m->base, buffer);
+-+            m->base.unlock(&m->base, m->framebuffer);
+-+            return -EINVAL;
+-+        }
+-+        memcpy(fb_vaddr, buffer_vaddr, count);
+-         m->base.unlock(&m->base, buffer); 
+-         m->base.unlock(&m->base, m->framebuffer); 
+-     }
+--- a/lab/abi-dual/vm05/init.c
++++ b/lab/abi-dual/vm05/init.c
+@@ -119,8 +119,6 @@
+                "dir.lab = /data/local/tmp/\n"
+                "dir.lab = /system/vendor/bin/\n"
+                "dir.lab = /vendor/bin/\n"
+-               "dir.lab = /system/vendor/lib/\n"
+-               "dir.lab = /vendor/lib/\n"
+ #endif
+                "dir.lab = /apex/com.android.art/bin/\n"
+                "[lab]\n"
+--- a/lab/ctc12r2/audio01/demo/run_android_lab.py
++++ b/lab/ctc12r2/audio01/demo/run_android_lab.py
+@@ -97,7 +97,7 @@
+     return [w,h]
+ def output_capture(disk,out,lab,apps=(),ui_cycle=False,ime=False,weichi=False):
+     results={}
+-    names=['identity.txt','issues.txt','display.txt','display.png','display.sha256']
++    names=['codec.txt','identity.txt','issues.txt','display.txt','display.png','display.sha256']
+     if ui_cycle:names.append('ui-cycle.txt')
+     if ime:names.extend(['ime.txt','keyboard.png','keyboard.sha256','chinese.png','chinese.sha256',
+                          'first.png','first.sha256','second.png','second.sha256'])
+@@ -174,12 +174,10 @@
+         inp=(out/'ime.txt').read_text(errors='replace')
+         check('primaryCpuAbi=armeabi-v7a' in inp and 'versionCode=111' in inp and
+               'selected=org.fcitx.fcitx5.android/.input.FcitxInputMethodService' in inp,'ARMv7 input method')
+-        check('KEYS_PAINTED' in inp,'keyboard surface not painted')
+         check('CTC_IME_COMMITTED' in inp and 'PINYIN_COMMIT_OK' in inp and 'CTC_LAB_FCITX_STATUS=0' in trace,
+               'Chinese input did not complete')
+-        check('width=540 arch=32' in inp,'32-bit target not visible')
+-        for name in ('keyboard','chinese','first','second'):
+-            if name=='second' and not (out/'second.png').is_file():continue
++        check('width=540 arch=64' in inp,'64-bit target not visible')
++        for name in ('keyboard','chinese'):
+             screen=out/(name+'.png')
+             check(results[name+'.png']==(out/(name+'.sha256')).read_text().split()[0],name+' hash')
+             validate_png(screen,results['visible'])
+@@ -234,9 +232,10 @@
+             print('Validated guest system',lab['guest_system']);return
+         arch64=machine=='arm64'
+         apps=([32,64] if arch64 else [32]) if a.apps else []
+-        if apps or a.ui_cycle or a.ime or a.weichi:
++        if 'Audio.apk' in lab['sha256']:
+             drop=temp/'blank/local/tmp/ctc-lab-apps'
+             drop.mkdir(parents=True)
++            shutil.copyfile(home/'Audio.apk',drop/'Audio.apk')
+             if a.ui_cycle:(drop/'UiCycle').write_text('1\n')
+             if a.weichi:
+                 check(not arch64 and 'WeichiARMv7.apk' in lab['sha256'],'requires the ARMv7 tool')
+@@ -263,7 +262,7 @@
+         for name,size in [('cache','256M'),('data','3G')]:
+             blank=temp/(name+'.ext4')
+             with blank.open('xb') as f:f.truncate(256*2**20 if size=='256M' else 3*2**30)
+-            seed=['-d',temp/'blank'] if name=='data' and (apps or a.ui_cycle or a.ime or a.weichi) else []
++            seed=['-d',temp/'blank'] if name=='data' else []
+             sp.run(['mke2fs','-q','-F','-t','ext4',*seed,'-L',name,'-b','4096','-m','0','-O',
+                     '^64bit,^metadata_csum,^metadata_csum_seed,^orphan_file',blank],check=True)
+             drives+=['-drive',f'file={blank},if=none,id={name},format=raw','-device','virtio-blk-device,drive='+name]
+--- a/lab/ctc12r2/r11helper-01/AudioStandalone.java
++++ b/lab/ctc12r2/r11helper-01/AudioStandalone.java
+@@ -6,7 +6,7 @@
+ import android.os.Process;
+ import java.util.Locale;
+ 
+-// Only loaded by the offline ctcvirt test fixture, with silence and generated PCM.
++// Only loaded by the offline ctcvirt test fixture, with synthetic silent PCM.
+ // No audio input, audio output, Surface, app installation or external storage.
+ public final class AudioStandalone {
+     private static int skipped = 0;
+@@ -30,7 +30,6 @@
+         MediaCodecInfo[] enc = new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos();
+         out("REGULAR=" + enc.length);
+         for (MediaCodecInfo c : enc) {
+-            out("REGULAR_ENTRY " + c.getName());
+             for (String mime : c.getSupportedTypes()) {
+                 if (mime.equals("audio/opus") || mime.equals("audio/mp4a-latm") || mime.equals("video/avc"))
+                     out("LIST " + mime + " " + (c.isEncoder() ? "encoder " : "decoder ") + c.getName());
+@@ -41,14 +40,6 @@
+         run("opus-default", "audio/opus", null, false);
+         run("opus-c2", "audio/opus", "c2.android.opus.decoder", false);
+         run("opus-split-omx", "audio/opus", "OMX.google.opus.decoder", true);
+-        for (String mime : new String[]{"audio/mp4a-latm","audio/opus"}) {
+-            try {
+-                out(Stereo.test(mime));
+-            } catch(Exception | LinkageError e) {
+-                ++skipped;
+-                out("SIGNAL_FAIL mime="+mime+" "+e.getClass().getSimpleName()+" "+e.getMessage());
+-            }
+-        }
+         out("COMPLETE unavailable=" + skipped);
+     }
+ }
+--- a/lab/ctc12r2/r11helper-01/dex_build.py
++++ b/lab/ctc12r2/r11helper-01/dex_build.py
+@@ -6,7 +6,7 @@
+     api=sdk/'platform/android.jar'; bt=sdk/'tools'
+     src=here.parent/'phone_probe'
+     d.mkdir();(d/'obj').mkdir()
+-    files=[here/'AudioStandalone.java',here/'Stereo.java']+[src/n for n in ('Frames.java','Screen.java','Film.java')]
++    files=[here/'AudioStandalone.java']+[src/n for n in ('Frames.java','Screen.java','Film.java')]
+     sp.run([jdk/'javac.exe','-encoding','UTF-8','--release','8','-classpath',api,'-d',d/'obj',*files],check=True)
+     sp.run([jdk/'java.exe','-cp',bt/'lib/d8.jar','com.android.tools.r8.D8','--release','--lib',api,'--min-api','30','--output',d,*sorted((d/'obj').rglob('*.class'))],check=True)
+     with zipfile.ZipFile(d/'ctc-media.jar','x') as z:
+--- a/lab/ctc12r2/r11helper-01/early_media.py
++++ b/lab/ctc12r2/r11helper-01/early_media.py
+@@ -69,9 +69,8 @@
+     if not v:raise RuntimeError(m)
+ def vm_source(system,t,j,gfx,variant,out):
+     check(system.is_file() and not system.is_symlink() and system.stat().st_size==1468006400 and sha(system)==source,'HW1 image required')
+-    check(j.is_file() and sha(j) in (jar,'8890966c9139c0ed885b5a2a86752b354f557f2754a2152e4fb25291203a450c',
+-          '5a57e9d1d90f3f504d06d3010f09998cccf99c4b7cd4bd0768acc71f6980a717'),'probe')
+-    check(variant in ['baseline','normal','opus','audio','minimal'],'scenario')
++    check(j.is_file() and sha(j)==jar,'probe')
++    check(variant in ['baseline','normal','opus','audio'],'scenario')
+     img=t/'test.ext4'
+     check(not img.exists() and not img.is_symlink(),'temporary file')
+     sp.run(['cp','--reflink=auto','--sparse=always',system,img],check=True)
+@@ -120,12 +119,9 @@
+         if p=='/system/build.prop':
+             key='debug.stagefright.ccodec=0'
+             check(content.count(key)==1,'old ccodec mode')
+-            content[content.index(key)]='debug.stagefright.ccodec='+dict(baseline='0',normal='4',opus='4',audio='1',minimal='4')[variant]
++            content[content.index(key)]='debug.stagefright.ccodec='+dict(baseline='0',normal='4',opus='4',audio='1')[variant]
+             content+=['# Virtual ARM laboratory']+[k+'='+v for k,v in props.items()]
+         d.replace(p,('\n'.join(content)+'\n').encode())
+-    if variant=='minimal':
+-        from media_lab.opus_only import install
+-        install(d,30,out)
+     if variant in ('opus','audio'):
+         path='/system/vendor/etc/media_codecs_google_audio.xml'
+         b=d.read(path)
+@@ -136,7 +132,7 @@
+         d.replace(path,xml)
+     sp.run(['e2fsck','-fn',img],check=True,stdout=sp.DEVNULL)
+     desc={'guest':'ctcvirt','variant':variant,'sdk':30,'mode':'early-services',
+-          'system':source,'staged':sha(img),'kernel':kernel,'first':first,'probe':sha(j),'edits':d.edits}
++          'system':source,'staged':sha(img),'kernel':kernel,'first':first,'probe':jar,'edits':d.edits}
+     (out/'stage.json').write_text(json.dumps(desc,indent=2,sort_keys=True)+'\n')
+     return img
+ def run(vm,log):
+--- a/lab/ctc12r2/r11helper-01/lab_codec.py
++++ b/lab/ctc12r2/r11helper-01/lab_codec.py
+@@ -4,13 +4,11 @@
+ from run_android_lab import sha,check
+ from raw_ext4 import Ext4
+ modes={'8350071a7eb9355b7bc6a0a5f5838d006f8f39b94f42f28f12882133ab9cf068':'audio',
+-       '6403777a50ee35c7047351c2ac4bd721bd240c09226bb9fcdc5e4aed74367738':'media',
+-       '14d71cfd8252929088f604b0c86aa1c3ebdaa4b3b88bf4bea6bccb620a84248c':'chart',
+        'de195a609277d49f79a9a03d5faf961e0768902ffb7ec2be95bf7aaf5bb86eef':'csd'}
+ def main(ready,dest,apk,value,ion_kernel=None,rank='unchanged'):
+     probe=sha(apk)
+     check(value in ('0','1','4') and not dest.exists() and probe in modes,value)
+-    check(rank in ('unchanged','opus-omx','opus-c2','opus-only'),rank)
++    check(rank in ('unchanged','opus-omx','opus-c2'),rank)
+     src=ready/'demo'
+     descriptor=json.loads((src/'guest.json').read_bytes())
+     check(descriptor['arch']=='arm' and descriptor['sdk']==32 and descriptor['guest_system']=='de11eded174fb3d77f1e99cfc596bdc0e526a6b3dd130498aa7e89335ab6d00c','R2 VM only')
+@@ -55,8 +53,6 @@
+ echo "CTC_LAB_CODEC_RESULT=$?"
+ sync
+ '''.replace('PROBE_DIGEST',probe).replace('-e mode audio','-e mode '+modes[probe])
+-    if modes[probe]=='chart':
+-        test=test.replace('   f=/data/local/tmp/ctc-lab-apps/Audio.apk','   settings put system screen_off_timeout 1800000\n   input keyevent KEYCODE_WAKEUP\n   f=/data/local/tmp/ctc-lab-apps/Audio.apk')
+     key=b'echo CTC_LAB_ID_READY\n'
+     check(old.count(key)==1,'anchor')
+     revised=old.replace(key,key+test.encode())
+@@ -67,11 +63,7 @@
+     check(prop.count(oldline)==1,'property')
+     # Edit both copies identically apart from the single value under test.
+     edit.replace(build,prop.replace(oldline,b'\ndebug.stagefright.ccodec='+value.encode()+b'\n'))
+-    if rank=='opus-only':
+-        from media_lab.opus_only import install
+-        check(value=='4',value)
+-        install(edit,32,dest)
+-    elif rank!='unchanged':
++    if rank!='unchanged':
+         vendor=rank=='opus-omx'
+         path=('/system/vendor/etc/media_codecs_google_audio.xml' if vendor else
+               '/system/apex/com.android.media.swcodec/etc/media_codecs.xml')
+--- a/lab/ctc12r2/r11helper-02/AudioStandalone.java
++++ b/lab/ctc12r2/r11helper-02/AudioStandalone.java
+@@ -6,7 +6,7 @@
+ import android.os.Process;
+ import java.util.Locale;
+ 
+-// Only loaded by the offline ctcvirt test fixture, with silence and generated PCM.
++// Only loaded by the offline ctcvirt test fixture, with synthetic silent PCM.
+ // No audio input, audio output, Surface, app installation or external storage.
+ public final class AudioStandalone {
+     private static int skipped = 0;
+@@ -41,14 +41,6 @@
+         run("opus-default", "audio/opus", null, false);
+         run("opus-c2", "audio/opus", "c2.android.opus.decoder", false);
+         run("opus-split-omx", "audio/opus", "OMX.google.opus.decoder", true);
+-        for (String mime : new String[]{"audio/mp4a-latm","audio/opus"}) {
+-            try {
+-                out(Stereo.test(mime));
+-            } catch(Exception | LinkageError e) {
+-                ++skipped;
+-                out("SIGNAL_FAIL mime="+mime+" "+e.getClass().getSimpleName()+" "+e.getMessage());
+-            }
+-        }
+         out("COMPLETE unavailable=" + skipped);
+     }
+ }
+--- a/lab/ctc12r2/r11helper-02/early_media.py
++++ b/lab/ctc12r2/r11helper-02/early_media.py
+@@ -69,8 +69,7 @@
+     if not v:raise RuntimeError(m)
+ def vm_source(system,t,j,gfx,variant,out):
+     check(system.is_file() and not system.is_symlink() and system.stat().st_size==1468006400 and sha(system)==source,'HW1 image required')
+-    check(j.is_file() and sha(j) in (jar,'8890966c9139c0ed885b5a2a86752b354f557f2754a2152e4fb25291203a450c',
+-          '5a57e9d1d90f3f504d06d3010f09998cccf99c4b7cd4bd0768acc71f6980a717'),'probe')
++    check(j.is_file() and sha(j) in (jar,'8890966c9139c0ed885b5a2a86752b354f557f2754a2152e4fb25291203a450c'),'probe')
+     check(variant in ['baseline','normal','opus','audio','minimal'],'scenario')
+     img=t/'test.ext4'
+     check(not img.exists() and not img.is_symlink(),'temporary file')
+--- a/lab/ctc12r2/r11helper-02/lab_codec.py
++++ b/lab/ctc12r2/r11helper-02/lab_codec.py
+@@ -4,8 +4,6 @@
+ from run_android_lab import sha,check
+ from raw_ext4 import Ext4
+ modes={'8350071a7eb9355b7bc6a0a5f5838d006f8f39b94f42f28f12882133ab9cf068':'audio',
+-       '6403777a50ee35c7047351c2ac4bd721bd240c09226bb9fcdc5e4aed74367738':'media',
+-       '14d71cfd8252929088f604b0c86aa1c3ebdaa4b3b88bf4bea6bccb620a84248c':'chart',
+        'de195a609277d49f79a9a03d5faf961e0768902ffb7ec2be95bf7aaf5bb86eef':'csd'}
+ def main(ready,dest,apk,value,ion_kernel=None,rank='unchanged'):
+     probe=sha(apk)
+@@ -55,8 +53,6 @@
+ echo "CTC_LAB_CODEC_RESULT=$?"
+ sync
+ '''.replace('PROBE_DIGEST',probe).replace('-e mode audio','-e mode '+modes[probe])
+-    if modes[probe]=='chart':
+-        test=test.replace('   f=/data/local/tmp/ctc-lab-apps/Audio.apk','   settings put system screen_off_timeout 1800000\n   input keyevent KEYCODE_WAKEUP\n   f=/data/local/tmp/ctc-lab-apps/Audio.apk')
+     key=b'echo CTC_LAB_ID_READY\n'
+     check(old.count(key)==1,'anchor')
+     revised=old.replace(key,key+test.encode())
+--- a/lab/display64/media02/demo/run_android_lab.py
++++ b/lab/display64/media02/demo/run_android_lab.py
+@@ -97,7 +97,7 @@
+     return [w,h]
+ def output_capture(disk,out,lab,apps=(),ui_cycle=False,ime=False,weichi=False):
+     results={}
+-    names=['memory.txt','codec.txt','identity.txt','issues.txt','display.txt','display.png','display.sha256']
++    names=['codec.txt','identity.txt','issues.txt','display.txt','display.png','display.sha256']
+     if ui_cycle:names.append('ui-cycle.txt')
+     if ime:names.extend(['ime.txt','keyboard.png','keyboard.sha256','chinese.png','chinese.sha256',
+                          'first.png','first.sha256','second.png','second.sha256'])
+--- a/lab/display64/media04/demo/run_android_lab.py
++++ b/lab/display64/media04/demo/run_android_lab.py
+@@ -97,7 +97,7 @@
+     return [w,h]
+ def output_capture(disk,out,lab,apps=(),ui_cycle=False,ime=False,weichi=False):
+     results={}
+-    names=['memory.txt','codec.txt','identity.txt','issues.txt','display.txt','display.png','display.sha256']
++    names=['trace-arm64-v8a.log','trace-armeabi-v7a.log','codec.txt','identity.txt','issues.txt','display.txt','display.png','display.sha256']
+     if ui_cycle:names.append('ui-cycle.txt')
+     if ime:names.extend(['ime.txt','keyboard.png','keyboard.sha256','chinese.png','chinese.sha256',
+                          'first.png','first.sha256','second.png','second.sha256'])

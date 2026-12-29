@@ -1,0 +1,43 @@
+{
+  "dispatch": {
+    "compat_sys_call_table": {
+      "263": "compat_sys_clock_gettime",
+      "264": "compat_sys_clock_getres",
+      "383": "sys_seccomp",
+      "384": "sys_getrandom",
+      "385": "sys_memfd_create",
+      "397": "sys_statx",
+      "403": "sys_clock_gettime",
+      "406": "sys_clock_getres"
+    },
+    "sys_call_table": {
+      "113": "sys_clock_gettime",
+      "114": "sys_clock_getres",
+      "277": "sys_seccomp",
+      "278": "sys_getrandom",
+      "279": "sys_memfd_create",
+      "291": "sys_statx"
+    }
+  },
+  "drivers": [
+    "mdss_dsi_panel_init",
+    "mdss_fb_probe",
+    "ctc_slot_probe",
+    "msm_vidc_init",
+    "msm_sensor_driver_init",
+    "kgsl_device_platform_probe",
+    "adreno_probe",
+    "wcnss_wlan_probe",
+    "msm_ion_probe"
+  ],
+  "excluded": [
+    "vfb_init"
+  ],
+  "kind": "board",
+  "sha256": {
+    "Image": "4c0420717e16cd79877a2afdb3bca13f1b7dba33c7293baa2d87bb506479b6b7",
+    "Image.gz": "a2d1f18299f80953e844e5c326bdb7ed6d9e7599269c69618f2e9bca53db4e17",
+    "System.map": "279575755e91d62b6e8c3ad048e03e6ce1f0cc23a38ef716dffa212e60c11578",
+    "vmlinux": "7c558391c6ce9bbf8bcea35c93779691e597c10519b628a78fe4abe3d5438154"
+  }
+}

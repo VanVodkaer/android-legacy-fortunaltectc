@@ -1,0 +1,212 @@
+{
+  "base": "766a05cb46d04002a27bc942ecdc3b2abb7c836027af9677796578faf12c7150",
+  "system": "989dea8a395d4fe95eb601710894b750cafca3222600299b80af7a3d52fde905",
+  "boot": "98777a85025d054b574145c459661836d0fe44e4f31a0a5e6cde23e470c556bd",
+  "edits": [
+    {
+      "file": "/system/vendor/etc/vintf/manifest.xml",
+      "old": "d9e426e7e82f493c4c5a26c3841eae7bb4362c4a5448e0648340dc609100b775",
+      "new": "c5f00a5cbc81a0cbec7d870063df6d38c2bccb541774a10d5d977b66c96700ce",
+      "size": 8961,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:vendor_configs_file:s0"
+    },
+    {
+      "file": "/system/vendor/etc/init/vendor_flash_recovery.rc",
+      "old": "c01a8d9f17b7e2e5d5e5126b62d23eba785b915dd56aeb3a20831d8b7286d325",
+      "new": null
+    },
+    {
+      "file": "/system/vendor/bin/install-recovery.sh",
+      "old": "61506e0e9d073cd5c7642e50d15d873639ea878b25ca713ad50b74896aa43fc8",
+      "new": null
+    },
+    {
+      "file": "/system/vendor/recovery-from-boot.p",
+      "old": "7579917d6e2605ebef89490cb5d2d23a243012b7ba7c74b436c7b9cbe7b1739a",
+      "new": null
+    },
+    {
+      "file": "/system/vendor/etc/recovery-resource.dat",
+      "old": "a8c2a131601ca4092eb1952ef6a8bd0f527eaba48f9923992272237ef791fe23",
+      "new": null
+    },
+    {
+      "file": "/system/build.prop",
+      "old": "fd7de6ce79a287607e8659c979a73eaf13ea7b1cb3142efd988944cdc549d13c",
+      "new": "7d2e934e558652da4f4923932f7a4e7c1c721caedb6ede079241c58d287c60d8",
+      "size": 9807,
+      "mode": "100600",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:system_file:s0"
+    },
+    {
+      "file": "/system/product/build.prop",
+      "old": "c5a8a1abdffdb2326308ea7bf0e664e7e8c2c3da0bd5b0e37ff2cc9c8d980875",
+      "new": "6a50e432df637746fa42668a7174b1d45a451c398e926c482e38e5e3297e93bf",
+      "size": 1028,
+      "mode": "100600",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:system_file:s0"
+    },
+    {
+      "file": "/system/system_ext/build.prop",
+      "old": "0c6945e594676147486bc7e46e140a9923e2a73a4336333871b19da80ffee81a",
+      "new": "bb56638f54136d90bc9f4d2196b0eccf9cab80fa8cea87986c9c584ca5b2433e",
+      "size": 832,
+      "mode": "100600",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:system_file:s0"
+    },
+    {
+      "file": "/system/vendor/build.prop",
+      "old": "c9dc75269ab96c5a4538cca4e9347b0ec5f2fadba3e8bd644bd97edefcd30a4b",
+      "new": "5b5e374d5b06c78b9e888e0d5c91d53ce6a415bc5033e4b9c2bc5e0041050fb9",
+      "size": 1263,
+      "mode": "100600",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:vendor_file:s0"
+    },
+    {
+      "file": "/system/vendor/odm/etc/build.prop",
+      "old": "49e3dc0dd515ef7c3512737831fe36c1209192101ea7cff47ad3eadd5dda3789",
+      "new": "bd7f5537112c9489a6593cc3fe81927abeebeda53a73ec1684b3a7ccd6b5dd22",
+      "size": 846,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:vendor_file:s0"
+    },
+    {
+      "file": "/system/bin/init",
+      "old": "202f060db9709a2a8b6c1500f9f98ce7b643942c84df2b364d1c72ceeeb17b18",
+      "new": "b491a2712877a273f759a4a640cfdce6a1b328dda28ee45c3a4996fb53cb4c31",
+      "size": 786228,
+      "mode": "100755",
+      "uid": "0",
+      "gid": "2000",
+      "context": "u:object_r:init_exec:s0"
+    },
+    {
+      "file": "/system/etc/Bluetooth_cal.acdb",
+      "old": "dd060419f5b67c88ec460c01d1d4351c90fd38e74fa6f1132879d7ea579adedf",
+      "new": "d3a5984ed89a1be5695bc604643cd7546898305b635a2cd23b34be67740f16e8",
+      "size": 201202,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:system_file:s0"
+    },
+    {
+      "file": "/system/etc/Handset_cal.acdb",
+      "old": "3cf8a81b93d7401546b899e277dc8497461b41b258b64dc0494a935711c5934a",
+      "new": "d5050d343a14a7e175165b40b561ce062ac4a754a964334bdb5c36c3a686cb84",
+      "size": 213330,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:system_file:s0"
+    },
+    {
+      "file": "/system/etc/Headset_cal.acdb",
+      "old": "8c97b4514b3a80b0493ca00e90f27a92d8c2bc80797ab719d330173398adaf31",
+      "new": "1692455508273046041a44f89694310ee60858b48f751ed7c9f165d5e11b554f",
+      "size": 96729,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:system_file:s0"
+    },
+    {
+      "file": "/system/etc/Speaker_cal.acdb",
+      "old": "606145256299569a1150a76d3d36a0d08740735ea97210d7abff899179803171",
+      "new": "ad10e563960a9ae694d78bf82ab302c00e1fc78b93e6cc3c588427e12c99a94c",
+      "size": 94916,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:system_file:s0"
+    },
+    {
+      "file": "/system/vendor/lib/hw/sensors.vendor.msm8916.so",
+      "old": "45f5c1c0faa854676377df17e796f87975aa5e122b2309b27f275a4d1f628516",
+      "new": "0504fef1b4b813b8dc560243f6eeb9d9e4b53a57207782ac7ad511617d5d540c",
+      "size": 17760,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:vendor_file:s0"
+    },
+    {
+      "file": "/system/vendor/lib/libsec-ril.so",
+      "old": "662700a13f9c23701d1d20d589772a7e77afe644242bcf0429cb7b02b55168a4",
+      "new": "4708a988ca3c040f30b424dee19020225b2802a1a721880fdffd3f254c462fbb",
+      "size": 2980040,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:vendor_file:s0"
+    },
+    {
+      "file": "/system/vendor/lib/libsec-ril-dsds.so",
+      "old": null,
+      "new": "37cf20ada576e70e8c27255051ba599055d5d6e927b88f9e8ff621878b892820",
+      "size": 2979988,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:vendor_file:s0"
+    },
+    {
+      "file": "/system/vendor/lib/hw/nfc_nci.msm8916.so",
+      "old": "6679d3f1cebce4535853c055e8b0f78b3aa3d8faaf48c957ed65f4df8fe1b4ba",
+      "new": "f6c907b14a4cbbe1339ab61caa3b1cf402b65049ef2e31e93de0d4f97b58ddc2",
+      "size": 69528,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:vendor_file:s0"
+    },
+    {
+      "file": "/system/etc/libnfc-nxp.conf",
+      "old": null,
+      "new": "8686b0e8a80dc9c936e20fcf70734084e643b79cfd64192f66899e00db9975af",
+      "size": 3987,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:system_file:s0"
+    },
+    {
+      "file": "/system/etc/libnfc-brcm.conf",
+      "old": null,
+      "new": "37e6c6f2cf654169ca26b70f1f8e1b83d91cbbb00480b390275702f46f0b6bf5",
+      "size": 940,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:system_file:s0"
+    },
+    {
+      "file": "/system/etc/libnfc-sec-hal.conf",
+      "old": "45a55b1a9fd71bcfe5f93085dd2b684b8c5e03576be19dd479f333a785befdd2",
+      "new": null
+    },
+    {
+      "file": "/system/etc/firmware/wlan/prima/WCNSS_qcom_wlan_nv.bin",
+      "old": "59cb52fc1eda2aa070258a903a9cea0c86d7a76714fef6766ecc8e574c02badc",
+      "new": "f71f3f1d2d0b00bf4326c7a6298f988ef8a826c31e3182e3bcd59caf1bbe0c6f",
+      "size": 29816,
+      "mode": "100644",
+      "uid": "0",
+      "gid": "0",
+      "context": "u:object_r:firmware_file:s0"
+    }
+  ]
+}

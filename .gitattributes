@@ -1,0 +1,18 @@
+# Kernel patches, upstream files and verified recipes are byte-sensitive.
+* -text
+*.py diff=python
+*.h diff=cpp
+*.c diff=cpp
+*.cpp diff=cpp
+*.java diff=java
+*.sh diff=bash
+/README.md text eol=lf
+/NOTICE.md text eol=lf
+/.gitignore text eol=lf
+/.editorconfig text eol=lf
+/.gitattributes text eol=lf
+/docs/** text eol=lf
+/scripts/*.py text eol=lf
+/tests/*.py text eol=lf
+/manifests/*.json text eol=lf
+/manifests/*.sha256 text eol=lf

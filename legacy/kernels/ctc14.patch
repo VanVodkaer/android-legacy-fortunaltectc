@@ -1,0 +1,77 @@
+--- a/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r11.dtsi
++++ b/arch/arm/boot/dts/samsung/msm8916/msm8916-sec-fortunactc-r11.dtsi
+@@ -565,7 +565,7 @@
+ };
+ 
+ &pm8916_chg {
+-	status = "ok";
++	status = "disabled";
+ 	qcom,charging-disabled;
+ };
+ 
+--- a/arch/arm/configs/msm8916_sec_defconfig
++++ b/arch/arm/configs/msm8916_sec_defconfig
+@@ -72,7 +72,7 @@
+ CONFIG_SCHED_FREQ_INPUT=y
+ CONFIG_CPU_FREQ_GOV_POWERSAVE=y
+ CONFIG_CPU_FREQ_GOV_USERSPACE=y
+-CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE=y
++CONFIG_CPU_FREQ_DEFAULT_GOV_INTERACTIVE=y
+ CONFIG_CPU_FREQ_GOV_INTERACTIVE=y
+ CONFIG_CPU_IDLE=y
+ CONFIG_CPU_IDLE_MULTIPLE_DRIVERS=y
+--- a/arch/arm/configs/msm8916_sec_fortuna_ctc_defconfig
++++ b/arch/arm/configs/msm8916_sec_fortuna_ctc_defconfig
+@@ -2,7 +2,7 @@
+ CONFIG_MACH_FORTUNA_CTC=y
+ 
+ # HARD RESET
+-CONFIG_RESTART_REASON_SEC_PARAM=y
++# CONFIG_RESTART_REASON_SEC_PARAM is not set
+ 
+ # SS Pinctrl Driver
+ CONFIG_SEC_GPIO_SETTINGS=y
+@@ -15,12 +15,12 @@
+ CONFIG_USBID_STANDARD_VER_01=y
+ 
+ #Touch Screen
+-CONFIG_TOUCHSCREEN_IST30XX=y
++# CONFIG_TOUCHSCREEN_IST30XX is not set
+ CONFIG_TOUCHSCREEN_ZINITIX_BT541=y
+ 
+ #LCD
+ CONFIG_PANEL_HX8389C_GH9607501A_QHD=y
+-CONFIG_PANEL_S6D78A0_GH9607501A_QHD=y
++# CONFIG_PANEL_S6D78A0_GH9607501A_QHD is not set
+ 
+ # Charging/Battery
+ CONFIG_MFD_RT5033=y
+--- a/drivers/battery/fortuna_battery_data.h
++++ b/drivers/battery/fortuna_battery_data.h
+@@ -34,7 +34,6 @@
+ 	{26173, 850},
+ 	{26424, 800},
+ 	{26727, 750},
+-	{26714, 700},
+ 	{27189, 650},
+ 	{27985, 600},
+ 	{28426, 550},
+--- a/drivers/input/touchscreen/zinitix/zinitix_bt541_ts.c
++++ b/drivers/input/touchscreen/zinitix/zinitix_bt541_ts.c
+@@ -100,14 +100,14 @@
+ #define LARGE_PALM_REJECT_AREA_TH	128
+ 
+ /* Upgrade Method*/
+-#define TOUCH_ONESHOT_UPGRADE		1
++#define TOUCH_ONESHOT_UPGRADE		0
+ /* if you use isp mode, you must add i2c device :
+ name = "zinitix_isp" , addr 0x50*/
+ /* resolution offset */
+ #define ABS_PT_OFFSET			(-1)
+ 
+ 
+-#define TOUCH_FORCE_UPGRADE		1
++#define TOUCH_FORCE_UPGRADE		0
+ #define USE_CHECKSUM			1
+ 
+ #define CHIP_OFF_DELAY			50 /*ms*/

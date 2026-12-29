@@ -1,0 +1,47 @@
+{
+  "kernel14": {
+    "archive": "msm8916-ctc14.tar.gz",
+    "archive_sha256": "c48d36045494421b074e385569ba4595964ae921c19357ec4c8d82af1d5856a3",
+    "commit": "https://github.com/fortunaltectc-dev/android_kernel_samsung_msm8916/commit/e65e33de170a12e022c4bdc50d2e3e7281d7f118",
+    "inputs": {
+      "legacy/kernels/ctc14.patch": "b9801ff04091398d1042d6678f530112c9b53834ecd3b59677175bb4ea3bd673"
+    },
+    "patches": [
+      "legacy/kernels/ctc14.patch"
+    ],
+    "source_files": 49418,
+    "tree_sha256": "34057f64e7177bba653cae158c0f5aad798a9796a558da14d3b15ce5e4bdb599"
+  },
+  "kernel17": {
+    "archive": "msm8916-17.1.tar.gz",
+    "archive_sha256": "61ec6a2f24ceecfdb6e59accf89197c3124639c79fa9d1e10096e24b3733d52e",
+    "commit": "https://github.com/Galaxy-MSM8916/android_kernel_samsung_msm8916/commit/2c1ef8b1a50c7a67403a786b9056d3cd60bb5c7d",
+    "inputs": {},
+    "patches": [],
+    "source_files": 50360,
+    "tree_sha256": "735820f9a3db6e646ff822f4e5610779c8fd8acfaf444a3d07fa993a6acf0f21"
+  },
+  "kernel18": {
+    "archive": "msm8916-18.1.tar.gz",
+    "archive_sha256": "3b8abf5c3088145331404671894965424ad332b579d94c02c6337419b27395a6",
+    "commit": "https://github.com/Gabboxl/android_kernel_samsung_msm8916/commit/01ac00cf92d6b93124bf130c00d3dafc2a091513",
+    "inputs": {
+      "legacy/kernels/18-interactive.patch": "ed460a0d113bc4a9d2e97513a147122b60210a50007ee7738a7bed3ac25268b2",
+      "sources/ctc-patches/0f980a84b1d732111881657471c842c222a4a8ea.patch": "4fb35f1e23d496483ab77c543dc8fd6874453705d0c850bc009a90fabba43016",
+      "sources/ctc-patches/452d36d5decf215d2e82ee1908fc26c8b8424b05.patch": "35f64f57c2cd19955fd26530ae4dc25db382c24f412a13e36f37b8a88842eadf",
+      "sources/ctc-patches/ce8849eecb9161081494595329917fb7c0f5f30b.patch": "b61e492b7e04862928d93956a1a0c229e71ca1c2706d4f60c3c27dcd4d567a1b",
+      "sources/ctc-patches/e65e33de170a12e022c4bdc50d2e3e7281d7f118.patch": "5a4d2e2aac4f10627a64653b70fe35628cd4ae2c01dbfd0a559cf7a979c87c4f",
+      "sources/ctc14-msm8916-pinctrl-sec-fortuna-r11.dtsi": "76eb76e948e4136c5cea61aa45f3abbc57c197fa0b2e74452ff421d9814888ce",
+      "tools/port_kernel.py": "4dca71cf98e528be4dfef01ab7641b611ba82caa9ff7065faff9b5b6c3b8aea5"
+    },
+    "patches": [
+      "sources/ctc-patches/452d36d5decf215d2e82ee1908fc26c8b8424b05.patch",
+      "sources/ctc-patches/0f980a84b1d732111881657471c842c222a4a8ea.patch",
+      "sources/ctc-patches/ce8849eecb9161081494595329917fb7c0f5f30b.patch",
+      "sources/ctc-patches/e65e33de170a12e022c4bdc50d2e3e7281d7f118.patch"
+    ],
+    "post_patch": "legacy/kernels/18-interactive.patch",
+    "source_files": 50079,
+    "tree_sha256": "e80a2faa931bff5aac587c3e7cd480c330d23b4c6b59ddde0e5fa6b7909b1ed2"
+  }
+}

@@ -1,0 +1,19 @@
+--- a/system/build.prop
++++ b/system/build.prop
+@@ -150,7 +150,7 @@
+ vendor.bluetooth.soc=pronto
+ vendor.qcom.bluetooth.soc=pronto
+ sys.vendor.shutdown.waittime=500
+-ro.build.shutdown_timeout=0
++ro.build.shutdown_timeout=15
+ camera.disable_treble=true
+ camera2.portability.force_api=1
+ debug.camcorder.disablemeta=true
+@@ -362,5 +362,6 @@
+ dalvik.vm.heapminfree=512k
+ dalvik.vm.heapmaxfree=8m
+ # Auto-added by post_process_props.py
+-persist.sys.usb.config=none
++persist.sys.usb.config=adb
+ # end of file
++ro.radio.noril=true

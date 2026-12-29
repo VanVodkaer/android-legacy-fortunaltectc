@@ -1,0 +1,51 @@
+{
+  "config": "d9476a3f5194e1d4378ea2d7a167578518a6fe5bf8c02cd28e714c8c6dd5450c",
+  "files": {
+    "arch/arm/kernel/process.c": {
+      "from": "5ff5e16306f90447e06ffa6eefaa4e077000021e3c7432a182ca3adef229897c",
+      "to": "14dc8f9da5022fc8caa98c0a469225721e09d4c77453a7afab87a533797e3fc8"
+    },
+    "arch/arm/mach-virt/Makefile": {
+      "from": "5ff63104d59eed5e07127d2daf1023ec598043c5a8061207f3a77dc7a574ae50",
+      "to": "689a650b9a2d4415185ee7f0db6edcbfb2a3a610f7deefae9eaa78ff78c2f387"
+    },
+    "arch/arm/mach-virt/ctc-virt-led.c": {
+      "from": null,
+      "to": "4ad91217896950fddfd40fdf063251438289c1a793e2bf867f126bb643030e5d"
+    },
+    "arch/arm/mach-virt/virt.c": {
+      "from": "7682bd2074f6473456c8ec47c2401f711b3485be5b5c22284f286f393a3d31c8",
+      "to": "a2567be1911718c84107d5579b1f29f764486cf7554ee17d73392ac1596d3671"
+    },
+    "drivers/power/Makefile": {
+      "from": "8cba0b524194fff32f077f051503fadc14922c0e64c3d9602b208ceb0f0a712b",
+      "to": "1d14837e85bf97fb3b91dba148cf5945a9555e9e7d051b3ce72dd7ddaadd4be6"
+    },
+    "drivers/rtc/hctosys.c": {
+      "from": "e24398e200796143f1c276ad16f072a94a68a32d814459edc020f19dee53f6eb",
+      "to": "fb9aa84d0ab0cbc1565ef69c4b7e5fad8fe494ef32e7cd21635caf2795e856f0"
+    },
+    "drivers/staging/android/binder.c": {
+      "from": "ab78cebc1c8f606a549b51fd8fb9c517ad342d251ca2df0b3bbfe5156d2bc37e",
+      "to": "d8069a66a04dd0bc9762634680d8430e193c253ac217fe5c18283ebc6affad2c"
+    },
+    "drivers/staging/android/uapi/binder.h": {
+      "from": "18a13726c6e73981cb4f90d55e38c4ff1aa60f11262f04a6cebe204ae04911a1",
+      "to": "c35c424c396ac1688ad3a77607c5dc415d07f27a8ebcad87e4b801a74c3fa289"
+    },
+    "drivers/video/vfb.c": {
+      "from": "c5a39097103247fa047a2079def69ba5680c165e5fd4ee0b8f9ca14616433f22",
+      "to": "7017665ce2efe33e35243ede455d444f42d7e401e8960ff170815ae5256a056a"
+    },
+    "kernel/printk.c": {
+      "from": "699ad45735db28cf91e95c71ce8e27eb40e4cf705d0601b55e0eca01838582f2",
+      "to": "dd98cb0ddb379e4fb1d38ed438c41494e8fe87a70684882857975d1edd8673c3"
+    },
+    "mm/page_alloc.c": {
+      "from": "fe4662f802220b9ee8c9867e6f03296c626b86ea944dcb720cf7091948d22e5c",
+      "to": "10990f15b5731b5a6b7f57e85502a8fa0fe729f8ecada4d74c1c1094dcb55b78"
+    }
+  },
+  "output": "1a192cdfb7edeb61e74231d865dcb7b923e0343ef0b8725547dd894efbb4961f",
+  "patch": "0e6cd98a9dc006b37e405433d766b4fe0b26d9e8f42e4659dfdebffcde5d37e9"
+}

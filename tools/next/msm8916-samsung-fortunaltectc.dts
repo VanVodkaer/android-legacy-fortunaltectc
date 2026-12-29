@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+
+#include "msm8916-samsung-fortuna-common.dtsi"
+
+/*
+ * SM-G5309W rev11, AArch64 hardware description for offline testing only.
+ * This target assumes a native AArch64 + PSCI platform. Samsung AOI1 has
+ * only been observed to start a 32-bit kernel using qcom,arm-cortex-acc.
+ * Do not use this as a downstream Android 3.10 DT or a flashable image.
+ */
+/ {
+	model = "Samsung Galaxy Grand Prime SM-G5309W (CTC Rev11 research)";
+	compatible = "samsung,fortunaltectc", "qcom,msm8916";
+	chassis-type = "handset";
+
+	/* Values read from the live downstream DT. */
+	qcom,msm-id = <206 0>;
+	qcom,board-id = <0xce08ff01 11>;
+
+	memory@80000000 {
+		reg = <0 0x80000000 0 0x20000000>,
+		      <0 0xa0000000 0 0x20000000>;
+	};
+};
+
+/* Preserve the downstream memory map even with all remote processors off. */
+&mpss_mem {
+	reg = <0 0x86800000 0 0x05a00000>;
+	status = "okay";
+};
+
+&wcnss_mem {
+	size = <0 0x00600000>;
+	alloc-ranges = <0 0x8c200000 0 0x00600000>;
+	status = "okay";
+};
+
+&battery {
+	/* Samsung battery,chg_float_voltage = 4350 mV. Charging stays off. */
+	constant-charge-voltage-max-microvolt = <4350000>;
+};
+
+&touchscreen {
+	/* BT541 at I2C address 0x20, IRQ GPIO13, VDD_EN GPIO73. */
+	touchscreen-size-x = <540>;
+	touchscreen-size-y = <960>;
+};
+
+/* K2HH has a different identity to the upstream LSM303C accelerometer. */
+&st_accel { status = "disabled"; };
+&st_magn { status = "disabled"; };
+&bosch_accel { status = "disabled"; };
+&bosch_magn { status = "disabled"; };
+
+/* Do not start unverified remote firmware or enable charging/display paths. */
+&mpss { status = "disabled"; };
+&wcnss { status = "disabled"; };
+&venus { status = "disabled"; };
+&blsp_i2c4 { status = "disabled"; };
+&blsp_i2c6 { status = "disabled"; };
+&i2c_nfc { status = "disabled"; };
+&sound { status = "disabled"; };
+&clk_pwm_backlight { status = "disabled"; };
+&usb { status = "disabled"; };
+

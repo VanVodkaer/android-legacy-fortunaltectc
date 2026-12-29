@@ -1,0 +1,26 @@
+{
+  "drivers/misc/sec_misc.c": [
+    "ac0cb197429095d16ab918561ea67dc2d51986ba372f801649b181dde0ba7d07",
+    "2b2d27d8abd2a8c1d39d79165d3191b88a2b841a80b2f88ab92a20f8f83e9ded"
+  ],
+  "drivers/misc/sec_param.c": [
+    "633f15a49e803657053a6b256cafde82d7d5f3a3b587bd2c6281d61a64a0f135",
+    "60c07c2b36b37878a2d09952c06ce73b5709eb8096234bc14ae6803c3f52f630"
+  ],
+  "drivers/power/qcom/msm-pm.c": [
+    "babdaf14b6d0e98f659e12a932fefef2951853f122719175aec610833349ad39",
+    "5161008d318d4dc6635422b41f491f56c2cdf31ecbf0963a69839bf933ae0fd4"
+  ],
+  "drivers/soc/qcom/bam_dmux.c": [
+    "c9b096bcecb69b29a05c5599b9475265118176547c4ee7ab8c60f55da48bf419",
+    "5b66ada8aece83a499b9060f70af01d40d75b93be698541080dc2d338eb23060"
+  ],
+  "include/net/cfg80211.h": [
+    "9e61ad4dc42bd6edd8ada6587a89646936d5923c59b1b3c5e5ad5c945f69426f",
+    "323d73e998d656f05aa282afa0ed4dc5bcc7dec694cfff6b377c0db732fb7432"
+  ],
+  "sound/soc/msm/Kconfig": [
+    "610bc49b7b12ba91ed3c2ce83b5b0a2105452c7c6faa59c9eb84d78387e157eb",
+    "f97405cdcb5b78ca15f4c413dce421dc78a4c16fd8d07c513872ec29eefbf05f"
+  ]
+}

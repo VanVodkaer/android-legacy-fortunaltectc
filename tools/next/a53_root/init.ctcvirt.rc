@@ -1,0 +1,9 @@
+# Virtual disks are all prepared before SELinux and the second-stage init.
+on early-init
+    # A headless virt machine can boot before the input drivers have
+    # published the first event node. EventHub watches this directory.
+    mkdir /dev/input 0755 root root
+
+on fs
+    mount_all /vendor/etc/fstab.ctcvirt
+

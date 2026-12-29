@@ -1,0 +1,4 @@
+type fsg_file, file_type;
+
+# A single restricted sensor property type for the bundled Qualcomm HAL.
+vendor_restricted_prop(vendor_sensors_dbg_prop)

@@ -1,0 +1,8 @@
+{
+  "art/libartbase/base/memfd.cc": "fee04aad43ce0497f37efe54b412c8fb26ff101981025fd2cf730a3c42045b08",
+  "system/bpf/bpfloader/BpfLoader.cpp": "9c2bb399284337941fb85af5eed1c3c5ee9cb37e36f295f7c67a891d10dfe722",
+  "system/bpf/libbpf_android/include/bpf/CtcTarget.h": "161ab6f9798f1dc6b0c2bee46f32a516245715081013077e8d3d51ff1f739589",
+  "system/core/init/service_utils.cpp": "6a12e9e78d225d816ee5804e34fa8777b8abea7c9cebc23fd0a7d2286d3f4859",
+  "system/core/libprocessgroup/setup/cgroup_map_write.cpp": "19821fa66215e170aaca63734334cbe469bfa6deb9d8543c34284c3d25a9e540",
+  "system/netd/server/main.cpp": "f06ebca0cef9f10bef64bfd426925b4ea3abcbff9020491d7119c0f17519d4ce"
+}

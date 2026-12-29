@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "time_zone": "Asia/Shanghai",
+  "model": "SM-G5309W",
+  "codename": "fortunaltectc",
+  "rev": 11,
+  "bootloader": "G5309WKEU1AOI1",
+  "sdk": 32,
+  "abi": "armeabi-v7a",
+  "kernel": "3.10.28-g5309w-r",
+  "previous": "12L-C4.4",
+  "channel": "12L-C4.4-HD1",
+  "magisk": "31.1",
+  "selinux": "Enforcing",
+  "package_sha256": "e54923e27e3aed7605ae7e06824c6fda4dea89836ff40da3f00c58c1fc481e0f",
+  "previous_package_sha256": "7aa82e8fc3f2b425b3f28f10871e9841a2bed2842fea4b34405860a64ff45d5c",
+  "previous_system_sha256": "255f6e511806fafe634fec4faba05ae4da74288b4af723fa9ff5ed239da6c18b",
+  "system_sha256": "028b2efb46a06036258f23462aefc37e730cf8254f9d33005467504cfa5212fa",
+  "boot_sha256": "b8a6c993d0b52aa111c28e3d9046e170a8885d3e28900cc0e1f092b893c4aa64",
+  "recovery_sha256": "5dae41ee7ecd3838fab280219dc22c2832a924552285de26bb081a6f8d920779",
+  "full_image_installed": true,
+  "installer": {
+    "method": "TWRP full ZIP",
+    "recovery": "TWRP 3.7.0_9-0 FB1",
+    "exit": 0,
+    "recovery_seconds": 193,
+    "written_partitions": [
+      "system"
+    ],
+    "boot_reused": true,
+    "readback": [
+      "system",
+      "boot"
+    ],
+    "data_wipe": false
+  },
+  "write_bytes": 1468006400,
+  "partition_readback": true,
+  "independent_readback_exit": 0,
+  "running_system_verified": true,
+  "running_system_sha256": "028b2efb46a06036258f23462aefc37e730cf8254f9d33005467504cfa5212fa",
+  "boot_preserved": true,
+  "recovery_unchanged": true,
+  "pending_recovery_request": false,
+  "boots": [
+    {
+      "trigger": "reboot_from_recovery",
+      "observed_completed_after_s": 90,
+      "channel": "12L-C4.4-HD1",
+      "boot_completed": true,
+      "wifi_validated": true,
+      "camera_pair_mapped": true
+    },
+    {
+      "trigger": "normal_android_reboot",
+      "observed_completed_after_s": 100,
+      "channel": "12L-C4.4-HD1",
+      "boot_completed": true,
+      "wifi_validated": true,
+      "camera_pair_mapped": true
+    }
+  ],
+  "camera": {
+    "provider": "vendor.camera-provider-2-4",
+    "mapped_sha256": {
+      "vendor/lib/hw/camera.msm8916.so": "ec7dd9739744d8a62426555754f6a5b97e0bb9f48e41c6aa802bf3bc588d2a24",
+      "vendor/lib/camera.device@1.0-impl.so": "16548312b7a6c3238aceac98a13bd2b62944da096be63438ca1c07c83f03db16"
+    },
+    "inode_match": true,
+    "temporary_bind_mounts": 0,
+    "parameters": {
+      "ctc-recording-bridge": "hd1",
+      "ctc-wrapper-generation": "hd1"
+    },
+    "camera1_rear_hd_preview_and_video": [
+      "1920x1080",
+      "1440x1080",
+      "1280x720"
+    ],
+    "both_cameras_idle": true
+  },
+  "recordings_during_update": 0,
+  "post_install_recording_test": false,
+  "continuous_recording_test": false
+}

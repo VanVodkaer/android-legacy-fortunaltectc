@@ -1,0 +1,19 @@
+# Only for the single-use, no-radio, loop-mounted diagnostic image.
+on boot && property:ro.hardware=qcom && property:ro.radio.noril=true && property:ro.build.version.sdk=32
+    start ctc-led-read
+    start ctc-pixels
+
+service ctc-led-read /vendor/bin/hw/ctc-led-read
+    class late_start
+    user system
+    group system
+    disabled
+    oneshot
+
+service ctc-pixels /system/bin/sh /system/etc/ctc-screen.sh
+    class late_start
+    user shell
+    group shell log readproc
+    seclabel u:r:shell:s0
+    disabled
+    oneshot

@@ -1,0 +1,49 @@
+{
+  "hashes": {
+    "Image": "09dacd415ed67cf11f15a411b0b0f83e98ee2d4e87d5903adff709d7d4aea8d9",
+    "System.map": "d47e12d26d7113292d2130a50e25d0661c00811c73a46e22864a9d6ea4e08c5d",
+    "config": "d9476a3f5194e1d4378ea2d7a167578518a6fe5bf8c02cd28e714c8c6dd5450c",
+    "vmlinux": "9c0d35f16e7291d6e936d26966b0738ea46cc991d0e8f9f17c20d862992c53b0",
+    "zImage": "4e142a752851276a5c8884a95667c6417c001a634fa277e00c011465da79c4d2"
+  },
+  "patches": {
+    "notify32.diff": "f3a1e081eeeb3836437891831889dab9ce2eadb4277a2e3ee177ad6836898c0b",
+    "vfs32.diff": "14b7be09f254b5d6c2c71c9dd60f01ed916f8e00bee19946defe2ecc8dec9aba"
+  },
+  "r2": {},
+  "source": {
+    "SM-G5309W-R11.2-source.tar.gz": "b7ce8775cf57323ea6746bed1a32e0499cf6177c3e5f898cd9ce916347322355",
+    "build_v32.sh": "05a4ad56abe368d5b285b7b6154e4d179a063202a47c77f74c8d096a07b4fb6a",
+    "virtual/arm32-virt.json": "0dd827743efb24e99fd0505f5764ba7f98cb14ef3f264412cbca06d0aee84506",
+    "virtual/arm32-virt.patch": "0e6cd98a9dc006b37e405433d766b4fe0b26d9e8f42e4659dfdebffcde5d37e9",
+    "virtual/config.virt": "d9476a3f5194e1d4378ea2d7a167578518a6fe5bf8c02cd28e714c8c6dd5450c"
+  },
+  "target": "virt",
+  "test": {
+    "checked": {
+      "263": "sys_clock_gettime",
+      "264": "sys_clock_getres",
+      "383": "sys_seccomp",
+      "384": "sys_getrandom",
+      "385": "sys_memfd_create",
+      "386": "sys_ni_syscall",
+      "387": "sys_ni_syscall",
+      "388": "sys_ni_syscall",
+      "389": "sys_ni_syscall",
+      "390": "sys_ni_syscall",
+      "391": "sys_ni_syscall",
+      "392": "sys_ni_syscall",
+      "393": "sys_ni_syscall",
+      "394": "sys_ni_syscall",
+      "395": "sys_ni_syscall",
+      "396": "sys_ni_syscall",
+      "397": "sys_statx",
+      "398": "sys_ni_syscall",
+      "399": "sys_ni_syscall"
+    },
+    "dispatch_offset": 23300,
+    "msm": [],
+    "test_vfb": true,
+    "zoffset": 16239
+  }
+}

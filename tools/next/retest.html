@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实机复测 · 后摄与蓝牙 | SM-G5309W</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{background:#f5f6f1;color:#182f34;font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;margin:0;font-variant-numeric:tabular-nums}main{max-width:1040px;margin:auto;padding:32px 32px 55px}
+header{border-top:4px solid #176859;padding-top:16px}header div,footer{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;font-size:13px;color:#526966}header div strong{letter-spacing:.09em;color:#145f53}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,41px);letter-spacing:-.035em;line-height:1.32;margin:23px 0 10px}h2{font-size:23px;line-height:1.42;margin:2px 0 10px}h3{font-size:17px}p{margin:7px 0 11px}a{color:#096759;text-underline-offset:4px;overflow-wrap:anywhere}a:hover,a:focus{color:#96451a}
+.lead{max-width:46em;color:#38534f}.card,section{padding:23px 24px;background:white;border-radius:15px;border:1px solid #dce3de;margin-top:22px}
+.top,.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.chip{background:#dff3e9;font-weight:bold;color:#075e45;border-radius:4px;font-size:13px;padding:3px 9px}.amber{color:#874913;background:#ffedcf}
+.kicker{display:block;font-size:12px;color:#436660;font-weight:700;letter-spacing:.08em;margin-bottom:8px}.cols{display:grid;gap:30px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.small,figcaption,footer,details{color:#536965;font-size:14px}figure{margin:14px 0 0}figcaption{margin-top:12px}
+.legend{display:flex;gap:18px;margin-bottom:11px;font-size:13px}.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:#157567;margin-right:6px}.legend span:first-child:before{background:#778d9d}.line{display:grid;grid-template-columns:60px 1fr 54px;gap:12px;align-items:center;min-height:32px;font-size:14px}.line i{display:block;background:#eef2ef;border-radius:4px;overflow:hidden}.line i b{display:block;width:var(--val);height:13px;background:#157567;border-radius:4px}.line.first i b{background:#778d9d}.line em{text-align:right;font-weight:700;font-style:normal}.scale{color:#61736e;font-size:12px;display:flex;justify-content:space-between;margin:1px 66px 0 72px}
+aside{border-left:3px solid #157567;padding-left:17px;margin-top:16px}aside p{margin-bottom:9px}b.mark{color:#086657}table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}th,td{text-align:right;padding:8px 11px;border-bottom:1px solid #e2e8e4}th{font-size:13px;color:#476663;background:#f1f5f1}td:first-child,th:first-child{text-align:left}summary{color:#115f54;cursor:pointer;font-weight:600}details{margin-top:14px}pre{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap;padding:10px;background:#f2f6f1;color:#183d37}footer{border-top:1px solid #c7d5cf;padding-top:16px;margin-top:24px}
+@media(max-width:720px){main{padding:18px 13px 36px}.cols{display:block}h2{font-size:20px}.card,section{padding:16px 15px;margin-top:16px}th,td{padding:7px 5px;font-size:13px}header div,footer{font-size:12px}h1{margin-top:16px}.line{grid-template-columns:57px 1fr 49px;gap:7px;font-size:13px}.scale{margin:1px 56px 0 64px}p{font-size:15px}.chip{font-size:12px}.small,figcaption{font-size:13px}aside{margin-top:18px;padding-left:12px}}
+@media print{body{background:#fff}main{padding:0}section,figure,table{break-inside:avoid}.line i,.line i b{print-color-adjust:exact}details{display:none}}
+</style></head>
+<body><main>
+<header><div><strong>SM-G5309W　 /　 Android 11　 /　 HW1</strong><span>2026 年 12 月 27 日 · 北京时间 13:42</span></div>
+<h1>后摄取景正常，蓝牙能发现设备</h1>
+<p class="lead">这次直接在手机上测试。系统相机能显示实时画面，现场也确认了移动和对焦。蓝牙能收到附近设备的响应，尚未确认指定耳机的名称、配对或声音。</p></header>
+<section>
+<div class="top"><h2>后摄在两种环境中的亮度</h2><span class="chip">取景与对焦已确认</span></div>
+<div class="cols"><figure aria-label="预览帧的平均亮度，取值范围为 0 至 255">
+<div class="legend"><span>屏幕朝上平放</span><span>拿起并朝向亮处</span></div>
+@BARS@
+<div class="scale"><span>0</span><span>128</span><span>255</span></div>
+<figcaption>两次各采样 192 帧。横轴为 8 位亮度分量的平均值，数值越高越亮。负片属于效果测试，单列在下表。</figcaption></figure>
+<aside><h3>为什么上次接近全黑</h3>
+<p>手机屏幕朝上放在桌面时，后镜头朝下。拿起后，自动曝光下的亮度从 <b>3.97</b> 升到 <b class="mark">136.98</b>，亮度标准差从 0.78 升到 63.18，画面里有了明暗细节。</p>
+<p class="small">这次结果与上次镜头被桌面遮挡相符。没有为这次复测更换驱动，现有数据也无法排除其他时间的偶发问题。</p></aside></div>
+<details><summary>查看五段采样和取景证据</summary>
+<table><thead><tr><th>亮处测试</th><th>帧数</th><th>帧/秒</th><th>亮度</th><th>标准差</th></tr></thead><tbody>@ROWS@</tbody></table>
+<p>预览为 640 × 480，关闭闪光灯。自动曝光阶段有 47 次相邻帧变化。测试结束后，用系统相机 Snap 打开 0 号后摄，连续取景时手动点按对焦。两路摄像头均已释放。未保存照片，也没有检测成片清晰度或录制视频。</p>
+<p><a href="rear02.json">平放记录</a>　<a href="lit.json">亮处记录</a>　<a href="现场确认.json">系统相机现场确认</a></p></details>
+</section>
+<section>
+<div class="top"><h2>蓝牙接收情况</h2><span class="chip amber">配对与音频待测</span></div>
+<table><thead><tr><th>扫描方式</th><th>响应次数</th><th>不同设备</th><th>含名称</th></tr></thead>
+<tbody><tr><td>系统设备发现</td><td>9</td><td>8</td><td>2</td></tr><tr><td>低功耗广播</td><td>40</td><td>14</td><td>0</td></tr></tbody></table>
+<p>两种扫描可能遇到同一设备，数量不能相加。设备发现有 2 台标为经典蓝牙或双模，没有识别为音视频类别的设备。低功耗扫描结束时错误码为 0。</p>
+<p class="small">广播未含名称时，无法据此判断型号。若要验证某副耳机，可把它切到配对模式，在手机在线时复查系统列表。未主动连接，未记录设备名、地址或位置。<a href="scan.json">查看计数</a></p>
+</section>
+<section><h2>在电脑上核对结果</h2>
+<p>测试程序均已卸载，无需刷机。打开本目录，在 PowerShell 运行以下命令即可离线核对文件和统计记录。</p>
+<pre>python -IB -X utf8 check.py</pre>
+<details><summary>在这台手机上重测</summary><p>需要电脑上已有 ADB、Python 3.10 或更新版本。保持 Android 11 HW1 已亮屏解锁，电脑仅连接这一台已授权手机，不要在通话中运行。</p>
+<p>后摄检测约 20 秒。请退出系统相机，将后镜头朝向明亮的普通物体，避开人和私人信息。</p>
+<pre>python -IB -X utf8 rear_test.py --live</pre>
+<p>蓝牙检测需要先开启蓝牙和定位，应用在前台调用设备发现和低功耗扫描。检测期间不要切换应用。命令将统计结果写入一个新文件，重复运行时换一个文件名。</p>
+<pre>python -IB -X utf8 radio_test.py --live --save scan-new.json</pre>
+<p>两项工具分别安装并移除临时程序。蓝牙程序声明 Android 11 扫描所需的定位权限，代码没有调用定位服务。中途断线时，在手机应用列表确认临时程序是否已移除。</p></details></section>
+<footer><span>本页只展示统计和现场确认，未包含相机画面。</span><span><a href="SHA256SUMS.txt">文件校验清单</a>　<a href="check.py">离线核对脚本</a></span></footer>
+</main></body></html>

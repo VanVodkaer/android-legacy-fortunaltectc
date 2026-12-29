@@ -1,0 +1,31 @@
+{
+  "abi_to_hfi": [
+    1,
+    0
+  ],
+  "after": {
+    "drivers/media/platform/msm/vidc/hfi_packetization.c": "64468bfc0446f360d4de94c24ac9ab99b0ce4b79950aa45178c7cd0318983d5d",
+    "drivers/media/platform/msm/vidc/msm_vdec.c": "71bc30cd8ab28c6e8bd3f72f8d9f1d52c50f576964630d1b79711faaaca4e165",
+    "include/uapi/linux/v4l2-controls.h": "bde8f6cfd1c095c0aab398dad37917da8fa24544177288c61385c548fda138a7"
+  },
+  "before": {
+    "drivers/media/platform/msm/vidc/hfi_packetization.c": "64468bfc0446f360d4de94c24ac9ab99b0ce4b79950aa45178c7cd0318983d5d",
+    "drivers/media/platform/msm/vidc/msm_vdec.c": "98052ad2fbbe0b5f1b2e9da09c2603bdb3cade71cc80d18db9d87c1d1ad0dd06",
+    "include/uapi/linux/v4l2-controls.h": "1044e552231684fab85f7f95874f54b9266138a6d6eed02cb5e8290878abf047"
+  },
+  "default": 1,
+  "id": "0x00992049",
+  "mock": true,
+  "patch": "8950cabc547d53bed5559c33fb6f17cfe037ce79c59ecdc8a0ea7fcea4d0f565",
+  "range": [
+    0,
+    1
+  ],
+  "request": "0xc008561c",
+  "tested_values": [
+    -1,
+    0,
+    1,
+    2
+  ]
+}

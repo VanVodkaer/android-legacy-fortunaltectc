@@ -1,0 +1,1263 @@
+--- a/art/libartbase/base/memfd.cc
++++ b/art/libartbase/base/memfd.cc
+@@ -48,6 +48,19 @@
+ 
+ #if defined(__NR_memfd_create)
+ 
++// Both named AArch32 trees carry the complete shmem memfd + sealing backport.
++// Do not infer the feature on any other pre-3.17 kernel.
++static bool HasCtcMemfdBackport(const struct utsname& uts) {
++#if defined(__BIONIC__) && defined(__arm__) && __NR_memfd_create == 385
++  return strcmp(uts.machine, "armv7l") == 0 &&
++         (strcmp(uts.release, "3.10.28-g5309w-r") == 0 ||
++          strcmp(uts.release, "3.10.28-ctc32-virt") == 0);
++#else
++  (void)uts;
++  return false;
++#endif
++}
++
+ int memfd_create(const char* name, unsigned int flags) {
+   // Check kernel version supports memfd_create(). Some older kernels segfault executing
+   // memfd_create() rather than returning ENOSYS (b/116769556).
+@@ -58,7 +71,8 @@
+   if (uname(&uts) != 0 ||
+       strcmp(uts.sysname, "Linux") != 0 ||
+       sscanf(uts.release, "%d.%d", &major, &minor) != 2 ||
+-      (major < kRequiredMajor || (major == kRequiredMajor && minor < kRequiredMinor))) {
++      ((major < kRequiredMajor || (major == kRequiredMajor && minor < kRequiredMinor))
++       && !HasCtcMemfdBackport(uts))) {
+     errno = ENOSYS;
+     return -1;
+   }
+--- a/build/make/target/product/aosp_product.mk
++++ b/build/make/target/product/aosp_product.mk
+@@ -34,7 +34,7 @@
+ # More AOSP packages
+ PRODUCT_PACKAGES += \
+     messaging \
+-    PhotoTable \
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32 lineage_ctcvirt64,$(TARGET_PRODUCT)),,PhotoTable) \
+     preinstalled-packages-platform-aosp-product.xml \
+     WallpaperPicker \
+ 
+--- a/build/make/target/product/full_base.mk
++++ b/build/make/target/product/full_base.mk
+@@ -25,7 +25,7 @@
+ 
+ PRODUCT_PACKAGES += \
+     LiveWallpapersPicker \
+-    PhotoTable \
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32 lineage_ctcvirt64,$(TARGET_PRODUCT)),,PhotoTable) \
+     preinstalled-packages-platform-full-base.xml
+ 
+ # Bluetooth:
+--- a/build/make/target/product/handheld_system.mk
++++ b/build/make/target/product/handheld_system.mk
+@@ -32,7 +32,7 @@
+ $(call inherit-product-if-exists, frameworks/webview/chromium/chromium.mk)
+ 
+ PRODUCT_PACKAGES += \
+-    BasicDreams \
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32 lineage_ctcvirt64,$(TARGET_PRODUCT)),,BasicDreams) \
+     BlockedNumberProvider \
+     Bluetooth \
+     BluetoothMidiService \
+@@ -46,7 +46,7 @@
+     clatd \
+     DocumentsUI \
+     DownloadProviderUi \
+-    EasterEgg \
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32 lineage_ctcvirt64,$(TARGET_PRODUCT)),,EasterEgg) \
+     ExternalStorageProvider \
+     FusedLocation \
+     InputDevices \
+@@ -89,4 +89,4 @@
+ 
+ # Traceur for debug only
+ PRODUCT_PACKAGES_ENG += \
+-    Traceur
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32 lineage_ctcvirt64,$(TARGET_PRODUCT)),,Traceur)
+--- a/device/lineage/sepolicy/common/private/backuptool.te
++++ b/device/lineage/sepolicy/common/private/backuptool.te
+@@ -7,5 +7,5 @@
+ } backuptool:process transition;
+ 
+ userdebug_or_eng(`
+-    permissive backuptool;
++    # Keep the backuptool domain enforcing in the offline 12L build.
+ ')
+--- a/device/qcom/sepolicy-legacy-um/generic/private/qti-testscripts.te
++++ b/device/qcom/sepolicy-legacy-um/generic/private/qti-testscripts.te
+@@ -31,7 +31,7 @@
+ 
+ userdebug_or_eng(`
+   typeattribute  qti-testscripts coredomain;
+-  permissive qti-testscripts;
++  # Keep this debug domain enforcing in the offline 12L build.
+   init_daemon_domain(qti-testscripts)
+ 
+   #this is shell scripts and need /system/bin/sh
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/bootanim.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/bootanim.te
+@@ -28,4 +28,4 @@
+ # allow bootanim to binder mediaserver
+ binder_call(bootanim, mediaserver);
+ allow bootanim mediaserver_service:service_manager find;
+-userdebug_or_eng(`allow bootanim self:process execmem;')
++ifelse(ctc_single_slot, `true', `', `userdebug_or_eng(`allow bootanim self:process execmem;')')
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_bluetooth_qti.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_bluetooth_qti.te
+@@ -32,7 +32,7 @@
+ init_daemon_domain(hal_bluetooth_qti)
+ 
+ # bluetooth properties
+-set_prop(hal_bluetooth, vendor_bluetooth_prop)
++ifelse(ctc_single_slot, `true', `set_prop(hal_bluetooth_server, vendor_bluetooth_prop)', `set_prop(hal_bluetooth, vendor_bluetooth_prop)')
+ 
+ r_dir_file(hal_bluetooth_qti, firmware_file)
+ 
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_bootctl.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_bootctl.te
+@@ -1,3 +1,4 @@
++ifelse(ctc_single_slot, `true', `', `
+ # Copyright (c) 2017, The Linux Foundation. All rights reserved.
+ #
+ # Redistribution and use in source and binary forms, with or without
+@@ -67,3 +68,5 @@
+ 
+ # Read dir permission for dt_firmware
+ allow hal_bootctl sysfs_dt_firmware_android:dir r_dir_perms;
++
++')
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_camera.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_camera.te
+@@ -32,7 +32,7 @@
+ #binder_use(hal_camera)
+ #')
+ binder_call(hal_camera, surfaceflinger)
+-set_prop(hal_camera, camera_prop)
++ifelse(ctc_single_slot, `true', `set_prop(hal_camera_server, camera_prop)', `set_prop(hal_camera, camera_prop)')
+ allow hal_camera gpu_device:chr_file rw_file_perms;
+ 
+ allow hal_camera sysfs_jpeg:file r_file_perms;
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_display_color.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_display_color.te
+@@ -52,4 +52,4 @@
+ allow hal_display_postproc_client hal_display_postproc_hwservice:hwservice_manager find;
+ 
+ # Set vendor_qdcmss property
+-set_prop(hal_display_color, vendor_qdcmss_prop);
++ifelse(ctc_single_slot, `true', `set_prop(hal_display_color_server, vendor_qdcmss_prop)', `set_prop(hal_display_color, vendor_qdcmss_prop)');
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_factory_qti_default.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_factory_qti_default.te
+@@ -31,7 +31,7 @@
+ type vendor_hal_factory_qti_default_exec, exec_type, vendor_file_type, file_type;
+ init_daemon_domain(vendor_hal_factory_qti_default)
+ 
+-set_prop(vendor_hal_factory_qti, vendor_ctl_vendor_mmid_prop)
++ifelse(ctc_single_slot, `true', `set_prop(vendor_hal_factory_qti_server, vendor_ctl_vendor_mmid_prop)', `set_prop(vendor_hal_factory_qti, vendor_ctl_vendor_mmid_prop)')
+ 
+ # Allow read/write to mmi socket
+ allow vendor_hal_factory_qti vendor_mmi_socket:sock_file rw_file_perms;
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_gnss_qti.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_gnss_qti.te
+@@ -61,7 +61,7 @@
+ 
+ userdebug_or_eng(`
+   diag_use(hal_gnss);
+-  get_prop(hal_gnss, vendor_pd_locater_dbg_prop)
++  ifelse(ctc_single_slot, `true', `get_prop(hal_gnss_server, vendor_pd_locater_dbg_prop)', `get_prop(hal_gnss, vendor_pd_locater_dbg_prop)')
+ ')
+ use_vendor_per_mgr(hal_gnss)
+ 
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_nfc.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_nfc.te
+@@ -26,7 +26,7 @@
+ #IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ 
+ # Set NFC properties
+-set_prop(hal_nfc, vendor_nfc_nq_prop)
++ifelse(ctc_single_slot, `true', `set_prop(hal_nfc_server, vendor_nfc_nq_prop)', `set_prop(hal_nfc, vendor_nfc_nq_prop)')
+ 
+ #Allow access to firmware
+ allow hal_nfc firmware_file:dir r_dir_perms;
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_perf_default.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_perf_default.te
+@@ -41,7 +41,7 @@
+ allow hal_perf_default cgroup:file r_file_perms;
+ allow hal_perf_default proc:file rw_file_perms;
+ allow hal_perf device_latency:chr_file rw_file_perms;
+-get_prop(hal_perf, vendor_freq_prop)
++ifelse(ctc_single_slot, `true', `get_prop(hal_perf_server, vendor_freq_prop)', `get_prop(hal_perf, vendor_freq_prop)')
+ get_prop(hal_perf, vendor_mpctl_prop)
+ allow hal_perf_default mpctl_data_file:dir rw_dir_perms;
+ allow hal_perf_default mpctl_data_file:file create_file_perms;
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_sensors.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_sensors.te
+@@ -31,7 +31,7 @@
+     get_prop(hal_sensors_default, vendor_sensors_dbg_prop)
+     allow hal_sensors debugfs_tracing:file { open write };
+ ')
+-set_prop(hal_sensors, vendor_slpi_prop);
++ifelse(ctc_single_slot, `true', `set_prop(hal_sensors_server, vendor_slpi_prop)', `set_prop(hal_sensors, vendor_slpi_prop)');
+ allow hal_sensors self:{ socket qipcrtr_socket } create_socket_perms;
+ allowxperm hal_sensors self:{ socket qipcrtr_socket } ioctl msm_sock_ipc_ioctls;
+ 
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_usb_gadget_qti.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/hal_usb_gadget_qti.te
+@@ -31,8 +31,8 @@
+ type hal_usb_gadget_qti_exec, exec_type, vendor_file_type, file_type;
+ init_daemon_domain(hal_usb_gadget_qti)
+ 
+-get_prop(hal_usb_gadget, vendor_usb_prop)
+-set_prop(hal_usb_gadget, vendor_usb_prop)
++ifelse(ctc_single_slot, `true', `get_prop(hal_usb_gadget_server, vendor_usb_prop)', `get_prop(hal_usb_gadget, vendor_usb_prop)')
++ifelse(ctc_single_slot, `true', `set_prop(hal_usb_gadget_server, vendor_usb_prop)', `set_prop(hal_usb_gadget, vendor_usb_prop)')
+ 
+ allow hal_usb_gadget configfs:file create_file_perms;
+ allow hal_usb_gadget sysfs_usbpd_device:dir r_dir_perms;
+--- a/device/qcom/sepolicy-legacy-um/legacy/vendor/common/wigighalsvc.te
++++ b/device/qcom/sepolicy-legacy-um/legacy/vendor/common/wigighalsvc.te
+@@ -42,11 +42,11 @@
+ add_hwservice(hal_wigig, hal_wigig_hwservice)
+ 
+ # allow start/stop services via ctl.start and ctl.stop
+-set_prop(hal_wigig, vendor_ctl_vendor_wigigsvc_prop)
++ifelse(ctc_single_slot, `true', `set_prop(hal_wigig_server, vendor_ctl_vendor_wigigsvc_prop)', `set_prop(hal_wigig, vendor_ctl_vendor_wigigsvc_prop)')
+ 
+ # access wigig properties
+ # need to write vendor.wigig.driver/read vendor.wigig.driver.probed
+-set_prop(hal_wigig, vendor_wigig_prop);
++ifelse(ctc_single_slot, `true', `set_prop(hal_wigig_server, vendor_wigig_prop)', `set_prop(hal_wigig, vendor_wigig_prop)');
+ 
+ # access wifi vendor data files
+ r_dir_file(hal_wigig, wifi_vendor_data_file)
+--- a/device/samsung/gprimelte-common/init/init_gprimelte.cpp
++++ b/device/samsung/gprimelte-common/init/init_gprimelte.cpp
+@@ -92,12 +92,6 @@
+ 	return retval;
+ }
+ 
+-void set_fingerprint()
+-{
+-	property_override_dual("ro.build.fingerprint", "ro.boot.fingerprint", "google/walleye/walleye:11/RP1A.201005.004.A1/6934943:user/release-keys");
+-	property_override("ro.build.version.security_patch", "2020-10-05");
+-}
+-
+ void set_cdma_properties(const char *operator_alpha, const char *operator_numeric, const char * network)
+ {
+ 	/* Dynamic CDMA Properties */
+@@ -144,7 +138,7 @@
+ 	property_override("ro.ril.telephony.mqanelements", "6");
+ 
+ 	/* check and/or set fingerprint */
+-	set_fingerprint();
++
+ 
+ 	/* check for multi-sim devices */
+ 
+--- a/device/samsung/gprimelte-common/lineage.mk
++++ b/device/samsung/gprimelte-common/lineage.mk
+@@ -6,7 +6,7 @@
+ TARGET_SCREEN_HEIGHT := 960
+ 
+ # Inherit some common Lineage stuff.
+-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
++$(call inherit-product, vendor/lineage/config/common_mini_go_phone.mk)
+ 
+ # Inherit from those products. Most specific first.
+ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+--- a/device/samsung/msm8916-common/BoardConfigCommon.mk
++++ b/device/samsung/msm8916-common/BoardConfigCommon.mk
+@@ -78,7 +78,8 @@
+ 
+ # Camera
+ BOARD_GLOBAL_CFLAGS += -DMETADATA_CAMERA_SOURCE
+-TARGET_HAS_LEGACY_CAMERA_HAL1 := true
++# Keep cameraserver as sole service owner. Provider 2.4 opens the HAL1 hardware.
++TARGET_HAS_LEGACY_CAMERA_HAL1 := false
+ TARGET_PROVIDES_CAMERA_HAL := true
+ TARGET_USE_VENDOR_CAMERA_EXT := true
+ TARGET_USES_QTI_CAMERA_DEVICE := true
+@@ -146,8 +147,7 @@
+ 	user_debug=23 \
+ 	msm_rtb.filter=0x3F \
+ 	ehci-hcd.park=3 \
+-	androidboot.bootdevice=7824900.sdhci \
+-	androidboot.selinux=permissive
++	androidboot.bootdevice=7824900.sdhci
+ 
+ BOARD_CUSTOM_BOOTIMG := true
+ BOARD_CUSTOM_BOOTIMG_MK := hardware/samsung/mkbootimg.mk
+@@ -260,7 +260,7 @@
+ 
+ BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/msm8916-common/sepolicy/vendor
+ #PLAT_PRIVATE_POLICY += device/samsung/msm8916-common/sepolicy/private
+-SELINUX_IGNORE_NEVERALLOWS := true
++# Run the platform SELinux policy checks.
+ #BOARD_SEPOLICY_DIRS += \
+ #    $(COMMON_PATH)/sepolicy_tmp
+ 
+--- a/device/samsung/msm8916-common/manifest.xml
++++ b/device/samsung/msm8916-common/manifest.xml
+@@ -233,31 +233,7 @@
+             <instance>default</instance>
+         </interface>
+     </hal>
+-    <hal format="hidl">
+-        <name>vendor.lineage.livedisplay</name>
+-        <transport>hwbinder</transport>
+-        <version>2.0</version>
+-        <interface>
+-            <name>IAdaptiveBacklight</name>
+-            <instance>default</instance>
+-        </interface>
+-        <interface>
+-            <name>IDisplayColorCalibration</name>
+-            <instance>default</instance>
+-        </interface>
+-        <interface>
+-            <name>IDisplayModes</name>
+-            <instance>default</instance>
+-        </interface>
+-        <interface>
+-            <name>IReadingEnhancement</name>
+-            <instance>default</instance>
+-        </interface>
+-        <interface>
+-            <name>ISunlightEnhancement</name>
+-            <instance>default</instance>
+-        </interface>
+-    </hal>
++    
+     <hal format="hidl">
+         <name>vendor.qti.hardware.cryptfshw</name>
+         <transport>hwbinder</transport>
+--- a/device/samsung/msm8916-common/msm8916.mk
++++ b/device/samsung/msm8916-common/msm8916.mk
+@@ -101,7 +101,7 @@
+     android.hardware.camera.provider@2.4-service \
+     libcamera_shim \
+     camera.msm8916 \
+-    GcamGo
++    Camera2
+ 
+ # Connectivity Engine support
+ PRODUCT_PACKAGES += \
+@@ -142,10 +142,7 @@
+     libtinyxml2 \
+     memtrack.msm8916
+ 
+-# LiveDisplay
+-PRODUCT_PACKAGES += \
+-    vendor.lineage.livedisplay@2.0-service.samsung-qcom
+-    
++# CTC panel has no MDNIE or CABC controls.
+ # Touch
+ PRODUCT_PACKAGES += \
+     vendor.lineage.touch@1.0-service.samsungfake
+@@ -170,8 +167,8 @@
+ 
+ # FM
+ PRODUCT_PACKAGES += \
+-    qcom.fmradio \
+-    FMRadio
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32 lineage_ctcvirt64,$(TARGET_PRODUCT)),,qcom.fmradio) \
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32 lineage_ctcvirt64,$(TARGET_PRODUCT)),,FMRadio)
+ 
+ # For config.fs
+ PRODUCT_PACKAGES += \
+--- a/device/samsung/msm8916-common/overlay/frameworks/base/packages/SettingsProvider/res/values/defaults.xml
++++ b/device/samsung/msm8916-common/overlay/frameworks/base/packages/SettingsProvider/res/values/defaults.xml
+@@ -22,7 +22,7 @@
+     <!-- Default screen brightness, from 0 to 255. 102 is 40%. -->
+     <integer name="def_screen_brightness">102</integer>
+     <!-- 30 Seconds for default Screen On Time -->
+-    <integer name="def_screen_off_timeout">30</integer>
++    <integer name="def_screen_off_timeout">30000</integer>
+     <!-- Set Bluetooth on by default -->
+     <bool name="def_bluetooth_on">false</bool>
+ </resources>
+--- a/device/samsung/msm8916-common/rootdir/Android.mk
++++ b/device/samsung/msm8916-common/rootdir/Android.mk
+@@ -80,7 +80,7 @@
+ LOCAL_MODULE       := init.qcom.rc
+ LOCAL_MODULE_TAGS  := optional
+ LOCAL_MODULE_CLASS := ETC
+-LOCAL_SRC_FILES    := etc/$(LOCAL_MODULE)
++LOCAL_SRC_FILES    := etc/$(if $(filter fortunaltectc,$(TARGET_DEVICE)),init.fortunaltectc.rc,$(LOCAL_MODULE))
+ LOCAL_MODULE_PATH  := $(TARGET_OUT_VENDOR_ETC)/init/hw
+ include $(BUILD_PREBUILT)
+ 
+--- a/device/samsung/msm8916-common/rootdir/etc/init.qcom.rc
++++ b/device/samsung/msm8916-common/rootdir/etc/init.qcom.rc
+@@ -29,6 +29,10 @@
+ import /vendor/etc/init/hw/init.qcom.usb.rc
+ 
+ on init
++    # Reapply the exact Rev.11 backlight label before starting the light HAL.
++    restorecon_recursive /sys/devices/soc.0/1a00000.qcom,mdss_mdp/qcom,mdss_fb_primary.134/leds/lcd-backlight
++    chown system system /sys/class/leds/lcd-backlight/brightness
++    chmod 0660 /sys/class/leds/lcd-backlight/brightness
+     setprop ro.kernel.ebpf.supported false
+ 
+ on early-init
+@@ -879,7 +883,7 @@
+     group system
+     disabled
+ 
+-service wcnss-service /system/bin/wcnss_service
++service wcnss-service /vendor/bin/wcnss_service
+     class main
+     user system
+     group system wifi radio
+--- a/device/samsung/msm8916-common/sepolicy/vendor/file.te
++++ b/device/samsung/msm8916-common/sepolicy/vendor/file.te
+@@ -1,3 +1,4 @@
+-type firmware_file, file_type;
+-type persist_file, file_type;
+-type fsg_file, file_type;
+\ No newline at end of file
++type fsg_file, file_type;
++
++# A single restricted sensor property type for the bundled Qualcomm HAL.
++vendor_restricted_prop(vendor_sensors_dbg_prop)
+--- a/device/samsung/msm8916-common/sepolicy/vendor/file_contexts
++++ b/device/samsung/msm8916-common/sepolicy/vendor/file_contexts
+@@ -7,3 +7,13 @@
+ 
+ # HIDLs
+ /(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software u:object_r:hal_gatekeeper_default_exec:s0
++
++# SM-G5309W Rev.11 service entry points, single-slot non-Treble paths.
++/(vendor|system/vendor)/bin/hw/android\.hardware\.light@2\.0-service\.msm8916 u:object_r:hal_light_default_exec:s0
++/(vendor|system/vendor)/bin/hw/android\.hardware\.power\.stats@1\.0-service\.mock u:object_r:hal_power_stats_default_exec:s0
++/(vendor|system/vendor)/bin/hw/vendor\.lineage\.touch@1\.0-service\.samsungfake u:object_r:hal_lineage_touch_default_exec:s0
++/(vendor|system/vendor)/bin/init\.link_ril_db\.sh u:object_r:qti_init_shell_exec:s0
++/(vendor|system/vendor)/bin/init\.qcom\.fm\.sh u:object_r:qti_init_shell_exec:s0
++/(vendor|system/vendor)/bin/init\.qcom\.uicc\.sh u:object_r:qti_init_shell_exec:s0
++# wcnss_service uses the vendor path and the common Qualcomm context.
++/sys/devices/soc\.0/1a00000\.qcom,mdss_mdp/qcom,mdss_fb_primary\.[0-9]+/leds/lcd-backlight(/.*)? u:object_r:sysfs_leds:s0
+--- a/device/samsung/msm8916-common/system_prop.mk
++++ b/device/samsung/msm8916-common/system_prop.mk
+@@ -224,13 +224,9 @@
+     persist.debug.wfd.enable=1 \
+     persist.sys.wfd.virtual=0
+ 
+-# Debugging
+-PRODUCT_ODM_PROPERTIES += \
+-    ro.adb.secure=0 \
+-    persist.service.adb.enable=1 \
+-    persist.service.debuggable=1 \
+-    persist.sys.usb.config=mtp,adb
++# Use the platform's authenticated ADB configuration.
++PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.adb.secure=1
+ 
+ # System
+ PRODUCT_PROPERTY_OVERRIDES += \
+-    persist.sys.binary_xml=false
+\ No newline at end of file
++    persist.sys.binary_xml=false
+--- a/frameworks/base/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java
++++ b/frameworks/base/packages/SettingsProvider/src/com/android/providers/settings/DatabaseHelper.java
+@@ -2419,6 +2419,32 @@
+                 R.string.def_backup_transport);
+     }
+ 
++    // An OEM can provide initial connectivity and time values via resource overlays.
++    // Empty resources leave the platform values untouched. As with other defaults,
++    // these are consumed only during INSERT OR IGNORE database initialization.
++    private void loadOptionalOemDefaults(SQLiteStatement stmt, Resources res) {
++        {
++            String value = res.getString(R.string.def_oem_captive_portal_http_url);
++            if (!value.isEmpty()) loadSetting(stmt, "captive_portal_http_url", value);
++        }
++        {
++            String value = res.getString(R.string.def_oem_captive_portal_https_url);
++            if (!value.isEmpty()) loadSetting(stmt, "captive_portal_https_url", value);
++        }
++        {
++            String value = res.getString(R.string.def_oem_captive_portal_fallback_url);
++            if (!value.isEmpty()) loadSetting(stmt, "captive_portal_fallback_url", value);
++        }
++        {
++            String value = res.getString(R.string.def_oem_captive_portal_other_fallback_urls);
++            if (!value.isEmpty()) loadSetting(stmt, "captive_portal_other_fallback_urls", value);
++        }
++        {
++            String value = res.getString(R.string.def_oem_ntp_server);
++            if (!value.isEmpty()) loadSetting(stmt, "ntp_server", value);
++        }
++    }
++
+     private void loadGlobalSettings(SQLiteDatabase db) {
+         SQLiteStatement stmt = null;
+         final Resources res = mContext.getResources();
+@@ -2427,6 +2453,8 @@
+                     + " VALUES(?,?);");
+ 
+             // --- Previously in 'system'
++            loadOptionalOemDefaults(stmt, res);
++
+             loadBooleanSetting(stmt, Settings.Global.AIRPLANE_MODE_ON,
+                     R.bool.def_airplane_mode_on);
+ 
+--- a/frameworks/base/packages/SystemUI/src/com/android/systemui/statusbar/phone/fragment/CollapsedStatusBarFragment.java
++++ b/frameworks/base/packages/SystemUI/src/com/android/systemui/statusbar/phone/fragment/CollapsedStatusBarFragment.java
+@@ -275,6 +275,9 @@
+ 
+     @Override
+     public void onDestroyView() {
++        // The listener is view-scoped. A later settings update must not
++        // call getIconHideList() with a detached fragment's null context.
++        Dependency.get(TunerService.class).removeTunable(this);
+         super.onDestroyView();
+         mStatusBarIconController.removeIconGroup(mDarkIconManager);
+         mAnimationScheduler.removeCallback(this);
+--- a/hardware/qcom-caf/msm8916/display/libhwcomposer/Android.mk
++++ b/hardware/qcom-caf/msm8916/display/libhwcomposer/Android.mk
+@@ -17,7 +17,7 @@
+ LOCAL_SHARED_LIBRARIES        := $(common_libs) libEGL liboverlay \
+                                  libhdmi libqdutils libhardware_legacy \
+                                  libdl libmemalloc libqservice libsync \
+-                                 libbinder libmedia libbfqio
++                                 libbinder libmedia
+ 
+ LOCAL_CFLAGS                  := $(common_flags) -DLOG_TAG=\"qdhwcomposer\" -Wno-absolute-value \
+                                  -Wno-float-conversion -Wno-unused-parameter
+--- a/hardware/qcom-caf/msm8916/display/libhwcomposer/hwc_vsync.cpp
++++ b/hardware/qcom-caf/msm8916/display/libhwcomposer/hwc_vsync.cpp
+@@ -19,7 +19,7 @@
+  */
+ 
+ #include <cutils/properties.h>
+-#include <bfqio/bfqio.h>
++#include <cutils/iosched_policy.h>
+ #include <utils/Log.h>
+ #include <fcntl.h>
+ #include <sys/ioctl.h>
+@@ -120,7 +120,10 @@
+     if (sched_setscheduler(gettid(), SCHED_FIFO, &sched_param) != 0) {
+         ALOGE("Couldn't set SCHED_FIFO for hwc_vsync");
+     }
+-    android_set_rt_ioprio(0, 1);
++    // Android 12L exposes the I/O scheduler in libcutils. Rev11 uses deadline.
++    if (android_set_ioprio(0, IoSchedClass_RT, 1) != 0) {
++        ALOGW("hwc_vsync I/O priority request was not applied");
++    }
+ 
+     char vdata[MAX_DATA];
+     //Number of physical displays
+--- a/hardware/qcom-caf/wlan/wcnss-service/Android.mk
++++ b/hardware/qcom-caf/wlan/wcnss-service/Android.mk
+@@ -4,7 +4,7 @@
+ 
+ include $(CLEAR_VARS)
+ 
+-ifeq ($(PRODUCT_VENDOR_MOVE_ENABLED),true)
++ifneq (,$(filter true,$(PRODUCT_VENDOR_MOVE_ENABLED))$(filter fortunaltectc,$(TARGET_DEVICE)))
+ LOCAL_VENDOR_MODULE := true
+ endif
+ 
+--- a/system/bpf/bpfloader/BpfLoader.cpp
++++ b/system/bpf/bpfloader/BpfLoader.cpp
+@@ -43,6 +43,7 @@
+ #include <android-base/strings.h>
+ #include <android-base/unique_fd.h>
+ #include <libbpf_android.h>
++#include "bpf/CtcTraffic.h"
+ #include <log/log.h>
+ #include <netdutils/Misc.h>
+ #include <netdutils/Slice.h>
+@@ -112,6 +113,10 @@
+ }
+ 
+ int main() {
++    if (ctc_legacy::useQtaguid()) {
++        ALOGI("SM-G5309W: XT_QTAGUID and iptables will be initialized by netd");
++        return 0;
++    }
+     // Load all ELF objects, create programs and maps, and pin them
+     for (const auto location : locations) {
+         createSysFsBpfSubDir(location.prefix);
+--- a/system/core/init/service_utils.cpp
++++ b/system/core/init/service_utils.cpp
+@@ -304,6 +304,23 @@
+                         StringPrintf("%s%stasks", cpuset_path.c_str(), default_cpuset.c_str()));
+             }
+         }
++    } else if (GetProperty("ro.ctc.board", "") == "G5309W-A12L-AOI1" &&
++               GetProperty("ro.product.device", "") == "fortunaltectc") {
++        // The Samsung kernel has CPU shares on four identical A53 cores.
++        // Translate only the two existing legacy service classes. Leave
++        // arbitrary writepid paths alone, and fail on a missing hierarchy.
++        std::string cpu, acct;
++        if (!CgroupGetControllerPath("cpu", &cpu) || cpu != "/dev/cpuctl" ||
++            !CgroupGetControllerPath("cpuacct", &acct) || acct != "/acct") {
++            return Error() << "Expected 3.10 scheduler and accounting groups";
++        }
++        for (auto& file : *files) {
++            if (file == "/dev/cpuset/foreground/tasks") {
++                file = cpu + "/foreground/tasks";
++            } else if (file == "/dev/cpuset/system-background/tasks") {
++                file = cpu + "/system-background/tasks";
++            }
++        }
+     } else {
+         LOG(ERROR) << "cpuset cgroup controller is not mounted!";
+     }
+--- a/system/core/libprocessgroup/processgroup.cpp
++++ b/system/core/libprocessgroup/processgroup.cpp
+@@ -181,16 +181,30 @@
+     return empty;
+ }
+ 
++// Keep explicit cgroup2 queries truthful. Only the internal process-group
++// tree can use a legacy, mounted /acct hierarchy instead of cgroup2.
++static const char* ProcessGroupControllerName() {
++    const auto& map = CgroupMap::GetInstance();
++    if (!map.FindController(CGROUPV2_CONTROLLER_NAME).HasValue()) {
++        auto controller = map.FindController("cpuacct");
++        if (controller.IsUsable() && controller.version() == 1 &&
++            !strcmp(controller.path(), "/acct")) {
++            return "cpuacct";
++        }
++    }
++    return CGROUPV2_CONTROLLER_NAME;
++}
++
+ void removeAllProcessGroups() {
+     LOG(VERBOSE) << "removeAllProcessGroups()";
+ 
+     std::vector<std::string> cgroups;
+     std::string path;
+ 
+-    if (CgroupGetControllerPath(CGROUPV2_CONTROLLER_NAME, &path)) {
++    if (CgroupGetControllerPath(ProcessGroupControllerName(), &path)) {
+         cgroups.push_back(path);
+     }
+-    if (CgroupGetControllerPath("memory", &path)) {
++    if (isMemoryCgroupSupported() && CgroupGetControllerPath("memory", &path)) {
+         cgroups.push_back(path + "/apps");
+     }
+ 
+@@ -348,7 +362,7 @@
+ static int KillProcessGroup(uid_t uid, int initialPid, int signal, int retries,
+                             int* max_processes) {
+     std::string hierarchy_root_path;
+-    CgroupGetControllerPath(CGROUPV2_CONTROLLER_NAME, &hierarchy_root_path);
++    if (!CgroupGetControllerPath(ProcessGroupControllerName(), &hierarchy_root_path)) return -ENODEV;
+     const char* cgroup = hierarchy_root_path.c_str();
+ 
+     std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
+@@ -429,10 +443,13 @@
+     gid_t cgroup_uid = AID_SYSTEM;
+     uid_t cgroup_gid = AID_SYSTEM;
+ 
+-    if (stat(cgroup.c_str(), &cgroup_stat) == 1) {
++    if (stat(cgroup.c_str(), &cgroup_stat) != 0) {
++        int error = errno;
+         PLOG(ERROR) << "Failed to get stats for " << cgroup;
++        return -error;
+     } else {
+-        cgroup_mode = cgroup_stat.st_mode;
++        // Keep the R11.2 per-UID and per-process mode on the legacy tree.
++        cgroup_mode = cgroup == "/acct" ? 0750 : cgroup_stat.st_mode;
+         cgroup_uid = cgroup_stat.st_uid;
+         cgroup_gid = cgroup_stat.st_gid;
+     }
+@@ -477,8 +494,16 @@
+         }
+     }
+ 
+-    CgroupGetControllerPath(CGROUPV2_CONTROLLER_NAME, &cgroup);
+-    return createProcessGroupInternal(uid, initialPid, cgroup);
++    if (!CgroupGetControllerPath(ProcessGroupControllerName(), &cgroup)) return -ENODEV;
++    // The system_server startup sweep can reap an empty group between
++    // mkdir and writing the PID. Only retry a vanished legacy directory,
++    // once. Permission failures and exhausted resources always propagate.
++    const int status = createProcessGroupInternal(uid, initialPid, cgroup);
++    if (status == -ENOENT && cgroup == "/acct") {
++        LOG(WARNING) << "Retrying concurrent removal of cpuacct group " << initialPid;
++        return createProcessGroupInternal(uid, initialPid, cgroup);
++    }
++    return status;
+ }
+ 
+ static bool SetProcessGroupValue(int tid, const std::string& attr_name, int64_t value) {
+--- a/system/core/libprocessgroup/profiles/Android.bp
++++ b/system/core/libprocessgroup/profiles/Android.bp
+@@ -51,9 +51,22 @@
+     sub_dir: "task_profiles",
+ }
+ 
+-prebuilt_etc {
++soong_config_module_type {
++    name: "ctc_profiles_etc",
++    module_type: "prebuilt_etc",
++    config_namespace: "ctc_g5309w",
++    bool_variables: ["v1_profiles"],
++    properties: ["src"],
++}
++
++ctc_profiles_etc {
+     name: "task_profiles.json",
+-    src: "task_profiles.json",
++    soong_config_variables: {
++        v1_profiles: {
++            src: "task_profiles.ctc.json",
++            conditions_default: { src: "task_profiles.json" },
++        },
++    },
+     required: [
+         "task_profiles_28.json",
+         "task_profiles_29.json",
+--- a/system/core/libprocessgroup/setup/cgroup_map_write.cpp
++++ b/system/core/libprocessgroup/setup/cgroup_map_write.cpp
+@@ -28,6 +28,7 @@
+ #include <sys/types.h>
+ #include <time.h>
+ #include <unistd.h>
++#include <sys/utsname.h>
+ 
+ #include <regex>
+ 
+@@ -177,6 +178,19 @@
+     }
+ }
+ 
++static bool CtcLegacyCgroupBoard() {
++#if defined(__BIONIC__) && defined(__arm__)
++    struct utsname ctc_kernel = {};
++    return uname(&ctc_kernel) == 0 && strcmp(ctc_kernel.machine, "armv7l") == 0 &&
++        android::base::GetProperty("ro.product.device", "") == "fortunaltectc" &&
++        (strcmp(ctc_kernel.release, "3.10.28-g5309w-r") == 0 ||
++         (strcmp(ctc_kernel.release, "3.10.28-ctc32-virt") == 0 &&
++          android::base::GetProperty("ro.hardware", "") == "ctcvirt"));
++#else
++    return false;
++#endif
++}
++
+ static bool ReadDescriptorsFromFile(const std::string& file_name,
+                                     std::map<std::string, CgroupDescriptor>* descriptors) {
+     std::vector<CgroupDescriptor> result;
+@@ -235,6 +249,24 @@
+                 return false;
+             }
+         }
++    }
++
++    // Samsung 3.10.28 has CPU scheduling and accounting, no unified
++    // hierarchy, cpuset, blkio or memory controllers. Expose just the real
++    // ones. This does not disable the kernel's cgroup v1 freezer.
++    if (CtcLegacyCgroupBoard()) {
++        descriptors->erase(CGROUPV2_CONTROLLER_NAME);
++        descriptors->erase("freezer");
++        descriptors->erase("cpuset");
++        descriptors->erase("memory");
++        descriptors->erase("blkio");
++        Json::Value cpuacct;
++        cpuacct["Path"] = "/acct";
++        cpuacct["Mode"] = "0755";
++        // The pre-existing mount point is on read-only storage. The live
++        // hierarchy gets its owner only after mount succeeds.
++        MergeCgroupToDescriptors(descriptors, cpuacct, "cpuacct", "", 1);
++        LOG(INFO) << "CTC: selected cpuacct v1 for process groups";
+     }
+ 
+     // load vendor cgroup descriptors if the file exists
+@@ -311,6 +343,17 @@
+         }
+     }
+ 
++    // Match the 12L process-group owner's identity on the *mounted*
++    // cpuacct root. Never change the files in /acct or the rootfs itself.
++    if (result == 0 && !strcmp(controller->name(), "cpuacct") &&
++        !strcmp(controller->path(), "/acct") && CtcLegacyCgroupBoard()) {
++        const passwd* system_user = getpwnam("system");
++        if (!system_user || lchown("/acct", system_user->pw_uid, system_user->pw_gid) != 0) {
++            PLOG(ERROR) << "Failed to set cpuacct owner";
++            return false;
++        }
++    }
++
+     if (result < 0) {
+         bool optional = controller->flags() & CGROUPRC_CONTROLLER_FLAG_OPTIONAL;
+ 
+--- a/system/core/rootdir/Android.bp
++++ b/system/core/rootdir/Android.bp
+@@ -16,9 +16,22 @@
+     default_applicable_licenses: ["Android-Apache-2.0"],
+ }
+ 
+-prebuilt_etc {
++soong_config_module_type {
++    name: "ctc_root_etc",
++    module_type: "prebuilt_etc",
++    config_namespace: "ctc_g5309w",
++    bool_variables: ["v1_profiles"],
++    properties: ["src"],
++}
++
++ctc_root_etc {
+     name: "init.rc",
+-    src: "init.rc",
++    soong_config_variables: {
++        v1_profiles: {
++            src: "init.ctc.rc",
++            conditions_default: { src: "init.rc" },
++        },
++    },
+     sub_dir: "init/hw",
+     required: [
+         "fsverity_init",
+--- a/system/netd/server/BandwidthController.cpp
++++ b/system/netd/server/BandwidthController.cpp
+@@ -57,6 +57,8 @@
+ #include "NetdConstants.h"
+ #include "TrafficController.h"
+ #include "bpf/BpfUtils.h"
++#include "bpf/CtcTraffic.h"
++#include "CtcLegacyPolicy.h"
+ 
+ /* Alphabetical */
+ #define ALERT_IPT_TEMPLATE "%s %s -m quota2 ! --quota %" PRId64" --name %s\n"
+@@ -207,6 +209,9 @@
+  */
+ 
+ std::vector<std::string> getBasicAccountingCommands() {
++    if (ctc_legacy::useQtaguid()) {
++        return ctc_legacy::accounting(uidBillingMask, MAX_SYSTEM_UID, AID_CLAT);
++    }
+     // clang-format off
+     std::vector<std::string> ipt_basic_accounting_commands = {
+             "*filter",
+@@ -284,6 +289,8 @@
+ }
+ 
+ int BandwidthController::enableBandwidthControl() {
++    mCtcDenied.clear();
++    mCtcAllowed.clear();
+     /* Let's pretend we started from scratch ... */
+     mSharedQuotaIfaces.clear();
+     mQuotaIfaces.clear();
+@@ -341,6 +348,28 @@
+ 
+ int BandwidthController::manipulateSpecialApps(const std::vector<uint32_t>& appUids,
+                                                UidOwnerMatchType matchType, IptOp op) {
++    if (ctc_legacy::useQtaguid()) {
++        if (matchType != PENALTY_BOX_MATCH && matchType != HAPPY_BOX_MATCH) return -EINVAL;
++        if (op != IptOpInsert && op != IptOpDelete) return -EINVAL;
++        auto deny = mCtcDenied;
++        auto allow = mCtcAllowed;
++        auto& entries = matchType == PENALTY_BOX_MATCH ? deny : allow;
++        for (uint32_t uid : appUids) {
++            if (op == IptOpInsert) entries.insert(uid);
++            else entries.erase(uid);
++        }
++        bool rollbackFailed = false;
++        int rc = ctc_legacy::applyPolicy(
++                ctc_legacy::metered(mCtcDenied, mCtcAllowed, MAX_SYSTEM_UID),
++                ctc_legacy::metered(deny, allow, MAX_SYSTEM_UID),
++                [](const std::string& batch) { return iptablesRestoreFunction(V4V6, batch, nullptr); },
++                &rollbackFailed);
++        if (rollbackFailed) ALOGE("Unable to restore previous metered UID policy");
++        if (rc != 0) return -EREMOTEIO;
++        mCtcDenied.swap(deny);
++        mCtcAllowed.swap(allow);
++        return 0;
++    }
+     Status status = gCtls->trafficCtrl.updateUidOwnerMap(appUids, matchType, op);
+     if (!isOk(status)) {
+         ALOGE("unable to update the Bandwidth Uid Map: %s", toString(status).c_str());
+--- a/system/netd/server/BandwidthController.h
++++ b/system/netd/server/BandwidthController.h
+@@ -132,6 +132,8 @@
+ 
+     std::map<std::string, QuotaInfo> mQuotaIfaces;
+     std::set<std::string> mSharedQuotaIfaces;
++    std::set<uint32_t> mCtcDenied;
++    std::set<uint32_t> mCtcAllowed;
+ };
+ 
+ #endif
+--- a/system/netd/server/Controllers.cpp
++++ b/system/netd/server/Controllers.cpp
+@@ -27,6 +27,7 @@
+ #include <log/log.h>
+ 
+ #include "Controllers.h"
++#include "bpf/CtcTraffic.h"
+ #include "IdletimerController.h"
+ #include "NetworkController.h"
+ #include "RouteController.h"
+@@ -223,7 +224,9 @@
+      */
+ 
+     // Create chains for child modules.
+-    createChildChains(V4V6, "filter", "INPUT", FILTER_INPUT, true);
++    auto inputChains = FILTER_INPUT;
++    if (ctc_legacy::useQtaguid()) inputChains.insert(inputChains.end() - 1, "fw_ctc_in");
++    createChildChains(V4V6, "filter", "INPUT", inputChains, true);
+     createChildChains(V4V6, "filter", "FORWARD", FILTER_FORWARD, true);
+     createChildChains(V4V6, "raw", "PREROUTING", RAW_PREROUTING, true);
+     createChildChains(V4V6, "mangle", "FORWARD", MANGLE_FORWARD, true);
+--- a/system/netd/server/FirewallController.cpp
++++ b/system/netd/server/FirewallController.cpp
+@@ -35,6 +35,7 @@
+ #include "FirewallController.h"
+ #include "NetdConstants.h"
+ #include "bpf/BpfUtils.h"
++#include "bpf/CtcTraffic.h"
+ 
+ using android::base::Join;
+ using android::base::ReadFileToString;
+@@ -92,8 +93,8 @@
+ int FirewallController::setupIptablesHooks(void) {
+     int res = flushRules();
+ 
+-    // mUseBpfOwnerMatch should be removed, but it is still depended upon by test code.
+-    mUseBpfOwnerMatch = true;
++    // For 3.10.28 use the existing netd per-UID iptables firewall backend.
++    mUseBpfOwnerMatch = !ctc_legacy::useQtaguid();
+     if (mUseBpfOwnerMatch) {
+         return res;
+     }
+--- a/system/netd/server/TrafficController.cpp
++++ b/system/netd/server/TrafficController.cpp
+@@ -51,6 +51,11 @@
+ #include "NetlinkListener.h"
+ #include "netdutils/DumpWriter.h"
+ #include "qtaguid/qtaguid.h"
++#include "bpf/CtcTraffic.h"
++#include "CtcLegacyPolicy.h"
++#include "NetdConstants.h"
++#include <net/if.h>
++#include <unistd.h>
+ 
+ namespace android {
+ namespace net {
+@@ -248,6 +253,16 @@
+ }
+ 
+ Status TrafficController::start() {
++    if (ctc_legacy::useQtaguid()) {
++        if (access("/proc/net/xt_qtaguid/ctrl", W_OK) != 0) {
++            return statusFromErrno(errno, "Cannot access required kernel UID accounting controls");
++        }
++        if (access("/dev/xt_qtaguid", R_OK) != 0) {
++            return statusFromErrno(errno, "Cannot access required kernel socket tracking device");
++        }
++        ALOGI("Using kernel INET group checks, xt_qtaguid and iptables owner policies");
++        return netdutils::status::ok;
++    }
+     /* When netd restarts from a crash without total system reboot, the program
+      * is still attached to the cgroup, detach it so the program can be freed
+      * and we can load and attach new program into the target cgroup.
+@@ -311,6 +326,7 @@
+         return -EPERM;
+     }
+ 
++    if (ctc_legacy::useQtaguid()) return legacy_tagSocket(sockFd, tag, uid);
+     uint64_t sock_cookie = getSocketCookie(sockFd);
+     if (sock_cookie == NONEXISTENT_COOKIE) return -errno;
+     UidTagValue newKey = {.uid = (uint32_t)uid, .tag = tag};
+@@ -374,6 +390,7 @@
+ 
+ int TrafficController::untagSocket(int sockFd) {
+     std::lock_guard guard(mMutex);
++    if (ctc_legacy::useQtaguid()) return legacy_untagSocket(sockFd);
+     uint64_t sock_cookie = getSocketCookie(sockFd);
+ 
+     if (sock_cookie == NONEXISTENT_COOKIE) return -errno;
+@@ -391,6 +408,7 @@
+     std::lock_guard guard(mMutex);
+     if (!hasUpdateDeviceStatsPermission(callingUid)) return -EPERM;
+ 
++    if (ctc_legacy::useQtaguid()) return legacy_setCounterSet(counterSetNum, uid);
+     // The default counter set for all uid is 0, so deleting the current counterset for that uid
+     // will automatically set it to 0.
+     if (counterSetNum == 0) {
+@@ -419,6 +437,7 @@
+     std::lock_guard guard(mMutex);
+     if (!hasUpdateDeviceStatsPermission(callingUid)) return -EPERM;
+ 
++    if (ctc_legacy::useQtaguid()) return legacy_deleteTagData(tag, uid);
+     // First we go through the cookieTagMap to delete the target uid tag combination. Or delete all
+     // the tags related to the uid if the tag is 0.
+     const auto deleteMatchedCookieEntries = [uid, tag](const uint64_t& key,
+@@ -485,6 +504,8 @@
+         return -1;
+     }
+ 
++    // xt_qtaguid tracks interfaces in the kernel using the netdevice notifier.
++    if (ctc_legacy::useQtaguid()) return 0;
+     strlcpy(iface.name, name, sizeof(IfaceValue));
+     Status res = mIfaceIndexNameMap.writeValue(ifaceIndex, iface, BPF_ANY);
+     if (!isOk(res)) {
+@@ -553,6 +574,9 @@
+ Status TrafficController::updateUidOwnerMap(const std::vector<uint32_t>& appUids,
+                                             UidOwnerMatchType matchType,
+                                             BandwidthController::IptOp op) {
++    if (ctc_legacy::useQtaguid()) {
++        return statusFromErrno(EOPNOTSUPP, "This kernel uses the netfilter backend");
++    }
+     std::lock_guard guard(mMutex);
+     for (uint32_t uid : appUids) {
+         if (op == BandwidthController::IptOpDelete) {
+@@ -569,6 +593,7 @@
+ 
+ int TrafficController::changeUidOwnerRule(ChildChain chain, uid_t uid, FirewallRule rule,
+                                           FirewallType type) {
++    if (ctc_legacy::useQtaguid()) return -EOPNOTSUPP;
+     Status res;
+     switch (chain) {
+         case DOZABLE:
+@@ -619,6 +644,18 @@
+     return netdutils::status::ok;
+ }
+ 
++Status TrafficController::setCtcIngress(std::map<uint32_t, std::string> desired) {
++    bool rollbackFailed = false;
++    int rc = ctc_legacy::applyPolicy(
++            ctc_legacy::ingress(mCtcIngress), ctc_legacy::ingress(desired),
++            [](const std::string& batch) { return execIptablesRestore(V4V6, batch); },
++            &rollbackFailed);
++    if (rollbackFailed) ALOGE("Unable to restore previous UID ingress policy");
++    if (rc != 0) return statusFromErrno(EREMOTEIO, "Cannot apply UID ingress policy");
++    mCtcIngress.swap(desired);
++    return netdutils::status::ok;
++}
++
+ Status TrafficController::addUidInterfaceRules(const int iif,
+                                                const std::vector<int32_t>& uidsToAdd) {
+     if (!iif) {
+@@ -626,6 +663,18 @@
+     }
+     std::lock_guard guard(mMutex);
+ 
++    if (ctc_legacy::useQtaguid()) {
++        char name[IF_NAMESIZE] = {};
++        if (!if_indextoname(iif, name) || !ctc_legacy::safeInterface(name)) {
++            return statusFromErrno(ENODEV, "Invalid UID ingress interface");
++        }
++        auto desired = mCtcIngress;
++        for (auto uid : uidsToAdd) {
++            if (uid < 0) return statusFromErrno(EINVAL, "Invalid UID");
++            desired[uid] = name;
++        }
++        return setCtcIngress(std::move(desired));
++    }
+     for (auto uid : uidsToAdd) {
+         netdutils::Status result = addRule(uid, IIF_MATCH, iif);
+         if (!isOk(result)) {
+@@ -638,6 +687,14 @@
+ Status TrafficController::removeUidInterfaceRules(const std::vector<int32_t>& uidsToDelete) {
+     std::lock_guard guard(mMutex);
+ 
++    if (ctc_legacy::useQtaguid()) {
++        auto desired = mCtcIngress;
++        for (auto uid : uidsToDelete) {
++            if (uid < 0) return statusFromErrno(EINVAL, "Invalid UID");
++            desired.erase(uid);
++        }
++        return setCtcIngress(std::move(desired));
++    }
+     for (auto uid : uidsToDelete) {
+         netdutils::Status result = removeRule(uid, IIF_MATCH);
+         if (!isOk(result)) {
+@@ -649,6 +706,7 @@
+ 
+ int TrafficController::replaceUidOwnerMap(const std::string& name, bool isAllowlist __unused,
+                                           const std::vector<int32_t>& uids) {
++    if (ctc_legacy::useQtaguid()) return -EOPNOTSUPP;
+     // FirewallRule rule = isAllowlist ? ALLOW : DENY;
+     // FirewallType type = isAllowlist ? ALLOWLIST : DENYLIST;
+     Status res;
+@@ -672,6 +730,7 @@
+ }
+ 
+ int TrafficController::toggleUidOwnerMap(ChildChain chain, bool enable) {
++    if (ctc_legacy::useQtaguid()) return -EOPNOTSUPP;
+     std::lock_guard guard(mMutex);
+     uint32_t key = UID_RULES_CONFIGURATION_KEY;
+     auto oldConfiguration = mConfigurationMap.readValue(key);
+@@ -709,6 +768,9 @@
+ }
+ 
+ Status TrafficController::swapActiveStatsMap() {
++    if (ctc_legacy::useQtaguid()) {
++        return statusFromErrno(EOPNOTSUPP, "This kernel uses the netfilter backend");
++    }
+     std::lock_guard guard(mMutex);
+ 
+     uint32_t key = CURRENT_STATS_MAP_CONFIGURATION_KEY;
+@@ -753,6 +815,7 @@
+             // Clean up all permission information for the related uid if all the
+             // packages related to it are uninstalled.
+             mPrivilegedUser.erase(uid);
++            if (ctc_legacy::useQtaguid()) continue;
+             Status ret = mUidPermissionMap.deleteValue(uid);
+             if (!isOk(ret) && ret.code() != ENOENT) {
+                 ALOGE("Failed to clean up the permission for %u: %s", uid, strerror(ret.code()));
+@@ -772,6 +835,9 @@
+ 
+         // The map stores all the permissions that the UID has, except if the only permission
+         // the UID has is the INTERNET permission, then the UID should not appear in the map.
++        // On this kernel android.permission.INTERNET is enforced by the INET group,
++        // not by a BPF map. Keep the privileged UID set above in both cases.
++        if (ctc_legacy::useQtaguid()) continue;
+         if (permission != INetd::PERMISSION_INTERNET) {
+             Status ret = mUidPermissionMap.writeValue(uid, permission, BPF_ANY);
+             if (!isOk(ret)) {
+@@ -824,6 +890,11 @@
+     ScopedIndent indentTop(dw);
+     dw.println("TrafficController");
+ 
++    if (ctc_legacy::useQtaguid()) {
++        dw.println("SM-G5309W: xt_qtaguid, iptables, INET group, UID interfaces: %zu",
++                   mCtcIngress.size());
++        return;
++    }
+     ScopedIndent indentPreBpfModule(dw);
+ 
+     dw.blankline();
+--- a/system/netd/server/TrafficController.h
++++ b/system/netd/server/TrafficController.h
+@@ -18,6 +18,7 @@
+ #define NETD_SERVER_TRAFFIC_CONTROLLER_H
+ 
+ #include <linux/bpf.h>
++#include <map>
+ 
+ #include "BandwidthController.h"
+ #include "FirewallController.h"
+@@ -236,6 +237,8 @@
+     // Keep track of uids that have permission UPDATE_DEVICE_STATS so we don't
+     // need to call back to system server for permission check.
+     std::set<uid_t> mPrivilegedUser GUARDED_BY(mMutex);
++    std::map<uint32_t, std::string> mCtcIngress GUARDED_BY(mMutex);
++    netdutils::Status setCtcIngress(std::map<uint32_t, std::string> desired) REQUIRES(mMutex);
+ 
+     UidOwnerMatchType jumpOpToMatch(BandwidthController::IptJumpOp jumpHandling);
+ 
+--- a/system/netd/server/main.cpp
++++ b/system/netd/server/main.cpp
+@@ -35,6 +35,7 @@
+ #include <binder/IPCThreadState.h>
+ #include <binder/IServiceManager.h>
+ #include <libbpf_android.h>
++#include "bpf/CtcTraffic.h"
+ #include <netdutils/Stopwatch.h>
+ 
+ #include "Controllers.h"
+@@ -124,7 +125,7 @@
+     }
+ 
+     // Make sure BPF programs are loaded before doing anything
+-    android::bpf::waitForProgsLoaded();
++    if (!ctc_legacy::useQtaguid()) android::bpf::waitForProgsLoaded();
+     gLog.info("BPF programs are loaded");
+ 
+     NetlinkManager *nm = NetlinkManager::Instance();
+--- a/system/sepolicy/prebuilts/api/32.0/private/su.te
++++ b/system/sepolicy/prebuilts/api/32.0/private/su.te
+@@ -19,8 +19,7 @@
+   # Put the perfetto command into its domain so it is the same on user, userdebug and eng.
+   domain_auto_trans(su, perfetto_exec, perfetto)
+ 
+-  # su is also permissive to permit setenforce.
+-  permissive su;
++  # The CTC 12L lab keeps this domain enforcing in userdebug as well.
+ 
+   app_domain(su)
+ 
+--- a/system/sepolicy/private/su.te
++++ b/system/sepolicy/private/su.te
+@@ -19,8 +19,7 @@
+   # Put the perfetto command into its domain so it is the same on user, userdebug and eng.
+   domain_auto_trans(su, perfetto_exec, perfetto)
+ 
+-  # su is also permissive to permit setenforce.
+-  permissive su;
++  # The CTC 12L lab keeps this domain enforcing in userdebug as well.
+ 
+   app_domain(su)
+ 
+--- a/vendor/lineage/config/Android.mk
++++ b/vendor/lineage/config/Android.mk
+@@ -26,8 +26,15 @@
+ _build-manifest_intermediates := $(call intermediates-dir-for,$(LOCAL_MODULE_CLASS),$(LOCAL_MODULE))
+ _build-manifest_xml := $(_build-manifest_intermediates)/$(LOCAL_MODULE)$(LOCAL_MODULE_SUFFIX)
+ 
++ifeq ($(TARGET_DEVICE),fortunaltectc)
++# The CTC branch uses a pinned source export instead of a repo client checkout.
++$(_build-manifest_xml): device/samsung/fortunaltectc/manifests/public-source-pins.xml
++	mkdir -p $(dir $@)
++	grep -Ev "proprietary_$(MANIFEST_EXCLUDES)" $< > $@
++else
+ $(_build-manifest_xml):
+ 	mkdir -p $(dir $@)
+ 	python3 .repo/repo/repo manifest -o - -r | grep -Ev "proprietary_$(MANIFEST_EXCLUDES)" > $@
++endif
+ 
+ include $(BUILD_SYSTEM)/base_rules.mk
+--- a/vendor/lineage/config/common.mk
++++ b/vendor/lineage/config/common.mk
+@@ -114,10 +114,12 @@
+     LineageParts \
+     LineageSettingsProvider \
+     LineageSetupWizard \
+-    Updater
+-
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32 lineage_ctcvirt64,$(TARGET_PRODUCT)),,Updater)
++
++ifeq ($(filter lineage_fortunaltectc lineage_ctcvirt32 lineage_ctcvirt64,$(TARGET_PRODUCT)),)
+ PRODUCT_COPY_FILES += \
+     vendor/lineage/prebuilt/common/etc/init/init.lineage-updater.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/init.lineage-updater.rc
++endif
+ 
+ # Config
+ PRODUCT_PACKAGES += \
+--- a/vendor/lineage/config/common_mobile.mk
++++ b/vendor/lineage/config/common_mobile.mk
+@@ -14,7 +14,7 @@
+ 
+ # Apps
+ PRODUCT_PACKAGES += \
+-    Backgrounds \
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32 lineage_ctcvirt64,$(TARGET_PRODUCT)),,Backgrounds) \
+     Eleven \
+     Etar \
+     ExactCalculator \
+--- a/vendor/samsung/msm8916-common/msm8916-common-vendor.mk
++++ b/vendor/samsung/msm8916-common/msm8916-common-vendor.mk
+@@ -17,7 +17,7 @@
+     vendor/samsung/msm8916-common/proprietary/vendor/bin/irsc_util:$(TARGET_COPY_OUT_VENDOR)/bin/irsc_util \
+     vendor/samsung/msm8916-common/proprietary/vendor/bin/loc_launcher:$(TARGET_COPY_OUT_VENDOR)/bin/loc_launcher \
+     vendor/samsung/msm8916-common/proprietary/vendor/bin/mm-qcamera-daemon:$(TARGET_COPY_OUT_VENDOR)/bin/mm-qcamera-daemon \
+-    vendor/samsung/msm8916-common/proprietary/vendor/bin/netmgrd:$(TARGET_COPY_OUT_VENDOR)/bin/netmgrd \
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32,$(TARGET_PRODUCT)),,vendor/samsung/msm8916-common/proprietary/vendor/bin/netmgrd:$(TARGET_COPY_OUT_VENDOR)/bin/netmgrd) \
+     vendor/samsung/msm8916-common/proprietary/vendor/bin/port-bridge:$(TARGET_COPY_OUT_VENDOR)/bin/port-bridge \
+     vendor/samsung/msm8916-common/proprietary/vendor/bin/ptt_socket_app:$(TARGET_COPY_OUT_VENDOR)/bin/ptt_socket_app \
+     vendor/samsung/msm8916-common/proprietary/vendor/bin/qcom-system-daemon:$(TARGET_COPY_OUT_VENDOR)/bin/qcom-system-daemon \
+@@ -29,7 +29,7 @@
+     vendor/samsung/msm8916-common/proprietary/vendor/bin/subsystem_ramdump:$(TARGET_COPY_OUT_VENDOR)/bin/subsystem_ramdump \
+     vendor/samsung/msm8916-common/proprietary/vendor/bin/time_daemon:$(TARGET_COPY_OUT_VENDOR)/bin/time_daemon \
+     vendor/samsung/msm8916-common/proprietary/vendor/bin/wdsdaemon:$(TARGET_COPY_OUT_VENDOR)/bin/wdsdaemon \
+-    vendor/samsung/msm8916-common/proprietary/vendor/bin/wlandutservice:$(TARGET_COPY_OUT_VENDOR)/bin/wlandutservice \
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32,$(TARGET_PRODUCT)),,vendor/samsung/msm8916-common/proprietary/vendor/bin/wlandutservice:$(TARGET_COPY_OUT_VENDOR)/bin/wlandutservice) \
+     vendor/samsung/msm8916-common/proprietary/cameradata/datapattern_420sp.yuv:$(TARGET_COPY_OUT_SYSTEM)/cameradata/datapattern_420sp.yuv \
+     vendor/samsung/msm8916-common/proprietary/cameradata/datapattern_front_420sp.yuv:$(TARGET_COPY_OUT_SYSTEM)/cameradata/datapattern_front_420sp.yuv \
+     vendor/samsung/msm8916-common/proprietary/vendor/firmware/a300_pfp.fw:$(TARGET_COPY_OUT_VENDOR)/firmware/a300_pfp.fw \
+@@ -97,7 +97,7 @@
+     vendor/samsung/msm8916-common/proprietary/vendor/lib/egl/libRBGLESv2_adreno.so:$(TARGET_COPY_OUT_VENDOR)/lib/egl/libRBGLESv2_adreno.so \
+     vendor/samsung/msm8916-common/proprietary/vendor/lib/egl/libq3dtools_adreno.so:$(TARGET_COPY_OUT_VENDOR)/lib/egl/libq3dtools_adreno.so \
+     vendor/samsung/msm8916-common/proprietary/vendor/lib/hw/flp.default.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/flp.default.so \
+-    vendor/samsung/msm8916-common/proprietary/vendor/lib/hw/vendor.qti.hardware.fm@1.0-impl.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/vendor.qti.hardware.fm@1.0-impl.so \
++    $(if $(filter lineage_fortunaltectc lineage_ctcvirt32,$(TARGET_PRODUCT)),,vendor/samsung/msm8916-common/proprietary/vendor/lib/hw/vendor.qti.hardware.fm@1.0-impl.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/vendor.qti.hardware.fm@1.0-impl.so) \
+     vendor/samsung/msm8916-common/proprietary/vendor/lib/libC2D2.so:$(TARGET_COPY_OUT_VENDOR)/lib/libC2D2.so \
+     vendor/samsung/msm8916-common/proprietary/vendor/lib/libCB.so:$(TARGET_COPY_OUT_VENDOR)/lib/libCB.so \
+     vendor/samsung/msm8916-common/proprietary/vendor/lib/libExtendedExtractor.so:$(TARGET_COPY_OUT_VENDOR)/lib/libExtendedExtractor.so \

@@ -1,0 +1,10 @@
+--- a/packages/apps/Trebuchet/go/quickstep/src/com/android/quickstep/TaskOverlayFactoryGo.java
++++ b/packages/apps/Trebuchet/go/quickstep/src/com/android/quickstep/TaskOverlayFactoryGo.java
+@@ -254,4 +254,7 @@
+             String assistantPackage =
+                     Settings.Secure.getString(contentResolver, Settings.Secure.ASSISTANT);
++            if (assistantPackage == null) {
++                assistantPackage = "";
++            }
+             mNIUPackageName = assistantPackage.split("/", 2)[0];
+         }

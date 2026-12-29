@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ctclab.interfacecheck" android:versionCode="1" android:versionName="1.0">
+ <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="32"/>
+ <application android:label="接口自检" android:allowBackup="false" android:hasCode="true" android:usesCleartextTraffic="false"/>
+ <instrumentation android:name="org.ctclab.interfacecheck.Probe" android:targetPackage="org.ctclab.interfacecheck" android:label="本地接口自检"/>
+</manifest>

@@ -1,0 +1,5 @@
+# This board shipped with KitKat (product_launched_with_k.mk).
+# The platform filters this key from /system/build.prop.
+ro.product.first_api_level=19
+# 3.10.28 uses the kernel LMK. Do not request absent per-process memory groups.
+ro.config.per_app_memcg=false

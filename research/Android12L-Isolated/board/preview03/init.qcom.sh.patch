@@ -1,0 +1,13 @@
+--- a/system/vendor/bin/init.qcom.sh
++++ b/system/vendor/bin/init.qcom.sh
+@@ -260,8 +260,8 @@
+ case "$emmc_boot"
+     in "true")
+         if [ "$bootmode" != "charger" ]; then # start rmt_storage and rfs_access
+-            start vendor.rmt_storage
+-            start rfs_access
++            : # remote storage disabled for the trial
++            : # remote storage disabled for the trial
+         fi
+     ;;
+ esac

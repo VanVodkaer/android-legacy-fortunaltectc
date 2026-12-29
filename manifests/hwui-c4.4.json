@@ -1,0 +1,36 @@
+{
+  "abi": {
+    "added_imports": [
+      "getprogname@LIBC"
+    ],
+    "exports": 120,
+    "shared_libraries": 33
+  },
+  "channel": "12L-C4.4",
+  "compiler_output": "abc80abff33f150ff897c71b5a1c952abaa8d50a7fb9a0af9276b1008198afa9",
+  "edits": [
+    {
+      "context": "u:object_r:system_lib_file:s0",
+      "file": "/system/lib/libhwui.so",
+      "gid": "0",
+      "mode": "100644",
+      "new": "5f1be984255b26a094931fc797c2ae508a310f643603f43ef4fd76baaf4200cb",
+      "old": "47c6d10c4418d8d341e9da169bb65d32a0f252d7e04ee6a057d5e0d106bf534b",
+      "size": 6076500,
+      "uid": "0"
+    },
+    {
+      "context": "u:object_r:system_file:s0",
+      "file": "/system/build.prop",
+      "gid": "0",
+      "mode": "100600",
+      "new": "02c96cc6266687a810ad251006289f5a3df840e48bec7197324be807e4b623e2",
+      "old": "4bdd95e5af80e5c2987e108f109d976ef21824883e2489c7876abd1ebe874a04",
+      "size": 13347,
+      "uid": "0"
+    }
+  ],
+  "parent": "ce2124fa6615512506538f31e9bb8121ced950290e0bb024abd295c0cc25eb96",
+  "size_bytes": 1468006400,
+  "system": "255f6e511806fafe634fec4faba05ae4da74288b4af723fa9ff5ed239da6c18b"
+}

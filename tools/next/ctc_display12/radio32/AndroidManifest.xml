@@ -1,0 +1,8 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ctclab.discovery" android:versionCode="2" android:versionName="2.0">
+ <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="32"/>
+ <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+ <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+ <application android:label="蓝牙扫描自检" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+  <activity android:name=".Radio" android:screenOrientation="portrait" android:exported="true" android:excludeFromRecents="true"/>
+ </application>
+</manifest>

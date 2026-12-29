@@ -1,0 +1,16 @@
+--- a/system/core/init/service_utils.cpp
++++ b/system/core/init/service_utils.cpp
+@@ -163,6 +163,13 @@
+ 
+     std::string val = std::to_string(fd);
+     setenv(published_name.c_str(), val.c_str(), 1);
++    // G5309W Rev11: the bundled thermal-engine looks up literal socket names.
++    // Only alias these three inherited descriptors. Keep all standard keys.
++    if (name_ == ANDROID_SOCKET_ENV_PREFIX "thermal-send-client" ||
++        name_ == ANDROID_SOCKET_ENV_PREFIX "thermal-recv-client" ||
++        name_ == ANDROID_SOCKET_ENV_PREFIX "thermal-recv-passive-client") {
++        setenv(name_.c_str(), val.c_str(), 1);
++    }
+ }
+ 
+ Result<Descriptor> SocketDescriptor::Create(const std::string& global_context) const {

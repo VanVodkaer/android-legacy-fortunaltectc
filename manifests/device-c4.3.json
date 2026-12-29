@@ -1,0 +1,88 @@
+{
+  "arch": "armv7l",
+  "at": "2026-12-28T14:07:15+08:00",
+  "binder": 39,
+  "boot_preserved": true,
+  "boot_seconds": {
+    "ordinary": 109.3,
+    "update": 93.6
+  },
+  "ca": {
+    "added": 54,
+    "expired_in_previous": 11,
+    "kept": 66,
+    "new": "496ba1023db00ad74f3c1f0b101ac80c1e7d3f71ada385fd16a5101c380ac2fa",
+    "old": "18d758d2a9b937e1a7b1589067a2b5b24adc113f6f2b73ee9962977c5515faa4",
+    "removed": 55,
+    "tree": "551f5b8594cfa8c34a514f62384cc66c19f02c6f"
+  },
+  "hardware": 21,
+  "kept_app_data": true,
+  "kernel": "3.10.28-g5309w-r",
+  "launcher": {
+    "hidden": true,
+    "ime_active": true,
+    "settings_opened": true,
+    "through_android_settings": true
+  },
+  "magisk": "31.1",
+  "model": "SM-G5309W",
+  "package_sha256": "d6f2ef7d66d89a110ea996251c550b7e1de769ed5a1491161b041da25e0d3815",
+  "partition_readback": true,
+  "pinyin_ok": true,
+  "recovery_unchanged": true,
+  "regional_settings": {
+    "captive_portal_fallback_url": "http://connectivitycheck.platform.hicloud.com/generate_204",
+    "captive_portal_http_url": "http://connect.rom.miui.com/generate_204",
+    "captive_portal_https_url": "https://connect.rom.miui.com/generate_204",
+    "captive_portal_other_fallback_urls": "https://connectivitycheck.platform.hicloud.com/generate_204",
+    "ntp_server": "ntp.aliyun.com"
+  },
+  "rev": 11,
+  "runtime_readback": {
+    "boot": {
+      "image": {
+        "sha256": "b8a6c993d0b52aa111c28e3d9046e170a8885d3e28900cc0e1f092b893c4aa64",
+        "size": 6903824
+      },
+      "partition_size": 13631488,
+      "unchanged_since_update": true
+    },
+    "completed": "2026-12-28T16:06:28+08:00",
+    "recovery": {
+      "image": {
+        "sha256": "5dae41ee7ecd3838fab280219dc22c2832a924552285de26bb081a6f8d920779",
+        "size": 12806160
+      },
+      "partition_size": 15728640,
+      "unchanged_since_update": true
+    },
+    "system": {
+      "image": {
+        "sha256": "ce2124fa6615512506538f31e9bb8121ced950290e0bb024abd295c0cc25eb96",
+        "size": 1468006400
+      },
+      "partition_size": 1468006400,
+      "read_only_mount": true
+    }
+  },
+  "scope": "One Rev11 handset. See docs/testing.md for limits.",
+  "sdk": 32,
+  "selinux": "Enforcing",
+  "system_sha256": "ce2124fa6615512506538f31e9bb8121ced950290e0bb024abd295c0cc25eb96",
+  "tests": {
+    "app_runs": 4,
+    "desktop_pinyin": "nihao",
+    "offline_replay": "identical C4.3 from C4.2",
+    "ordinary_wifi_reconnect": 1,
+    "system_boot_sessions": 2,
+    "test_apps_removed": true,
+    "webview_runs": 3
+  },
+  "upgrade_from": "C4.2",
+  "upgrade_method": "TWRP FB1 / system delta",
+  "wifi_initial_scan_missed_once": true,
+  "wifi_reconnect_seconds": 12.6,
+  "write_bytes": 1507328,
+  "zram_bytes": 536870912
+}

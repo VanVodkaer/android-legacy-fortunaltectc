@@ -1,0 +1,255 @@
+--- /dev/null
++++ b/drivers/staging/android/ctc_async_state.h
+@@ -0,0 +1,31 @@
++/* SPDX-License-Identifier: GPL-2.0-only
++ * Per-pool one-way notification rules, corresponding to upstream binder_alloc.c.
++ * Call with the allocator mutex held. No global state, waits or new allocations.
++ */
++#ifndef CTC_BINDER_ASYNC_STATE_H
++#define CTC_BINDER_ASYNC_STATE_H
++struct ctc_async_state {
++	bool reported;
++};
++
++static inline bool ctc_async_needs_count(struct ctc_async_state *state,
++					size_t capacity, size_t available)
++{
++	if (available >= capacity / 10) {
++		state->reported = false;
++		return false;
++	}
++	return !state->reported;
++}
++
++static inline bool ctc_async_report(struct ctc_async_state *state,
++				    size_t capacity, size_t count, size_t bytes)
++{
++	if (!state->reported && (count > 50 || bytes > capacity / 4)) {
++		state->reported = true;
++		return true;
++	}
++	return false;
++}
++#endif
++
+--- a/drivers/staging/android/uapi/binder.h
++++ b/drivers/staging/android/uapi/binder.h
+@@ -261,6 +261,7 @@
+ #define	BINDER_THREAD_EXIT		_IOW('b', 8, __s32)
+ #define BINDER_VERSION			_IOWR('b', 9, struct binder_version)
+ #define BINDER_SET_CONTEXT_MGR_EXT	_IOW('b', 13, struct flat_binder_object)
++#define BINDER_ENABLE_ONEWAY_SPAM_DETECTION _IOW('b', 16, __u32)
+ #define BINDER_GET_NODE_DEBUG_INFO	_IOWR('b', 11, struct binder_node_debug_info)
+ 
+ /*
+@@ -440,6 +441,8 @@
+ 	 * The the last transaction (either a bcTRANSACTION or
+ 	 * a bcATTEMPT_ACQUIRE) failed (e.g. out of memory).  No parameters.
+ 	 */
++	/* Async transaction completed. Requested one-way pressure notice. */
++	BR_ONEWAY_SPAM_SUSPECT = _IO('r', 19),
+ };
+ 
+ enum binder_driver_command_protocol {
+--- a/drivers/staging/android/binder_alloc.h
++++ b/drivers/staging/android/binder_alloc.h
+@@ -21,6 +21,8 @@
+ #include <linux/rtmutex.h>
+ #include <linux/vmalloc.h>
+ #include <linux/slab.h>
++
++#include "ctc_async_state.h"
+ 
+ struct binder_transaction;
+ 
+@@ -50,6 +52,9 @@
+ 	unsigned async_transaction:1;
+ 	unsigned free_in_progress:1;
+ 	unsigned debug_id:28;
++	/* Kernel-only owner and status, one additional word on ARMv7. */
++	unsigned sender_tgid:31;
++	unsigned oneway_spam_suspect:1;
+ 
+ 	struct binder_transaction *transaction;
+ 
+@@ -100,6 +105,7 @@
+ 	size_t buffer_size;
+ 	uint32_t buffer_free;
+ 	int pid;
++	struct ctc_async_state async_state;
+ };
+ 
+ #ifdef CONFIG_ANDROID_BINDER_IPC_SELFTEST
+--- a/drivers/staging/android/binder_alloc.c
++++ b/drivers/staging/android/binder_alloc.c
+@@ -285,6 +285,34 @@
+ 	return vma ? -ENOMEM : -ESRCH;
+ }
+ 
++/* This follows the Linux Binder per-pool pressure check. No tree walk
++ * while there is free async space or the current interval was reported.
++ * All size and owner bookkeeping is protected by alloc->mutex.
++ */
++static bool ctc_async_detect_locked(struct binder_alloc *alloc, unsigned int tgid)
++{
++	struct rb_node *p;
++	size_t count = 0, used = 0;
++
++	if (!ctc_async_needs_count(&alloc->async_state, alloc->buffer_size,
++				    alloc->free_async_space))
++		return false;
++
++	for (p = rb_first(&alloc->allocated_buffers); p; p = rb_next(p)) {
++		struct binder_buffer *item = rb_entry(p, struct binder_buffer,
++						      rb_node);
++
++		if (!item->async_transaction || item->sender_tgid != tgid)
++			continue;
++		count++;
++		used += binder_alloc_buffer_size(alloc, item);
++		if (ctc_async_report(&alloc->async_state, alloc->buffer_size,
++				     count, used))
++			return true;
++	}
++	return false;
++}
++
+ struct binder_buffer *binder_alloc_new_buf_locked(struct binder_alloc *alloc,
+ 						  size_t data_size,
+ 						  size_t offsets_size,
+@@ -427,9 +455,16 @@
+ 	buffer->data_size = data_size;
+ 	buffer->offsets_size = offsets_size;
+ 	buffer->async_transaction = is_async;
++#ifdef CONFIG_ARM
++	BUILD_BUG_ON(sizeof(struct binder_buffer) != 52);
++#endif
++	buffer->sender_tgid = is_async ? current->tgid : 0;
++	buffer->oneway_spam_suspect = 0;
+ 	buffer->extra_buffers_size = extra_buffers_size;
+ 	if (is_async) {
+ 		alloc->free_async_space -= size + sizeof(struct binder_buffer);
++		buffer->oneway_spam_suspect =
++			ctc_async_detect_locked(alloc, buffer->sender_tgid);
+ 		binder_alloc_debug(BINDER_DEBUG_BUFFER_ALLOC_ASYNC,
+ 			     "%d: binder_alloc_buf size %zd async free %zd\n",
+ 			      alloc->pid, size, alloc->free_async_space);
+@@ -827,6 +862,7 @@
+ {
+ 	alloc->tsk = current->group_leader;
+ 	alloc->pid = current->group_leader->pid;
++	alloc->async_state.reported = false;
+ 	mutex_init(&alloc->mutex);
+ 	INIT_LIST_HEAD(&alloc->buffers);
+ }
+--- a/drivers/staging/android/binder.c
++++ b/drivers/staging/android/binder.c
+@@ -201,7 +201,7 @@
+ };
+ 
+ struct binder_stats {
+-	atomic_t br[_IOC_NR(BR_FAILED_REPLY) + 1];
++	atomic_t br[_IOC_NR(BR_ONEWAY_SPAM_SUSPECT) + 1];
+ 	atomic_t bc[_IOC_NR(BC_REPLY_SG) + 1];
+ 	atomic_t obj_created[BINDER_STAT_COUNT];
+ 	atomic_t obj_deleted[BINDER_STAT_COUNT];
+@@ -291,6 +291,7 @@
+ 	enum {
+ 		BINDER_WORK_TRANSACTION = 1,
+ 		BINDER_WORK_TRANSACTION_COMPLETE,
++		BINDER_WORK_TRANSACTION_ONEWAY_SPAM_SUSPECT,
+ 		BINDER_WORK_RETURN_ERROR,
+ 		BINDER_WORK_NODE,
+ 		BINDER_WORK_DEAD_BINDER,
+@@ -559,6 +560,7 @@
+ 	struct hlist_node deferred_work_node;
+ 	int deferred_work;
+ 	bool is_dead;
++	bool oneway_spam_detection_enabled; /* inner_lock */
+ 
+ 	struct list_head todo;
+ 	wait_queue_head_t wait;
+@@ -3251,7 +3253,9 @@
+ 			goto err_bad_object_type;
+ 		}
+ 	}
+-	tcomplete->type = BINDER_WORK_TRANSACTION_COMPLETE;
++	tcomplete->type = t->buffer->oneway_spam_suspect ?
++		BINDER_WORK_TRANSACTION_ONEWAY_SPAM_SUSPECT :
++		BINDER_WORK_TRANSACTION_COMPLETE;
+ 	binder_enqueue_work(proc, tcomplete, &thread->todo);
+ 	t->work.type = BINDER_WORK_TRANSACTION;
+ 
+@@ -4007,17 +4011,21 @@
+ 
+ 			binder_stat_br(proc, thread, cmd);
+ 		} break;
++		case BINDER_WORK_TRANSACTION_ONEWAY_SPAM_SUSPECT:
+ 		case BINDER_WORK_TRANSACTION_COMPLETE: {
++			cmd = proc->oneway_spam_detection_enabled &&
++			      w->type == BINDER_WORK_TRANSACTION_ONEWAY_SPAM_SUSPECT ?
++			      BR_ONEWAY_SPAM_SUSPECT : BR_TRANSACTION_COMPLETE;
+ 			binder_inner_proc_unlock(proc);
+-			cmd = BR_TRANSACTION_COMPLETE;
+ 			if (put_user(cmd, (uint32_t __user *)ptr))
+ 				return -EFAULT;
+ 			ptr += sizeof(uint32_t);
+ 
+ 			binder_stat_br(proc, thread, cmd);
+ 			binder_debug(BINDER_DEBUG_TRANSACTION_COMPLETE,
+-				     "%d:%d BR_TRANSACTION_COMPLETE\n",
+-				     proc->pid, thread->pid);
++				     "%d:%d %s\n", proc->pid, thread->pid,
++				     cmd == BR_TRANSACTION_COMPLETE ?
++				     "BR_TRANSACTION_COMPLETE" : "BR_ONEWAY_SPAM_SUSPECT");
+ 			kfree(w);
+ 			binder_stats_deleted(BINDER_STAT_TRANSACTION_COMPLETE);
+ 		} break;
+@@ -4298,6 +4306,7 @@
+ 				"undelivered TRANSACTION_ERROR: %u\n",
+ 				e->cmd);
+ 		} break;
++		case BINDER_WORK_TRANSACTION_ONEWAY_SPAM_SUSPECT:
+ 		case BINDER_WORK_TRANSACTION_COMPLETE: {
+ 			binder_debug(BINDER_DEBUG_DEAD_TRANSACTION,
+ 				"undelivered TRANSACTION_COMPLETE\n");
+@@ -4673,6 +4682,18 @@
+ 		if (ret)
+ 			goto err;
+ 		break;
++	case BINDER_ENABLE_ONEWAY_SPAM_DETECTION: {
++		__u32 enable;
++
++		if (copy_from_user(&enable, ubuf, sizeof(enable))) {
++			ret = -EFAULT;
++			goto err;
++		}
++		binder_inner_proc_lock(proc);
++		proc->oneway_spam_detection_enabled = !!enable;
++		binder_inner_proc_unlock(proc);
++		break;
++	}
+ 	case BINDER_SET_MAX_THREADS: {
+ 		int max_threads;
+ 
+@@ -5198,6 +5219,9 @@
+ 		seq_printf(m, "%stransaction error: %u\n",
+ 			   prefix, e->cmd);
+ 	} break;
++	case BINDER_WORK_TRANSACTION_ONEWAY_SPAM_SUSPECT:
++		seq_printf(m, "%soneway pressure notice\n", prefix);
++		break;
+ 	case BINDER_WORK_TRANSACTION_COMPLETE:
+ 		seq_printf(m, "%stransaction complete\n", prefix);
+ 		break;
+@@ -5385,7 +5409,9 @@
+ 	"BR_FINISHED",
+ 	"BR_DEAD_BINDER",
+ 	"BR_CLEAR_DEATH_NOTIFICATION_DONE",
+-	"BR_FAILED_REPLY"
++	"BR_FAILED_REPLY",
++	"reserved_18",
++	"BR_ONEWAY_SPAM_SUSPECT"
+ };
+ 
+ static const char * const binder_command_strings[] = {

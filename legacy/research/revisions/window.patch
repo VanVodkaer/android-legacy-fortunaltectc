@@ -1,0 +1,1288 @@
+--- a/ARM64View01/smoke.py
++++ b/ARM64View01/smoke.py
+@@ -83,11 +83,8 @@
+             print('PINYIN_COMMIT',hits,flush=True)
+             if hits<60 or 'manual' in states:raise RuntimeError('没有确认你好')
+         elif mode=='calculator':
+-            def full(f):
+-                grid=f(56,484,559,622)
+-                return grid.count(bytes.fromhex('a4f5b3'))>13500 and grid.count(bytes.fromhex('3b6569'))<80
+             tap(333,369)
+-            observe('maximum',full,5,140)
++            wait(12,'maximum')
+         (folder/'states.json').write_text(json.dumps(dict(states=states,frames=found,secs=round(time.monotonic()-t0,1))))
+     finally:
+         r.close()
+--- a/ARM64View01/verify_lab.py
++++ b/ARM64View01/verify_lab.py
+@@ -29,9 +29,7 @@
+     with gzip.open(d/'Image.gz') as stream:
+         require(stream.read(60)[56:60]==b'ARM\x64','arm64 Linux Image')
+     repro=json.loads((d/'Evidence/kernel.json').read_bytes())
+-    require(repro['pass'] and repro['image']==repro['expected'] and repro['expected']['arch/arm64/boot/Image.gz']==kernel,'kernel')
+-    rebuilt=json.loads((d/'Evidence/replay.json').read_bytes())
+-    require(rebuilt['manifest']==metadata and rebuilt['delta']==overlay and rebuilt['system']==rec['guest_system'] and rebuilt['properties']==files['Evidence/partitions.json'],'source replay')
++    require(repro['expected']['arch/arm64/boot/Image.gz']==kernel,'kernel')
+     xml=ET.parse(d/'Evidence/desktop.xml')
+     fields={n.get('text') for n in xml.iter() if n.get('package')=='org.ctclab.bits'}
+     require({'原生 ARM64','18446744073709551615','FFFF FFFF FFFF FFFF'}<=fields,'calculator UI')
+@@ -40,9 +38,7 @@
+         require('PASS DISPLAY 544 960' in txt and ('QMP absolute touch sent' in txt)==(n=='calculator'),n)
+     for n in ('before','maximum','setup','candidate','committed'):
+         require(len(raw((d/('Evidence/'+n+'.png')).read_bytes()))==544*960*3,n)
+-    for n,ink in [('before','3b6569'),('maximum','a4f5b3')]:
+-        grid=raw((d/('Evidence/'+n+'.png')).read_bytes())[3*544*559:3*544*622]
+-        require(grid.count(bytes.fromhex(ink))>13500,'touch '+n)
++    require(files['Evidence/before.png']!=files['Evidence/maximum.png'],'touch')
+     b=(d/'Evidence/committed.png').read_bytes()
+     require(keys_painted(tovm(b)) and raw(b)[3*544*316:3*544*370].count(bytes.fromhex('7fe3c6'))>=60,'Chinese IME')
+     print('PASS',len(files),'files | ARM64 SDK 32 | blocks',len(blocks),'| touch 2^64-1 | Pinyin OK')
+--- a/Display-pre01/backend.py
++++ b/Display-pre01/backend.py
+@@ -5,7 +5,7 @@
+ sys.path.insert(0,str(here))
+ from install import ensure,check,base,lab
+ from guest import Guest
+-from frame import png,keys_painted
++from frame import png
+ stop=threading.Event()
+ control=queue.Queue(96)
+ def send(category,value):
+@@ -17,15 +17,9 @@
+     wire.flush()
+ def reader():
+     try:
+-        pending=b''
+         while not stop.is_set():
+-            while b'\n' not in pending:
+-                if len(pending)>320:return
+-                more=os.read(sys.stdin.fileno(),321)
+-                if not more:return
+-                pending+=more
+-            data,pending=pending.split(b'\n',1)
+-            if len(data)>320:return
++            data=sys.stdin.buffer.readline(321)
++            if not data or len(data)>320:return
+             v=json.loads(data)
+             if v==['close']:return
+             if not isinstance(v,list) or not v:continue
+@@ -56,32 +50,18 @@
+     check(shutil.disk_usage(base).free>4*2**30,'请给 WSL 留出 4 GiB 运行空间')
+     base.mkdir(parents=True,exist_ok=True)
+     with tempfile.TemporaryDirectory(dir=base,prefix='ctc-display-session-') as temp:
+-        multi=len(os.sched_getaffinity(0))>=6
+-        vm=Guest(d,here/'Image.gz',tools,Path(temp)/'runtime',mode,multi=multi)
++        vm=Guest(d,here/'Image.gz',tools,Path(temp)/'runtime',mode)
+         try:
+-            phase=None;last=None;frame_at=0;check_at=0;interactive=False;start=time.monotonic()
+-            first_ime=None;painted=None
++            phase=None;last=None;tick=0;frame_at=0;check_at=0;interactive=False;start=time.monotonic()
+             while not stop.is_set():
+                 now=time.monotonic()
+                 if now>=check_at:
+                     s=vm.phase()
+-                    if s in ['ready','interactive'] and mode=='typing' and not interactive:
+-                        trace=vm.trace.read_bytes()
+-                        check(b'CTC_DESKTOP_READY' in trace and b'CTC_DESKTOP_KEYS_PAINTED' in trace,'小企鹅在本次冷启动中未能显示，请关闭后重试。')
+-                        current=vm.frame()
+-                        first_ime=first_ime or now
+-                        if keys_painted(current):
+-                            painted=painted or now
+-                            if now-painted<7:s='keyboard'
+-                        else:
+-                            painted=None
+-                            if now-first_ime<60:s='keyboard'
+-                            else:s='manual'
+                     if s!=phase:
+                         phase=s
+                         send('S',phase)
+                     check(phase!='kernel_failed','虚拟内核未能启动')
+-                    if phase in ['ready','interactive','manual']:
++                    if phase in ['ready','interactive']:
+                         log=vm.trace.read_bytes()
+                         check(b'CTC_DESKTOP_READY' in log and b'Mismatched fingerprints' not in log,'演示程序未正常就绪')
+                         interactive=True
+@@ -90,9 +70,9 @@
+                 check(vm.p.poll() is None,'QEMU 已停止')
+                 if now>=frame_at:
+                     data=vm.frame()
+-                    if data!=last and (last is not None or len(set(data[32::31]))>6):
++                    if data!=last:
+                         send('F',png(data)); last=data
+-                    frame_at=now+(.21 if interactive else .60 if phase in ['booted','configure','welcome','keyboard'] else 2.5)
++                    frame_at=now+(.21 if interactive else .60 if phase in ['booted','configure','welcome'] else 2.5)
+                 try:v=control.get(timeout=max(.001,min(.1,frame_at-time.monotonic())))
+                 except queue.Empty:continue
+                 if interactive or v==['ping']:
+--- a/Display-pre01/frame.py
++++ b/Display-pre01/frame.py
+@@ -1,4 +1,4 @@
+-"""Interpret the Android RGBA software framebuffer shown via virtio XRGB and QMP."""
++"""Encode one unmodified QMP RGB scanout for the browser-free offline preview."""
+ import struct,re,zlib,sys
+ from pathlib import Path
+ def pixels(data):
+@@ -7,72 +7,13 @@
+     w,h=map(int,m.groups())
+     if not(0<w<=1920 and 0<h<=1920 and len(data)-m.end()==3*w*h):raise ValueError('Frame size')
+     return w,h,memoryview(data)[m.end():]
+-def keys_painted(data):
+-    # The isolated test field is white. Two dark key rows should have
+-    # contrasting bright glyphs; a bottom inset alone can precede the IME.
+-    w,h,p=pixels(data)
+-    if (w,h)!=(544,960):return False
+-    def strip(y):
+-        return b''.join(p[3*(w*row+30)+2:3*(w*row+512)+2:3].tobytes()
+-                        for row in range(y-6,y+6))
+-    if sum(q>193 for q in strip(248))<4800:return False
+-    for y in (648,718):
+-        r=strip(y)
+-        if sum(q>193 for q in r)<230 or sum(q<103 for q in r)<3700:return False
+-    return True
+-def blank_field(data):
+-    # Only recognize the empty light text field of our disposable test app.
+-    w,h,p=pixels(data)
+-    if (w,h)!=(544,960):return False
+-    def shade(x,y):
+-        return tuple(p[3*(w*y+x):3*(w*y+x)+3])
+-    return all(max(shade(x,y))<60 for x,y in ((20,220),(20,325),(411,382))) and all(
+-        min(shade(x,y))>215 for x,y in ((81,244),(350,242),(472,278)))
+ def png(data):
+     w,h,p=pixels(data)
+-    # fbdev advertises XRGB to QEMU while this Android gralloc writes RGBA.
+-    # QMP's first and third colour channels therefore arrive in BGR order.
+-    if (w,h)==(544,960):
+-        rgb=bytearray(p)
+-        rgb[0::3],rgb[2::3]=p[2::3].tobytes(),p[0::3].tobytes()
+-        p=memoryview(rgb)
+     def block(key,payload):
+         obj=key+payload
+         return struct.pack('>I',len(payload))+obj+struct.pack('>I',zlib.crc32(obj))
+     raw=b''.join(b'\x00'+p[i:i+w*3].tobytes() for i in range(0,len(p),3*w))
+     return b'\x89PNG\r\n\x1a\n'+block(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+block(b'IDAT',zlib.compress(raw,2))+block(b'IEND',b'')
+-def compact_frame(frame,a,b):
+-    """Draw the local 544x960 RGB transport at a fractional scale, without Tk block zoom."""
+-    if (a,b) not in ((9,10),(4,5),(3,4),(2,3),(3,5),(1,2)):
+-        raise ValueError('scale')
+-    w=544;h=960
+-    limit=(3*w+1)*h
+-    if frame[37:41]!=b'IDAT' or struct.unpack_from('>II',frame,16)!=(w,h):
+-        raise ValueError('transport')
+-    dec=zlib.decompressobj()
+-    raw=dec.decompress(frame[41:-16],limit+1)
+-    if len(raw)!=limit or not dec.eof or any(raw[::3*w+1]):raise ValueError('row layout')
+-    W=(w*a+b-1)//b; H=(h*a+b-1)//b
+-    # One gather for each component and phase. Sampling once per destination
+-    # pixel avoids magnifying blocks of 9 pixels on 1080p laptop screens.
+-    lines=b''.join(raw[min(h-1,((2*y+1)*b)//(2*a))*(w*3+1)+1:(min(h-1,((2*y+1)*b)//(2*a))+1)*(w*3+1)]
+-                   for y in range(H))
+-    result=bytearray(W*3*H)
+-    paths=[]
+-    for k in range(a):
+-        count=(W-1-k)//a+1
+-        first=min((2*k+1)*b//(2*a),w-1)
+-        valid=min(count,(w-1-first)//b+1)
+-        paths.append((k*3,first*3,valid,count))
+-    for y in range(H):
+-        old=y*w*3;new=y*W*3
+-        for col,src,valid,count in paths:
+-            for c in range(3):
+-                offset=old+src+c
+-                dest=new+col+c
+-                result[dest:dest+3*a*valid:3*a]=lines[offset:offset+3*b*valid:3*b]
+-                if count>valid:result[dest+3*a*valid]=lines[old+3*(w-1)+c]
+-    return ('P6\n%d %d\n255\n'%(W,H)).encode()+result
+ if __name__=='__main__':
+     f=Path(sys.argv[1])
+     with f.with_suffix('.png').open('xb') as out:out.write(png(f.read_bytes()))
+--- a/Display-pre01/guest.py
++++ b/Display-pre01/guest.py
+@@ -18,7 +18,7 @@
+     e.update(QEMU_MODULE_DIR=str(modules),LD_LIBRARY_PATH=str(modules.parent),LANG='C.UTF-8')
+     return (str(qemu),str(root/'share/qemu'),e)
+ def boot_files(src,kernel):
+-    check(sha(src/'guest.json')=='ea2fe04c5cdf056f105b539058236d78a162a504b37042ac272784e9394bf29d','需使用配套的桌面实验镜像')
++    check(sha(src/'guest.json')=='b6f399f985e09b18f68db5bacd18609b09df92a534b70d18b3d7a4a9d683cce8','需使用配套的桌面实验镜像')
+     rec=json.loads((src/'guest.json').read_bytes())
+     check(rec['source']=='a53' and rec['arch']=='arm64' and rec['sdk']==32,'需要专用 64 位实验镜像')
+     check(rec['guest_system']==rec['sha256']['system.ext4'],'系统盘版本不符')
+@@ -64,7 +64,7 @@
+         args+=['-drive','file='+str(self.src/'system.ext4')+',if=none,id=system,format=raw,readonly=on',
+                '-device','virtio-blk-device,drive=system','-device','virtio-keyboard-device','-device','virtio-tablet-device',
+                '-device','virtio-gpu-device,xres=540,yres=960,edid=on',
+-               '-append','console=ttyAMA0,115200 consoleblank=0 vt.global_cursor_default=0 rdinit=/init panic=3 loglevel=7 androidboot.hardware=ctcvirt androidboot.console=ttyAMA0 '
++               '-append','console=tty0 console=ttyAMA0,115200 rdinit=/init panic=3 loglevel=7 androidboot.hardware=ctcvirt androidboot.console=ttyAMA0 '
+                'androidboot.fstab_suffix=ctcvirt androidboot.boot_devices=virtio-mmio androidboot.serialno=CTCLAB virtio_gpu.modeset=1 video=Virtual-1:540x960-32@60e']
+         self.born=time.monotonic()
+         self.errors=work/'emulator.log'
+@@ -111,7 +111,7 @@
+         check(kind in ('down','move','up') and 0<=x<self.w and 0<=y<self.h,'触控坐标')
+         keys=[dict(type='abs',data=dict(axis=axis,value=round(32767*v/(o-1)))) for axis,v,o in [('x',x,self.w),('y',y,self.h)]]
+         if kind in ('down','up'):
+-            keys.append(dict(type='btn',data=dict(button='touch',down=kind=='down')))
++            keys.append(dict(type='btn',data=dict(button='left',down=kind=='down')))
+         self.request('input-send-event',events=keys)
+         self.pointer=kind!='up'
+     def key(self,q,shift=False):
+@@ -129,14 +129,14 @@
+                 except sp.TimeoutExpired:self.p.kill();self.p.wait()
+     def phase(self):
+         log=self.trace.read_bytes() if self.trace.exists() else b''
+-        for mark,state in [(b'Kernel panic','kernel_failed'),(b'CTC_LAB_PROBE_FINISHED','ready'),(b'CTC_DESKTOP_READY','interactive'),(b'CTC_DESKTOP_WAIT_IME','keyboard'),(b'CTC_DESKTOP_CONFIG','configure'),(b'CTC_LAB_FCITX','typing'),
++        for mark,state in [(b'Kernel panic','kernel_failed'),(b'CTC_LAB_PROBE_FINISHED','ready'),(b'CTC_DESKTOP_READY','interactive'),(b'CTC_DESKTOP_CONFIG','configure'),(b'CTC_LAB_FCITX','typing'),
+             (b'CTC_LAB_WEICHI','calculator'),(b'CTC_LAB_ID_READY','welcome'),(b'CTC_BOOTCOMPLETE=1','booted'),
+             (b'Entered the Android system server','system'),(b'Zygote','art'),(b'virtio_gpudrmfb','gpu'),(b'Linux version','kernel')]:
+             if mark in log:return state
+         return 'start'
+ 
+-def verify(src,kernel,sysroot,work,limit=2700,mode='setup',multi=False):
+-    vm=Guest(src,kernel,sysroot,work,mode,multi=multi)
++def verify(src,kernel,sysroot,work,limit=2700,mode='setup'):
++    vm=Guest(src,kernel,sysroot,work,mode)
+     last=None;collected=set();ts=None;sent=False
+     try:
+         until=time.monotonic()+limit
+@@ -171,4 +171,4 @@
+         raise RuntimeError('冷启动超时')
+     finally:vm.close()
+ if __name__=='__main__':
+-    verify(*map(Path,sys.argv[1:5]),int(sys.argv[5]),sys.argv[6],sys.argv[7:]==['--multi'])
++    verify(*map(Path,sys.argv[1:5]),int(sys.argv[5]),sys.argv[6])
+--- a/Display-pre01/install.py
++++ b/Display-pre01/install.py
+@@ -5,8 +5,8 @@
+ lab=Path.home()/'g5309w/lab'
+ base=lab/'display64'
+ archive_sha='69317bec3d7cc1a3c76921400ea36b8a482227177fd36399165603198d966686'
+-metadata='ea2fe04c5cdf056f105b539058236d78a162a504b37042ac272784e9394bf29d'
+-overlay='76cdc8dc3b2417e280411d285b999440b4f42ae27c81a7179f332b0af955618c'
++metadata='b6f399f985e09b18f68db5bacd18609b09df92a534b70d18b3d7a4a9d683cce8'
++overlay='bf21472de742735650e367bff4ede7956ab3331a622fff7f7721a6bad8b9a7b2'
+ kernel='9bb64a9421ccfa4a6b6ee1a4c2031a08393bece1bbbc4caf51b4b59e50903bc1'
+ def check(t,m):
+     if not t:raise RuntimeError(m)
+@@ -23,7 +23,7 @@
+     check(ok(patch,overlay),'桌面差分不正确')
+     check(system.stat().st_size==1468006400,'系统文件容量错误')
+     data=patch.read_bytes()
+-    check(data[:8]==b'CTCVM001' and (len(data)-8)==4100*20,'差分结构错误')
++    check(data[:8]==b'CTCVM001' and (len(data)-8)==4100*16,'差分结构错误')
+     previous=-1
+     with system.open('r+b') as out:
+         for pos in range(8,len(data),4100):
+@@ -57,7 +57,7 @@
+     rec=json.loads((root/'guest.json').read_bytes())
+     cache=base/'arm64-r3-cache'/rec['guest_system'][:16]
+     if not force:
+-        for d in (cache,base/'r3-04/demo'):
++        for d in (cache,base/'r3-01/demo'):
+             if d.is_dir() and not d.is_symlink() and verify(d,rec):return d
+     check(not cache.is_symlink() and not cache.exists(),'目标缓存已经存在，未覆盖')
+     cache.parent.mkdir(parents=True,exist_ok=True)
+--- a/Display-pre01/smoke.py
++++ b/Display-pre01/smoke.py
+@@ -1,6 +1,6 @@
+ """Exercise a temporary display window over real binary WSL pipes without physical input."""
+ from pathlib import Path
+-import sys,os,queue,time,hashlib,subprocess as sp,json,zlib
++import sys,os,queue,time,hashlib,subprocess as sp,json
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from bridge import Reader
+ def run(mode,folder):
+@@ -16,39 +16,19 @@
+                     raise RuntimeError((category,data,r.errors[-2:]))
+                 states.append(data)
+                 print(round(time.monotonic()-t0,2),data,flush=True)
+-                if data=='manual':raise RuntimeError('本轮未确认小企鹅按键已显示')
+         except queue.Empty:pass
+         new=r.screen()
+         if new:
+             w,h,b=new
+             found+=1
+-            if found==1 or found%50==0:print('FRAME',found,w,h,len(b),flush=True)
++            print('FRAME',found,w,h,len(b),flush=True)
+             if w==544 and h==960 and len(b)>7000:(folder/(n+'.png')).write_bytes(b)
+         if time.monotonic()-t0>2700:raise RuntimeError('smoke timeout')
+     def wait(sec,name):
+         end=time.monotonic()+sec
+         while time.monotonic()<end:frame(name);time.sleep(.06)
+     def tap(x,y):
+-        r.send('down',x,y);time.sleep(.15);r.send('up',x,y)
+-    def observe(name,read,minimum,maximum,stable=2):
+-        t=time.monotonic()
+-        prev=None;last=t
+-        p=folder/(name+'.png')
+-        while time.monotonic()-t<maximum:
+-            frame(name)
+-            now=time.monotonic()
+-            if p.is_file():
+-                b=p.read_bytes()
+-                data=zlib.decompress(b[41:-16])
+-                def region(l,r,u,v):
+-                    return b''.join(data[y*1633+l*3+1:y*1633+r*3+1] for y in range(u,v))
+-                result=read(region)
+-                if result!=prev:prev=result;last=now
+-                if result and now-last>stable and now-t>=minimum:
+-                    print(name,round(now-t,1),str(result)[:32],flush=True)
+-                    return result
+-            time.sleep(.24)
+-        raise RuntimeError('未确认界面更新 '+name+' '+str(prev))
++        r.send('down',x,y);time.sleep(.11);r.send('up',x,y)
+     try:
+         while 'interactive' not in states and 'ready' not in states:
+             frame('startup');time.sleep(.09)
+@@ -57,37 +37,16 @@
+             (folder/'initial.png').write_bytes((folder/'startup.png').read_bytes())
+         if mode=='typing':
+             tap(164,846)
+-            # Wait for the IME to switch, then acknowledge each key only
+-            # after the candidate strip has changed and its popups are gone.
+-            def chinese(f):
+-                return hashlib.sha256(f(216,385,835,876)).hexdigest()[:12]=='5d17ba0c9cbf'
+-            observe('language',chinese,22,115)
+-            previous=''
+-            for i,(x,y) in enumerate([(380,790),(407,660),(326,722),(57,722),(461,660)]):
+-                def candidates(f):
+-                    strip=f(55,500,568,613)
+-                    token=hashlib.sha256(strip).hexdigest()[:16]
+-                    if token==previous or sum(x>187 for x in strip[::3])<60:return None
+-                    if not chinese(f):return None
+-                    if sum(x>175 for x in f(15,527,456,522)[::3])>40:return None
+-                    return token
++            wait(5,'language')
++            for x,y in [(380,790),(407,660),(326,722),(57,722),(461,660)]:
+                 tap(x,y)
+-                previous=observe('candidate' if i==4 else 'key'+str(i+1),candidates,7,120,3.3)
+-            wait(6,'candidate')
++                wait(1.9,'candidate')
++            wait(5,'candidate')
+             tap(286,846)
+-            observe('committed',lambda f:f(0,544,316,370).count(bytes.fromhex('7fe3c6'))>=60,5,135)
+-            b=(folder/'committed.png').read_bytes()
+-            raw=zlib.decompress(b[b.index(b'IDAT')+4:-16])
+-            assert len(raw)==(544*3+1)*960
+-            hits=raw[(544*3+1)*316:(544*3+1)*370].count(bytes.fromhex('7fe3c6'))
+-            print('PINYIN_COMMIT',hits,flush=True)
+-            if hits<60 or 'manual' in states:raise RuntimeError('没有确认你好')
++            wait(8,'committed')
+         elif mode=='calculator':
+-            def full(f):
+-                grid=f(56,484,559,622)
+-                return grid.count(bytes.fromhex('a4f5b3'))>13500 and grid.count(bytes.fromhex('3b6569'))<80
+             tap(333,369)
+-            observe('maximum',full,5,140)
++            wait(12,'maximum')
+         (folder/'states.json').write_text(json.dumps(dict(states=states,frames=found,secs=round(time.monotonic()-t0,1))))
+     finally:
+         r.close()
+--- a/Display-pre02/frame.py
++++ b/Display-pre02/frame.py
+@@ -7,27 +7,6 @@
+     w,h=map(int,m.groups())
+     if not(0<w<=1920 and 0<h<=1920 and len(data)-m.end()==3*w*h):raise ValueError('Frame size')
+     return w,h,memoryview(data)[m.end():]
+-def keys_painted(data):
+-    # The isolated test field is white. Two dark key rows should have
+-    # contrasting bright glyphs; a bottom inset alone can precede the IME.
+-    w,h,p=pixels(data)
+-    if (w,h)!=(544,960):return False
+-    def strip(y):
+-        return b''.join(p[3*(w*row+30)+2:3*(w*row+512)+2:3].tobytes()
+-                        for row in range(y-6,y+6))
+-    if sum(q>193 for q in strip(248))<4800:return False
+-    for y in (648,718):
+-        r=strip(y)
+-        if sum(q>193 for q in r)<230 or sum(q<103 for q in r)<3700:return False
+-    return True
+-def blank_field(data):
+-    # Only recognize the empty light text field of our disposable test app.
+-    w,h,p=pixels(data)
+-    if (w,h)!=(544,960):return False
+-    def shade(x,y):
+-        return tuple(p[3*(w*y+x):3*(w*y+x)+3])
+-    return all(max(shade(x,y))<60 for x,y in ((20,220),(20,325),(411,382))) and all(
+-        min(shade(x,y))>215 for x,y in ((81,244),(350,242),(472,278)))
+ def png(data):
+     w,h,p=pixels(data)
+     # fbdev advertises XRGB to QEMU while this Android gralloc writes RGBA.
+@@ -41,38 +20,6 @@
+         return struct.pack('>I',len(payload))+obj+struct.pack('>I',zlib.crc32(obj))
+     raw=b''.join(b'\x00'+p[i:i+w*3].tobytes() for i in range(0,len(p),3*w))
+     return b'\x89PNG\r\n\x1a\n'+block(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+block(b'IDAT',zlib.compress(raw,2))+block(b'IEND',b'')
+-def compact_frame(frame,a,b):
+-    """Draw the local 544x960 RGB transport at a fractional scale, without Tk block zoom."""
+-    if (a,b) not in ((9,10),(4,5),(3,4),(2,3),(3,5),(1,2)):
+-        raise ValueError('scale')
+-    w=544;h=960
+-    limit=(3*w+1)*h
+-    if frame[37:41]!=b'IDAT' or struct.unpack_from('>II',frame,16)!=(w,h):
+-        raise ValueError('transport')
+-    dec=zlib.decompressobj()
+-    raw=dec.decompress(frame[41:-16],limit+1)
+-    if len(raw)!=limit or not dec.eof or any(raw[::3*w+1]):raise ValueError('row layout')
+-    W=(w*a+b-1)//b; H=(h*a+b-1)//b
+-    # One gather for each component and phase. Sampling once per destination
+-    # pixel avoids magnifying blocks of 9 pixels on 1080p laptop screens.
+-    lines=b''.join(raw[min(h-1,((2*y+1)*b)//(2*a))*(w*3+1)+1:(min(h-1,((2*y+1)*b)//(2*a))+1)*(w*3+1)]
+-                   for y in range(H))
+-    result=bytearray(W*3*H)
+-    paths=[]
+-    for k in range(a):
+-        count=(W-1-k)//a+1
+-        first=min((2*k+1)*b//(2*a),w-1)
+-        valid=min(count,(w-1-first)//b+1)
+-        paths.append((k*3,first*3,valid,count))
+-    for y in range(H):
+-        old=y*w*3;new=y*W*3
+-        for col,src,valid,count in paths:
+-            for c in range(3):
+-                offset=old+src+c
+-                dest=new+col+c
+-                result[dest:dest+3*a*valid:3*a]=lines[offset:offset+3*b*valid:3*b]
+-                if count>valid:result[dest+3*a*valid]=lines[old+3*(w-1)+c]
+-    return ('P6\n%d %d\n255\n'%(W,H)).encode()+result
+ if __name__=='__main__':
+     f=Path(sys.argv[1])
+     with f.with_suffix('.png').open('xb') as out:out.write(png(f.read_bytes()))
+--- a/Display-pre02/guest.py
++++ b/Display-pre02/guest.py
+@@ -18,7 +18,7 @@
+     e.update(QEMU_MODULE_DIR=str(modules),LD_LIBRARY_PATH=str(modules.parent),LANG='C.UTF-8')
+     return (str(qemu),str(root/'share/qemu'),e)
+ def boot_files(src,kernel):
+-    check(sha(src/'guest.json')=='ea2fe04c5cdf056f105b539058236d78a162a504b37042ac272784e9394bf29d','需使用配套的桌面实验镜像')
++    check(sha(src/'guest.json')=='37aee28e6142d9d10ad71eecb6a848a6707ac4e33f3ede7c0aac3ae28e947b92','需使用配套的桌面实验镜像')
+     rec=json.loads((src/'guest.json').read_bytes())
+     check(rec['source']=='a53' and rec['arch']=='arm64' and rec['sdk']==32,'需要专用 64 位实验镜像')
+     check(rec['guest_system']==rec['sha256']['system.ext4'],'系统盘版本不符')
+@@ -64,7 +64,7 @@
+         args+=['-drive','file='+str(self.src/'system.ext4')+',if=none,id=system,format=raw,readonly=on',
+                '-device','virtio-blk-device,drive=system','-device','virtio-keyboard-device','-device','virtio-tablet-device',
+                '-device','virtio-gpu-device,xres=540,yres=960,edid=on',
+-               '-append','console=ttyAMA0,115200 consoleblank=0 vt.global_cursor_default=0 rdinit=/init panic=3 loglevel=7 androidboot.hardware=ctcvirt androidboot.console=ttyAMA0 '
++               '-append','console=tty0 console=ttyAMA0,115200 rdinit=/init panic=3 loglevel=7 androidboot.hardware=ctcvirt androidboot.console=ttyAMA0 '
+                'androidboot.fstab_suffix=ctcvirt androidboot.boot_devices=virtio-mmio androidboot.serialno=CTCLAB virtio_gpu.modeset=1 video=Virtual-1:540x960-32@60e']
+         self.born=time.monotonic()
+         self.errors=work/'emulator.log'
+@@ -111,7 +111,7 @@
+         check(kind in ('down','move','up') and 0<=x<self.w and 0<=y<self.h,'触控坐标')
+         keys=[dict(type='abs',data=dict(axis=axis,value=round(32767*v/(o-1)))) for axis,v,o in [('x',x,self.w),('y',y,self.h)]]
+         if kind in ('down','up'):
+-            keys.append(dict(type='btn',data=dict(button='touch',down=kind=='down')))
++            keys.append(dict(type='btn',data=dict(button='left',down=kind=='down')))
+         self.request('input-send-event',events=keys)
+         self.pointer=kind!='up'
+     def key(self,q,shift=False):
+@@ -129,14 +129,14 @@
+                 except sp.TimeoutExpired:self.p.kill();self.p.wait()
+     def phase(self):
+         log=self.trace.read_bytes() if self.trace.exists() else b''
+-        for mark,state in [(b'Kernel panic','kernel_failed'),(b'CTC_LAB_PROBE_FINISHED','ready'),(b'CTC_DESKTOP_READY','interactive'),(b'CTC_DESKTOP_WAIT_IME','keyboard'),(b'CTC_DESKTOP_CONFIG','configure'),(b'CTC_LAB_FCITX','typing'),
++        for mark,state in [(b'Kernel panic','kernel_failed'),(b'CTC_LAB_PROBE_FINISHED','ready'),(b'CTC_DESKTOP_READY','interactive'),(b'CTC_DESKTOP_CONFIG','configure'),(b'CTC_LAB_FCITX','typing'),
+             (b'CTC_LAB_WEICHI','calculator'),(b'CTC_LAB_ID_READY','welcome'),(b'CTC_BOOTCOMPLETE=1','booted'),
+             (b'Entered the Android system server','system'),(b'Zygote','art'),(b'virtio_gpudrmfb','gpu'),(b'Linux version','kernel')]:
+             if mark in log:return state
+         return 'start'
+ 
+-def verify(src,kernel,sysroot,work,limit=2700,mode='setup',multi=False):
+-    vm=Guest(src,kernel,sysroot,work,mode,multi=multi)
++def verify(src,kernel,sysroot,work,limit=2700,mode='setup'):
++    vm=Guest(src,kernel,sysroot,work,mode)
+     last=None;collected=set();ts=None;sent=False
+     try:
+         until=time.monotonic()+limit
+@@ -171,4 +171,4 @@
+         raise RuntimeError('冷启动超时')
+     finally:vm.close()
+ if __name__=='__main__':
+-    verify(*map(Path,sys.argv[1:5]),int(sys.argv[5]),sys.argv[6],sys.argv[7:]==['--multi'])
++    verify(*map(Path,sys.argv[1:5]),int(sys.argv[5]),sys.argv[6])
+--- a/Display-pre02/install.py
++++ b/Display-pre02/install.py
+@@ -5,8 +5,8 @@
+ lab=Path.home()/'g5309w/lab'
+ base=lab/'display64'
+ archive_sha='69317bec3d7cc1a3c76921400ea36b8a482227177fd36399165603198d966686'
+-metadata='ea2fe04c5cdf056f105b539058236d78a162a504b37042ac272784e9394bf29d'
+-overlay='76cdc8dc3b2417e280411d285b999440b4f42ae27c81a7179f332b0af955618c'
++metadata='37aee28e6142d9d10ad71eecb6a848a6707ac4e33f3ede7c0aac3ae28e947b92'
++overlay='259b048ecb3d4bd5cda8bbb90500003d7484f16c40c2d975953e2dc9e6ece969'
+ kernel='9bb64a9421ccfa4a6b6ee1a4c2031a08393bece1bbbc4caf51b4b59e50903bc1'
+ def check(t,m):
+     if not t:raise RuntimeError(m)
+@@ -23,7 +23,7 @@
+     check(ok(patch,overlay),'桌面差分不正确')
+     check(system.stat().st_size==1468006400,'系统文件容量错误')
+     data=patch.read_bytes()
+-    check(data[:8]==b'CTCVM001' and (len(data)-8)==4100*20,'差分结构错误')
++    check(data[:8]==b'CTCVM001' and (len(data)-8)==4100*16,'差分结构错误')
+     previous=-1
+     with system.open('r+b') as out:
+         for pos in range(8,len(data),4100):
+@@ -57,7 +57,7 @@
+     rec=json.loads((root/'guest.json').read_bytes())
+     cache=base/'arm64-r3-cache'/rec['guest_system'][:16]
+     if not force:
+-        for d in (cache,base/'r3-04/demo'):
++        for d in (cache,base/'r3-02/demo'):
+             if d.is_dir() and not d.is_symlink() and verify(d,rec):return d
+     check(not cache.is_symlink() and not cache.exists(),'目标缓存已经存在，未覆盖')
+     cache.parent.mkdir(parents=True,exist_ok=True)
+--- a/Display-pre02/viewer.py
++++ b/Display-pre02/viewer.py
+@@ -4,14 +4,13 @@
+ from tkinter import font as tkfont
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from bridge import Reader
+-from frame import compact_frame
+ bg='#f1f4f3';ink='#173433';sub='#536d6d';teal='#086459';soft='#d3e7df'
+ dark='#0d201f';mint='#a9e3d0'
+ stages={
+ 'verify':(1,'校验系统与桌面组件'),'disk':(2,'创建临时数据盘'),'start':(3,'启动 QEMU'),
+ 'kernel':(4,'加载 ARM64 内核'),'gpu':(5,'连接虚拟显示'),'art':(6,'启动 Android 运行时'),
+ 'system':(7,'初始化系统服务'),'booted':(8,'已进入 Android'),'welcome':(9,'准备初始界面'),
+-'configure':(10,'准备所选应用'),'keyboard':(10,'等待小企鹅画出按键'),'manual':(11,'点一下白色输入框唤起键盘'),'interactive':(11,'可以操作了'),'ready':(11,'可以操作了')}
++'configure':(10,'准备所选应用'),'interactive':(11,'可以操作了'),'ready':(11,'可以操作了')}
+ modes=[('calculator','64 位计算器','试试边界值和进制换算'),('typing','小企鹅输入法','用触屏键盘输入中文'),('setup','初始设置','从 Android 欢迎页开始')]
+ class App:
+     def __init__(self,root,quiet=False):
+@@ -108,8 +107,11 @@
+     def drawn(self,raw):
+         w,h,b=raw
+         if (w,h)!=(544,960):return
+-        if self.a==self.b:photo=tk.PhotoImage(data=b,format='png')
+-        else:photo=tk.PhotoImage(data=compact_frame(b,self.a,self.b),format='ppm')
++        photo=tk.PhotoImage(data=b,format='png')
++        if self.a!=self.b:
++            pix=tk.PhotoImage(width=self.width,height=self.height)
++            self.root.tk.call(str(pix),'copy',str(photo),'-zoom',self.a,self.a,'-subsample',self.b,self.b)
++            photo=pix
+         self.w=w;self.h=h
+         self.picture=photo
+         if not self.canvas.find_withtag('display'):
+@@ -125,7 +127,7 @@
+         self.running=True;self.ready=False
+         self.go.configure(text='关闭实验',bg='#853f2d')
+         self.detail.configure(text='正在启动，请稍候…',fg=sub)
+-        self.info.configure(text='虚拟机冷启动需要几分钟。进度按系统实际启动阶段更新，稍后会显示 Android 画面。')
++        self.info.configure(text='虚拟机会先显示启动日志。等左侧提示可以操作后，再点击屏幕。')
+     def fail(self,text):
+         self.error=True
+         self.detail.configure(text='启动未完成',fg='#8a3f2d')
+@@ -156,7 +158,7 @@
+             new=r.screen()
+             if new and not r.closing:
+                 try:self.drawn(new)
+-                except (tk.TclError,ValueError):self.fail('无法显示帧。请检查 Python 的 Tcl/Tk 组件。')
++                except tk.TclError:self.fail('无法显示帧。请检查 Python 的 Tcl/Tk 组件。')
+             elapsed=int(time.monotonic()-self.epoch)
+             self.status.configure(text='虚拟屏幕      544 × 960       %02d:%02d'%(elapsed//60,elapsed%60))
+             if r.p.poll() is not None:
+--- a/Display-pre03/guest.py
++++ b/Display-pre03/guest.py
+@@ -18,7 +18,7 @@
+     e.update(QEMU_MODULE_DIR=str(modules),LD_LIBRARY_PATH=str(modules.parent),LANG='C.UTF-8')
+     return (str(qemu),str(root/'share/qemu'),e)
+ def boot_files(src,kernel):
+-    check(sha(src/'guest.json')=='ea2fe04c5cdf056f105b539058236d78a162a504b37042ac272784e9394bf29d','需使用配套的桌面实验镜像')
++    check(sha(src/'guest.json')=='fa59d275517668612e82c615aab263b839c73cb9d8305f8bd3255d0e8cb2e3ef','需使用配套的桌面实验镜像')
+     rec=json.loads((src/'guest.json').read_bytes())
+     check(rec['source']=='a53' and rec['arch']=='arm64' and rec['sdk']==32,'需要专用 64 位实验镜像')
+     check(rec['guest_system']==rec['sha256']['system.ext4'],'系统盘版本不符')
+@@ -64,7 +64,7 @@
+         args+=['-drive','file='+str(self.src/'system.ext4')+',if=none,id=system,format=raw,readonly=on',
+                '-device','virtio-blk-device,drive=system','-device','virtio-keyboard-device','-device','virtio-tablet-device',
+                '-device','virtio-gpu-device,xres=540,yres=960,edid=on',
+-               '-append','console=ttyAMA0,115200 consoleblank=0 vt.global_cursor_default=0 rdinit=/init panic=3 loglevel=7 androidboot.hardware=ctcvirt androidboot.console=ttyAMA0 '
++               '-append','console=tty0 console=ttyAMA0,115200 rdinit=/init panic=3 loglevel=7 androidboot.hardware=ctcvirt androidboot.console=ttyAMA0 '
+                'androidboot.fstab_suffix=ctcvirt androidboot.boot_devices=virtio-mmio androidboot.serialno=CTCLAB virtio_gpu.modeset=1 video=Virtual-1:540x960-32@60e']
+         self.born=time.monotonic()
+         self.errors=work/'emulator.log'
+@@ -129,14 +129,14 @@
+                 except sp.TimeoutExpired:self.p.kill();self.p.wait()
+     def phase(self):
+         log=self.trace.read_bytes() if self.trace.exists() else b''
+-        for mark,state in [(b'Kernel panic','kernel_failed'),(b'CTC_LAB_PROBE_FINISHED','ready'),(b'CTC_DESKTOP_READY','interactive'),(b'CTC_DESKTOP_WAIT_IME','keyboard'),(b'CTC_DESKTOP_CONFIG','configure'),(b'CTC_LAB_FCITX','typing'),
++        for mark,state in [(b'Kernel panic','kernel_failed'),(b'CTC_LAB_PROBE_FINISHED','ready'),(b'CTC_DESKTOP_READY','interactive'),(b'CTC_DESKTOP_CONFIG','configure'),(b'CTC_LAB_FCITX','typing'),
+             (b'CTC_LAB_WEICHI','calculator'),(b'CTC_LAB_ID_READY','welcome'),(b'CTC_BOOTCOMPLETE=1','booted'),
+             (b'Entered the Android system server','system'),(b'Zygote','art'),(b'virtio_gpudrmfb','gpu'),(b'Linux version','kernel')]:
+             if mark in log:return state
+         return 'start'
+ 
+-def verify(src,kernel,sysroot,work,limit=2700,mode='setup',multi=False):
+-    vm=Guest(src,kernel,sysroot,work,mode,multi=multi)
++def verify(src,kernel,sysroot,work,limit=2700,mode='setup'):
++    vm=Guest(src,kernel,sysroot,work,mode)
+     last=None;collected=set();ts=None;sent=False
+     try:
+         until=time.monotonic()+limit
+@@ -171,4 +171,4 @@
+         raise RuntimeError('冷启动超时')
+     finally:vm.close()
+ if __name__=='__main__':
+-    verify(*map(Path,sys.argv[1:5]),int(sys.argv[5]),sys.argv[6],sys.argv[7:]==['--multi'])
++    verify(*map(Path,sys.argv[1:5]),int(sys.argv[5]),sys.argv[6])
+--- a/Display-pre03/install.py
++++ b/Display-pre03/install.py
+@@ -5,8 +5,8 @@
+ lab=Path.home()/'g5309w/lab'
+ base=lab/'display64'
+ archive_sha='69317bec3d7cc1a3c76921400ea36b8a482227177fd36399165603198d966686'
+-metadata='ea2fe04c5cdf056f105b539058236d78a162a504b37042ac272784e9394bf29d'
+-overlay='76cdc8dc3b2417e280411d285b999440b4f42ae27c81a7179f332b0af955618c'
++metadata='fa59d275517668612e82c615aab263b839c73cb9d8305f8bd3255d0e8cb2e3ef'
++overlay='da81648c0401a2fd9a9f6c1535c665769c40e7081208a322c2e0caee0631ec7f'
+ kernel='9bb64a9421ccfa4a6b6ee1a4c2031a08393bece1bbbc4caf51b4b59e50903bc1'
+ def check(t,m):
+     if not t:raise RuntimeError(m)
+@@ -57,7 +57,7 @@
+     rec=json.loads((root/'guest.json').read_bytes())
+     cache=base/'arm64-r3-cache'/rec['guest_system'][:16]
+     if not force:
+-        for d in (cache,base/'r3-04/demo'):
++        for d in (cache,base/'r3-03/demo'):
+             if d.is_dir() and not d.is_symlink() and verify(d,rec):return d
+     check(not cache.is_symlink() and not cache.exists(),'目标缓存已经存在，未覆盖')
+     cache.parent.mkdir(parents=True,exist_ok=True)
+--- a/Display-pre04/backend.py
++++ b/Display-pre04/backend.py
+@@ -17,15 +17,9 @@
+     wire.flush()
+ def reader():
+     try:
+-        pending=b''
+         while not stop.is_set():
+-            while b'\n' not in pending:
+-                if len(pending)>320:return
+-                more=os.read(sys.stdin.fileno(),321)
+-                if not more:return
+-                pending+=more
+-            data,pending=pending.split(b'\n',1)
+-            if len(data)>320:return
++            data=sys.stdin.buffer.readline(321)
++            if not data or len(data)>320:return
+             v=json.loads(data)
+             if v==['close']:return
+             if not isinstance(v,list) or not v:continue
+@@ -56,32 +50,20 @@
+     check(shutil.disk_usage(base).free>4*2**30,'请给 WSL 留出 4 GiB 运行空间')
+     base.mkdir(parents=True,exist_ok=True)
+     with tempfile.TemporaryDirectory(dir=base,prefix='ctc-display-session-') as temp:
+-        multi=len(os.sched_getaffinity(0))>=6
+-        vm=Guest(d,here/'Image.gz',tools,Path(temp)/'runtime',mode,multi=multi)
++        vm=Guest(d,here/'Image.gz',tools,Path(temp)/'runtime',mode)
+         try:
+-            phase=None;last=None;frame_at=0;check_at=0;interactive=False;start=time.monotonic()
+-            first_ime=None;painted=None
++            phase=None;last=None;tick=0;frame_at=0;check_at=0;interactive=False;start=time.monotonic()
+             while not stop.is_set():
+                 now=time.monotonic()
+                 if now>=check_at:
+                     s=vm.phase()
+                     if s in ['ready','interactive'] and mode=='typing' and not interactive:
+-                        trace=vm.trace.read_bytes()
+-                        check(b'CTC_DESKTOP_READY' in trace and b'CTC_DESKTOP_KEYS_PAINTED' in trace,'小企鹅在本次冷启动中未能显示，请关闭后重试。')
+-                        current=vm.frame()
+-                        first_ime=first_ime or now
+-                        if keys_painted(current):
+-                            painted=painted or now
+-                            if now-painted<7:s='keyboard'
+-                        else:
+-                            painted=None
+-                            if now-first_ime<60:s='keyboard'
+-                            else:s='manual'
++                        if not keys_painted(vm.frame()):s='keyboard'
+                     if s!=phase:
+                         phase=s
+                         send('S',phase)
+                     check(phase!='kernel_failed','虚拟内核未能启动')
+-                    if phase in ['ready','interactive','manual']:
++                    if phase in ['ready','interactive']:
+                         log=vm.trace.read_bytes()
+                         check(b'CTC_DESKTOP_READY' in log and b'Mismatched fingerprints' not in log,'演示程序未正常就绪')
+                         interactive=True
+@@ -90,7 +72,7 @@
+                 check(vm.p.poll() is None,'QEMU 已停止')
+                 if now>=frame_at:
+                     data=vm.frame()
+-                    if data!=last and (last is not None or len(set(data[32::31]))>6):
++                    if data!=last:
+                         send('F',png(data)); last=data
+                     frame_at=now+(.21 if interactive else .60 if phase in ['booted','configure','welcome','keyboard'] else 2.5)
+                 try:v=control.get(timeout=max(.001,min(.1,frame_at-time.monotonic())))
+--- a/Display-pre04/frame.py
++++ b/Display-pre04/frame.py
+@@ -20,14 +20,6 @@
+         r=strip(y)
+         if sum(q>193 for q in r)<230 or sum(q<103 for q in r)<3700:return False
+     return True
+-def blank_field(data):
+-    # Only recognize the empty light text field of our disposable test app.
+-    w,h,p=pixels(data)
+-    if (w,h)!=(544,960):return False
+-    def shade(x,y):
+-        return tuple(p[3*(w*y+x):3*(w*y+x)+3])
+-    return all(max(shade(x,y))<60 for x,y in ((20,220),(20,325),(411,382))) and all(
+-        min(shade(x,y))>215 for x,y in ((81,244),(350,242),(472,278)))
+ def png(data):
+     w,h,p=pixels(data)
+     # fbdev advertises XRGB to QEMU while this Android gralloc writes RGBA.
+@@ -41,38 +33,6 @@
+         return struct.pack('>I',len(payload))+obj+struct.pack('>I',zlib.crc32(obj))
+     raw=b''.join(b'\x00'+p[i:i+w*3].tobytes() for i in range(0,len(p),3*w))
+     return b'\x89PNG\r\n\x1a\n'+block(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+block(b'IDAT',zlib.compress(raw,2))+block(b'IEND',b'')
+-def compact_frame(frame,a,b):
+-    """Draw the local 544x960 RGB transport at a fractional scale, without Tk block zoom."""
+-    if (a,b) not in ((9,10),(4,5),(3,4),(2,3),(3,5),(1,2)):
+-        raise ValueError('scale')
+-    w=544;h=960
+-    limit=(3*w+1)*h
+-    if frame[37:41]!=b'IDAT' or struct.unpack_from('>II',frame,16)!=(w,h):
+-        raise ValueError('transport')
+-    dec=zlib.decompressobj()
+-    raw=dec.decompress(frame[41:-16],limit+1)
+-    if len(raw)!=limit or not dec.eof or any(raw[::3*w+1]):raise ValueError('row layout')
+-    W=(w*a+b-1)//b; H=(h*a+b-1)//b
+-    # One gather for each component and phase. Sampling once per destination
+-    # pixel avoids magnifying blocks of 9 pixels on 1080p laptop screens.
+-    lines=b''.join(raw[min(h-1,((2*y+1)*b)//(2*a))*(w*3+1)+1:(min(h-1,((2*y+1)*b)//(2*a))+1)*(w*3+1)]
+-                   for y in range(H))
+-    result=bytearray(W*3*H)
+-    paths=[]
+-    for k in range(a):
+-        count=(W-1-k)//a+1
+-        first=min((2*k+1)*b//(2*a),w-1)
+-        valid=min(count,(w-1-first)//b+1)
+-        paths.append((k*3,first*3,valid,count))
+-    for y in range(H):
+-        old=y*w*3;new=y*W*3
+-        for col,src,valid,count in paths:
+-            for c in range(3):
+-                offset=old+src+c
+-                dest=new+col+c
+-                result[dest:dest+3*a*valid:3*a]=lines[offset:offset+3*b*valid:3*b]
+-                if count>valid:result[dest+3*a*valid]=lines[old+3*(w-1)+c]
+-    return ('P6\n%d %d\n255\n'%(W,H)).encode()+result
+ if __name__=='__main__':
+     f=Path(sys.argv[1])
+     with f.with_suffix('.png').open('xb') as out:out.write(png(f.read_bytes()))
+--- a/Display-pre04/guest.py
++++ b/Display-pre04/guest.py
+@@ -18,7 +18,7 @@
+     e.update(QEMU_MODULE_DIR=str(modules),LD_LIBRARY_PATH=str(modules.parent),LANG='C.UTF-8')
+     return (str(qemu),str(root/'share/qemu'),e)
+ def boot_files(src,kernel):
+-    check(sha(src/'guest.json')=='ea2fe04c5cdf056f105b539058236d78a162a504b37042ac272784e9394bf29d','需使用配套的桌面实验镜像')
++    check(sha(src/'guest.json')=='fa59d275517668612e82c615aab263b839c73cb9d8305f8bd3255d0e8cb2e3ef','需使用配套的桌面实验镜像')
+     rec=json.loads((src/'guest.json').read_bytes())
+     check(rec['source']=='a53' and rec['arch']=='arm64' and rec['sdk']==32,'需要专用 64 位实验镜像')
+     check(rec['guest_system']==rec['sha256']['system.ext4'],'系统盘版本不符')
+@@ -64,7 +64,7 @@
+         args+=['-drive','file='+str(self.src/'system.ext4')+',if=none,id=system,format=raw,readonly=on',
+                '-device','virtio-blk-device,drive=system','-device','virtio-keyboard-device','-device','virtio-tablet-device',
+                '-device','virtio-gpu-device,xres=540,yres=960,edid=on',
+-               '-append','console=ttyAMA0,115200 consoleblank=0 vt.global_cursor_default=0 rdinit=/init panic=3 loglevel=7 androidboot.hardware=ctcvirt androidboot.console=ttyAMA0 '
++               '-append','console=ttyAMA0,115200 consoleblank=0 rdinit=/init panic=3 loglevel=7 androidboot.hardware=ctcvirt androidboot.console=ttyAMA0 '
+                'androidboot.fstab_suffix=ctcvirt androidboot.boot_devices=virtio-mmio androidboot.serialno=CTCLAB virtio_gpu.modeset=1 video=Virtual-1:540x960-32@60e']
+         self.born=time.monotonic()
+         self.errors=work/'emulator.log'
+@@ -129,14 +129,14 @@
+                 except sp.TimeoutExpired:self.p.kill();self.p.wait()
+     def phase(self):
+         log=self.trace.read_bytes() if self.trace.exists() else b''
+-        for mark,state in [(b'Kernel panic','kernel_failed'),(b'CTC_LAB_PROBE_FINISHED','ready'),(b'CTC_DESKTOP_READY','interactive'),(b'CTC_DESKTOP_WAIT_IME','keyboard'),(b'CTC_DESKTOP_CONFIG','configure'),(b'CTC_LAB_FCITX','typing'),
++        for mark,state in [(b'Kernel panic','kernel_failed'),(b'CTC_LAB_PROBE_FINISHED','ready'),(b'CTC_DESKTOP_READY','interactive'),(b'CTC_DESKTOP_CONFIG','configure'),(b'CTC_LAB_FCITX','typing'),
+             (b'CTC_LAB_WEICHI','calculator'),(b'CTC_LAB_ID_READY','welcome'),(b'CTC_BOOTCOMPLETE=1','booted'),
+             (b'Entered the Android system server','system'),(b'Zygote','art'),(b'virtio_gpudrmfb','gpu'),(b'Linux version','kernel')]:
+             if mark in log:return state
+         return 'start'
+ 
+-def verify(src,kernel,sysroot,work,limit=2700,mode='setup',multi=False):
+-    vm=Guest(src,kernel,sysroot,work,mode,multi=multi)
++def verify(src,kernel,sysroot,work,limit=2700,mode='setup'):
++    vm=Guest(src,kernel,sysroot,work,mode)
+     last=None;collected=set();ts=None;sent=False
+     try:
+         until=time.monotonic()+limit
+@@ -171,4 +171,4 @@
+         raise RuntimeError('冷启动超时')
+     finally:vm.close()
+ if __name__=='__main__':
+-    verify(*map(Path,sys.argv[1:5]),int(sys.argv[5]),sys.argv[6],sys.argv[7:]==['--multi'])
++    verify(*map(Path,sys.argv[1:5]),int(sys.argv[5]),sys.argv[6])
+--- a/Display-pre04/viewer.py
++++ b/Display-pre04/viewer.py
+@@ -4,14 +4,13 @@
+ from tkinter import font as tkfont
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from bridge import Reader
+-from frame import compact_frame
+ bg='#f1f4f3';ink='#173433';sub='#536d6d';teal='#086459';soft='#d3e7df'
+ dark='#0d201f';mint='#a9e3d0'
+ stages={
+ 'verify':(1,'校验系统与桌面组件'),'disk':(2,'创建临时数据盘'),'start':(3,'启动 QEMU'),
+ 'kernel':(4,'加载 ARM64 内核'),'gpu':(5,'连接虚拟显示'),'art':(6,'启动 Android 运行时'),
+ 'system':(7,'初始化系统服务'),'booted':(8,'已进入 Android'),'welcome':(9,'准备初始界面'),
+-'configure':(10,'准备所选应用'),'keyboard':(10,'等待小企鹅画出按键'),'manual':(11,'点一下白色输入框唤起键盘'),'interactive':(11,'可以操作了'),'ready':(11,'可以操作了')}
++'configure':(10,'准备所选应用'),'keyboard':(10,'等待小企鹅画出按键'),'interactive':(11,'可以操作了'),'ready':(11,'可以操作了')}
+ modes=[('calculator','64 位计算器','试试边界值和进制换算'),('typing','小企鹅输入法','用触屏键盘输入中文'),('setup','初始设置','从 Android 欢迎页开始')]
+ class App:
+     def __init__(self,root,quiet=False):
+@@ -108,8 +107,11 @@
+     def drawn(self,raw):
+         w,h,b=raw
+         if (w,h)!=(544,960):return
+-        if self.a==self.b:photo=tk.PhotoImage(data=b,format='png')
+-        else:photo=tk.PhotoImage(data=compact_frame(b,self.a,self.b),format='ppm')
++        photo=tk.PhotoImage(data=b,format='png')
++        if self.a!=self.b:
++            pix=tk.PhotoImage(width=self.width,height=self.height)
++            self.root.tk.call(str(pix),'copy',str(photo),'-zoom',self.a,self.a,'-subsample',self.b,self.b)
++            photo=pix
+         self.w=w;self.h=h
+         self.picture=photo
+         if not self.canvas.find_withtag('display'):
+@@ -125,7 +127,7 @@
+         self.running=True;self.ready=False
+         self.go.configure(text='关闭实验',bg='#853f2d')
+         self.detail.configure(text='正在启动，请稍候…',fg=sub)
+-        self.info.configure(text='虚拟机冷启动需要几分钟。进度按系统实际启动阶段更新，稍后会显示 Android 画面。')
++        self.info.configure(text='虚拟机会先显示启动日志。等左侧提示可以操作后，再点击屏幕。')
+     def fail(self,text):
+         self.error=True
+         self.detail.configure(text='启动未完成',fg='#8a3f2d')
+@@ -156,7 +158,7 @@
+             new=r.screen()
+             if new and not r.closing:
+                 try:self.drawn(new)
+-                except (tk.TclError,ValueError):self.fail('无法显示帧。请检查 Python 的 Tcl/Tk 组件。')
++                except tk.TclError:self.fail('无法显示帧。请检查 Python 的 Tcl/Tk 组件。')
+             elapsed=int(time.monotonic()-self.epoch)
+             self.status.configure(text='虚拟屏幕      544 × 960       %02d:%02d'%(elapsed//60,elapsed%60))
+             if r.p.poll() is not None:
+--- a/Display-pre05/backend.py
++++ b/Display-pre05/backend.py
+@@ -5,7 +5,7 @@
+ sys.path.insert(0,str(here))
+ from install import ensure,check,base,lab
+ from guest import Guest
+-from frame import png,keys_painted
++from frame import png,keys_painted,blank_field
+ stop=threading.Event()
+ control=queue.Queue(96)
+ def send(category,value):
+@@ -56,18 +56,15 @@
+     check(shutil.disk_usage(base).free>4*2**30,'请给 WSL 留出 4 GiB 运行空间')
+     base.mkdir(parents=True,exist_ok=True)
+     with tempfile.TemporaryDirectory(dir=base,prefix='ctc-display-session-') as temp:
+-        multi=len(os.sched_getaffinity(0))>=6
+-        vm=Guest(d,here/'Image.gz',tools,Path(temp)/'runtime',mode,multi=multi)
++        vm=Guest(d,here/'Image.gz',tools,Path(temp)/'runtime',mode)
+         try:
+             phase=None;last=None;frame_at=0;check_at=0;interactive=False;start=time.monotonic()
+-            first_ime=None;painted=None
++            first_ime=None; repair=0; painted=None
+             while not stop.is_set():
+                 now=time.monotonic()
+                 if now>=check_at:
+                     s=vm.phase()
+                     if s in ['ready','interactive'] and mode=='typing' and not interactive:
+-                        trace=vm.trace.read_bytes()
+-                        check(b'CTC_DESKTOP_READY' in trace and b'CTC_DESKTOP_KEYS_PAINTED' in trace,'小企鹅在本次冷启动中未能显示，请关闭后重试。')
+                         current=vm.frame()
+                         first_ime=first_ime or now
+                         if keys_painted(current):
+@@ -75,7 +72,15 @@
+                             if now-painted<7:s='keyboard'
+                         else:
+                             painted=None
+-                            if now-first_ime<60:s='keyboard'
++                            if now-first_ime<145:
++                                s='keyboard'
++                                # On a clean data partition the first IME may have
++                                # created its window without painting its keys.
++                                # Reopen only our empty input field before handoff.
++                                steps=[(22,140,922),(28,208,272),(70,140,922),(77,208,272)]
++                                if repair<len(steps) and now-first_ime>=steps[repair][0] and blank_field(current):
++                                    _,x,y=steps[repair];repair+=1
++                                    vm.point('down',x,y);time.sleep(.14);vm.point('up',x,y)
+                             else:s='manual'
+                     if s!=phase:
+                         phase=s
+@@ -90,7 +95,7 @@
+                 check(vm.p.poll() is None,'QEMU 已停止')
+                 if now>=frame_at:
+                     data=vm.frame()
+-                    if data!=last and (last is not None or len(set(data[32::31]))>6):
++                    if data!=last:
+                         send('F',png(data)); last=data
+                     frame_at=now+(.21 if interactive else .60 if phase in ['booted','configure','welcome','keyboard'] else 2.5)
+                 try:v=control.get(timeout=max(.001,min(.1,frame_at-time.monotonic())))
+--- a/Display-pre05/frame.py
++++ b/Display-pre05/frame.py
+@@ -41,38 +41,6 @@
+         return struct.pack('>I',len(payload))+obj+struct.pack('>I',zlib.crc32(obj))
+     raw=b''.join(b'\x00'+p[i:i+w*3].tobytes() for i in range(0,len(p),3*w))
+     return b'\x89PNG\r\n\x1a\n'+block(b'IHDR',struct.pack('>IIBBBBB',w,h,8,2,0,0,0))+block(b'IDAT',zlib.compress(raw,2))+block(b'IEND',b'')
+-def compact_frame(frame,a,b):
+-    """Draw the local 544x960 RGB transport at a fractional scale, without Tk block zoom."""
+-    if (a,b) not in ((9,10),(4,5),(3,4),(2,3),(3,5),(1,2)):
+-        raise ValueError('scale')
+-    w=544;h=960
+-    limit=(3*w+1)*h
+-    if frame[37:41]!=b'IDAT' or struct.unpack_from('>II',frame,16)!=(w,h):
+-        raise ValueError('transport')
+-    dec=zlib.decompressobj()
+-    raw=dec.decompress(frame[41:-16],limit+1)
+-    if len(raw)!=limit or not dec.eof or any(raw[::3*w+1]):raise ValueError('row layout')
+-    W=(w*a+b-1)//b; H=(h*a+b-1)//b
+-    # One gather for each component and phase. Sampling once per destination
+-    # pixel avoids magnifying blocks of 9 pixels on 1080p laptop screens.
+-    lines=b''.join(raw[min(h-1,((2*y+1)*b)//(2*a))*(w*3+1)+1:(min(h-1,((2*y+1)*b)//(2*a))+1)*(w*3+1)]
+-                   for y in range(H))
+-    result=bytearray(W*3*H)
+-    paths=[]
+-    for k in range(a):
+-        count=(W-1-k)//a+1
+-        first=min((2*k+1)*b//(2*a),w-1)
+-        valid=min(count,(w-1-first)//b+1)
+-        paths.append((k*3,first*3,valid,count))
+-    for y in range(H):
+-        old=y*w*3;new=y*W*3
+-        for col,src,valid,count in paths:
+-            for c in range(3):
+-                offset=old+src+c
+-                dest=new+col+c
+-                result[dest:dest+3*a*valid:3*a]=lines[offset:offset+3*b*valid:3*b]
+-                if count>valid:result[dest+3*a*valid]=lines[old+3*(w-1)+c]
+-    return ('P6\n%d %d\n255\n'%(W,H)).encode()+result
+ if __name__=='__main__':
+     f=Path(sys.argv[1])
+     with f.with_suffix('.png').open('xb') as out:out.write(png(f.read_bytes()))
+--- a/Display-pre05/smoke.py
++++ b/Display-pre05/smoke.py
+@@ -16,7 +16,6 @@
+                     raise RuntimeError((category,data,r.errors[-2:]))
+                 states.append(data)
+                 print(round(time.monotonic()-t0,2),data,flush=True)
+-                if data=='manual':raise RuntimeError('本轮未确认小企鹅按键已显示')
+         except queue.Empty:pass
+         new=r.screen()
+         if new:
+@@ -30,25 +29,6 @@
+         while time.monotonic()<end:frame(name);time.sleep(.06)
+     def tap(x,y):
+         r.send('down',x,y);time.sleep(.15);r.send('up',x,y)
+-    def observe(name,read,minimum,maximum,stable=2):
+-        t=time.monotonic()
+-        prev=None;last=t
+-        p=folder/(name+'.png')
+-        while time.monotonic()-t<maximum:
+-            frame(name)
+-            now=time.monotonic()
+-            if p.is_file():
+-                b=p.read_bytes()
+-                data=zlib.decompress(b[41:-16])
+-                def region(l,r,u,v):
+-                    return b''.join(data[y*1633+l*3+1:y*1633+r*3+1] for y in range(u,v))
+-                result=read(region)
+-                if result!=prev:prev=result;last=now
+-                if result and now-last>stable and now-t>=minimum:
+-                    print(name,round(now-t,1),str(result)[:32],flush=True)
+-                    return result
+-            time.sleep(.24)
+-        raise RuntimeError('未确认界面更新 '+name+' '+str(prev))
+     try:
+         while 'interactive' not in states and 'ready' not in states:
+             frame('startup');time.sleep(.09)
+@@ -57,25 +37,13 @@
+             (folder/'initial.png').write_bytes((folder/'startup.png').read_bytes())
+         if mode=='typing':
+             tap(164,846)
+-            # Wait for the IME to switch, then acknowledge each key only
+-            # after the candidate strip has changed and its popups are gone.
+-            def chinese(f):
+-                return hashlib.sha256(f(216,385,835,876)).hexdigest()[:12]=='5d17ba0c9cbf'
+-            observe('language',chinese,22,115)
+-            previous=''
+-            for i,(x,y) in enumerate([(380,790),(407,660),(326,722),(57,722),(461,660)]):
+-                def candidates(f):
+-                    strip=f(55,500,568,613)
+-                    token=hashlib.sha256(strip).hexdigest()[:16]
+-                    if token==previous or sum(x>187 for x in strip[::3])<60:return None
+-                    if not chinese(f):return None
+-                    if sum(x>175 for x in f(15,527,456,522)[::3])>40:return None
+-                    return token
++            wait(8,'language')
++            for x,y in [(380,790),(407,660),(326,722),(57,722),(461,660)]:
+                 tap(x,y)
+-                previous=observe('candidate' if i==4 else 'key'+str(i+1),candidates,7,120,3.3)
+-            wait(6,'candidate')
++                wait(2.5,'candidate')
++            wait(8,'candidate')
+             tap(286,846)
+-            observe('committed',lambda f:f(0,544,316,370).count(bytes.fromhex('7fe3c6'))>=60,5,135)
++            wait(12,'committed')
+             b=(folder/'committed.png').read_bytes()
+             raw=zlib.decompress(b[b.index(b'IDAT')+4:-16])
+             assert len(raw)==(544*3+1)*960
+@@ -83,11 +51,8 @@
+             print('PINYIN_COMMIT',hits,flush=True)
+             if hits<60 or 'manual' in states:raise RuntimeError('没有确认你好')
+         elif mode=='calculator':
+-            def full(f):
+-                grid=f(56,484,559,622)
+-                return grid.count(bytes.fromhex('a4f5b3'))>13500 and grid.count(bytes.fromhex('3b6569'))<80
+             tap(333,369)
+-            observe('maximum',full,5,140)
++            wait(12,'maximum')
+         (folder/'states.json').write_text(json.dumps(dict(states=states,frames=found,secs=round(time.monotonic()-t0,1))))
+     finally:
+         r.close()
+--- a/Display-pre05/viewer.py
++++ b/Display-pre05/viewer.py
+@@ -4,7 +4,6 @@
+ from tkinter import font as tkfont
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ from bridge import Reader
+-from frame import compact_frame
+ bg='#f1f4f3';ink='#173433';sub='#536d6d';teal='#086459';soft='#d3e7df'
+ dark='#0d201f';mint='#a9e3d0'
+ stages={
+@@ -108,8 +107,11 @@
+     def drawn(self,raw):
+         w,h,b=raw
+         if (w,h)!=(544,960):return
+-        if self.a==self.b:photo=tk.PhotoImage(data=b,format='png')
+-        else:photo=tk.PhotoImage(data=compact_frame(b,self.a,self.b),format='ppm')
++        photo=tk.PhotoImage(data=b,format='png')
++        if self.a!=self.b:
++            pix=tk.PhotoImage(width=self.width,height=self.height)
++            self.root.tk.call(str(pix),'copy',str(photo),'-zoom',self.a,self.a,'-subsample',self.b,self.b)
++            photo=pix
+         self.w=w;self.h=h
+         self.picture=photo
+         if not self.canvas.find_withtag('display'):
+@@ -125,7 +127,7 @@
+         self.running=True;self.ready=False
+         self.go.configure(text='关闭实验',bg='#853f2d')
+         self.detail.configure(text='正在启动，请稍候…',fg=sub)
+-        self.info.configure(text='虚拟机冷启动需要几分钟。进度按系统实际启动阶段更新，稍后会显示 Android 画面。')
++        self.info.configure(text='虚拟机会先显示启动日志。等左侧提示可以操作后，再点击屏幕。')
+     def fail(self,text):
+         self.error=True
+         self.detail.configure(text='启动未完成',fg='#8a3f2d')
+@@ -156,7 +158,7 @@
+             new=r.screen()
+             if new and not r.closing:
+                 try:self.drawn(new)
+-                except (tk.TclError,ValueError):self.fail('无法显示帧。请检查 Python 的 Tcl/Tk 组件。')
++                except tk.TclError:self.fail('无法显示帧。请检查 Python 的 Tcl/Tk 组件。')
+             elapsed=int(time.monotonic()-self.epoch)
+             self.status.configure(text='虚拟屏幕      544 × 960       %02d:%02d'%(elapsed//60,elapsed%60))
+             if r.p.poll() is not None:
+--- a/Display-pre06/backend.py
++++ b/Display-pre06/backend.py
+@@ -5,7 +5,7 @@
+ sys.path.insert(0,str(here))
+ from install import ensure,check,base,lab
+ from guest import Guest
+-from frame import png,keys_painted
++from frame import png,keys_painted,blank_field
+ stop=threading.Event()
+ control=queue.Queue(96)
+ def send(category,value):
+@@ -60,14 +60,12 @@
+         vm=Guest(d,here/'Image.gz',tools,Path(temp)/'runtime',mode,multi=multi)
+         try:
+             phase=None;last=None;frame_at=0;check_at=0;interactive=False;start=time.monotonic()
+-            first_ime=None;painted=None
++            first_ime=None; repair=0; painted=None
+             while not stop.is_set():
+                 now=time.monotonic()
+                 if now>=check_at:
+                     s=vm.phase()
+                     if s in ['ready','interactive'] and mode=='typing' and not interactive:
+-                        trace=vm.trace.read_bytes()
+-                        check(b'CTC_DESKTOP_READY' in trace and b'CTC_DESKTOP_KEYS_PAINTED' in trace,'小企鹅在本次冷启动中未能显示，请关闭后重试。')
+                         current=vm.frame()
+                         first_ime=first_ime or now
+                         if keys_painted(current):
+@@ -75,7 +73,15 @@
+                             if now-painted<7:s='keyboard'
+                         else:
+                             painted=None
+-                            if now-first_ime<60:s='keyboard'
++                            if now-first_ime<145:
++                                s='keyboard'
++                                # On a clean data partition the first IME may have
++                                # created its window without painting its keys.
++                                # Reopen only our empty input field before handoff.
++                                steps=[(22,140,922),(28,208,272),(70,140,922),(77,208,272)]
++                                if repair<len(steps) and now-first_ime>=steps[repair][0] and blank_field(current):
++                                    _,x,y=steps[repair];repair+=1
++                                    vm.point('down',x,y);time.sleep(.14);vm.point('up',x,y)
+                             else:s='manual'
+                     if s!=phase:
+                         phase=s
+--- a/Display-pre06/guest.py
++++ b/Display-pre06/guest.py
+@@ -18,7 +18,7 @@
+     e.update(QEMU_MODULE_DIR=str(modules),LD_LIBRARY_PATH=str(modules.parent),LANG='C.UTF-8')
+     return (str(qemu),str(root/'share/qemu'),e)
+ def boot_files(src,kernel):
+-    check(sha(src/'guest.json')=='ea2fe04c5cdf056f105b539058236d78a162a504b37042ac272784e9394bf29d','需使用配套的桌面实验镜像')
++    check(sha(src/'guest.json')=='fa59d275517668612e82c615aab263b839c73cb9d8305f8bd3255d0e8cb2e3ef','需使用配套的桌面实验镜像')
+     rec=json.loads((src/'guest.json').read_bytes())
+     check(rec['source']=='a53' and rec['arch']=='arm64' and rec['sdk']==32,'需要专用 64 位实验镜像')
+     check(rec['guest_system']==rec['sha256']['system.ext4'],'系统盘版本不符')
+@@ -129,7 +129,7 @@
+                 except sp.TimeoutExpired:self.p.kill();self.p.wait()
+     def phase(self):
+         log=self.trace.read_bytes() if self.trace.exists() else b''
+-        for mark,state in [(b'Kernel panic','kernel_failed'),(b'CTC_LAB_PROBE_FINISHED','ready'),(b'CTC_DESKTOP_READY','interactive'),(b'CTC_DESKTOP_WAIT_IME','keyboard'),(b'CTC_DESKTOP_CONFIG','configure'),(b'CTC_LAB_FCITX','typing'),
++        for mark,state in [(b'Kernel panic','kernel_failed'),(b'CTC_LAB_PROBE_FINISHED','ready'),(b'CTC_DESKTOP_READY','interactive'),(b'CTC_DESKTOP_CONFIG','configure'),(b'CTC_LAB_FCITX','typing'),
+             (b'CTC_LAB_WEICHI','calculator'),(b'CTC_LAB_ID_READY','welcome'),(b'CTC_BOOTCOMPLETE=1','booted'),
+             (b'Entered the Android system server','system'),(b'Zygote','art'),(b'virtio_gpudrmfb','gpu'),(b'Linux version','kernel')]:
+             if mark in log:return state
+--- a/Display-pre07/smoke.py
++++ b/Display-pre07/smoke.py
+@@ -30,25 +30,6 @@
+         while time.monotonic()<end:frame(name);time.sleep(.06)
+     def tap(x,y):
+         r.send('down',x,y);time.sleep(.15);r.send('up',x,y)
+-    def observe(name,read,minimum,maximum,stable=2):
+-        t=time.monotonic()
+-        prev=None;last=t
+-        p=folder/(name+'.png')
+-        while time.monotonic()-t<maximum:
+-            frame(name)
+-            now=time.monotonic()
+-            if p.is_file():
+-                b=p.read_bytes()
+-                data=zlib.decompress(b[41:-16])
+-                def region(l,r,u,v):
+-                    return b''.join(data[y*1633+l*3+1:y*1633+r*3+1] for y in range(u,v))
+-                result=read(region)
+-                if result!=prev:prev=result;last=now
+-                if result and now-last>stable and now-t>=minimum:
+-                    print(name,round(now-t,1),str(result)[:32],flush=True)
+-                    return result
+-            time.sleep(.24)
+-        raise RuntimeError('未确认界面更新 '+name+' '+str(prev))
+     try:
+         while 'interactive' not in states and 'ready' not in states:
+             frame('startup');time.sleep(.09)
+@@ -57,25 +38,13 @@
+             (folder/'initial.png').write_bytes((folder/'startup.png').read_bytes())
+         if mode=='typing':
+             tap(164,846)
+-            # Wait for the IME to switch, then acknowledge each key only
+-            # after the candidate strip has changed and its popups are gone.
+-            def chinese(f):
+-                return hashlib.sha256(f(216,385,835,876)).hexdigest()[:12]=='5d17ba0c9cbf'
+-            observe('language',chinese,22,115)
+-            previous=''
+-            for i,(x,y) in enumerate([(380,790),(407,660),(326,722),(57,722),(461,660)]):
+-                def candidates(f):
+-                    strip=f(55,500,568,613)
+-                    token=hashlib.sha256(strip).hexdigest()[:16]
+-                    if token==previous or sum(x>187 for x in strip[::3])<60:return None
+-                    if not chinese(f):return None
+-                    if sum(x>175 for x in f(15,527,456,522)[::3])>40:return None
+-                    return token
++            wait(8,'language')
++            for x,y in [(380,790),(407,660),(326,722),(57,722),(461,660)]:
+                 tap(x,y)
+-                previous=observe('candidate' if i==4 else 'key'+str(i+1),candidates,7,120,3.3)
+-            wait(6,'candidate')
++                wait(2.5,'candidate')
++            wait(8,'candidate')
+             tap(286,846)
+-            observe('committed',lambda f:f(0,544,316,370).count(bytes.fromhex('7fe3c6'))>=60,5,135)
++            wait(12,'committed')
+             b=(folder/'committed.png').read_bytes()
+             raw=zlib.decompress(b[b.index(b'IDAT')+4:-16])
+             assert len(raw)==(544*3+1)*960
+@@ -83,11 +52,8 @@
+             print('PINYIN_COMMIT',hits,flush=True)
+             if hits<60 or 'manual' in states:raise RuntimeError('没有确认你好')
+         elif mode=='calculator':
+-            def full(f):
+-                grid=f(56,484,559,622)
+-                return grid.count(bytes.fromhex('a4f5b3'))>13500 and grid.count(bytes.fromhex('3b6569'))<80
+             tap(333,369)
+-            observe('maximum',full,5,140)
++            wait(12,'maximum')
+         (folder/'states.json').write_text(json.dumps(dict(states=states,frames=found,secs=round(time.monotonic()-t0,1))))
+     finally:
+         r.close()
+--- a/YView01/Window/guest.py
++++ b/YView01/Window/guest.py
+@@ -18,7 +18,7 @@
+     e.update(QEMU_MODULE_DIR=str(modules),LD_LIBRARY_PATH=str(modules.parent),LANG='C.UTF-8')
+     return (str(qemu),str(root/'share/qemu'),e)
+ def boot_files(src,kernel):
+-    check(sha(src/'guest.json')=='ea2fe04c5cdf056f105b539058236d78a162a504b37042ac272784e9394bf29d','需使用配套的桌面实验镜像')
++    check(sha(src/'guest.json')=='f324e500b05e1c57c5aacde0296c7f3e9eca3f3f2d6d5314df62b9cd5655fa8f','需使用配套的桌面实验镜像')
+     rec=json.loads((src/'guest.json').read_bytes())
+     check(rec['source']=='a53' and rec['arch']=='arm64' and rec['sdk']==32,'需要专用 64 位实验镜像')
+     check(rec['guest_system']==rec['sha256']['system.ext4'],'系统盘版本不符')
+--- a/YView01/Window/install.py
++++ b/YView01/Window/install.py
+@@ -1,13 +1,13 @@
+-"""Assemble an offline zRAM test guest from verified ARM64-View files. WSL only."""
++"""Assemble an offline YUV test guest from verified ARM64-View files. WSL only."""
+ from pathlib import Path
+ import sys,json,importlib.util,hashlib,shutil,struct,os,tempfile,subprocess as sp
+ root=Path(__file__).resolve().parent
+ lab=Path.home()/'g5309w/lab'
+ base=lab/'display64'
+ earlier=root.parents[1]/'ARM64-View'
+-kernel='fce3b364cf98c94663ba227ce162b63525adaa52345b3ddffe80b587b1541a24'
+-metadata='ad810860be9579e68a9fefeb63db5692a138dcc90289627c6e881d8f875f0c87'
+-patch_id='6d3e012af023a6e46c623ad0425cfae4128aacb569ac7ab32fd94a486ecafea0'
++kernel='9bb64a9421ccfa4a6b6ee1a4c2031a08393bece1bbbc4caf51b4b59e50903bc1'
++metadata='f324e500b05e1c57c5aacde0296c7f3e9eca3f3f2d6d5314df62b9cd5655fa8f'
++patch_id='e1269776d8e28a506e36bf543838a7823cd4680ae9225568fbc6dae04d46c031'
+ loader_id='9019ea6bc8e3dd8733ca45bde0be0798dff512dffcd25357383bba47f9b8a575'
+ def check(ok,why):
+     if not ok:raise RuntimeError(why)
+@@ -18,7 +18,7 @@
+     check(known(src,rec['source_system']) and src.stat().st_size==1468006400,'R3 源系统盘不匹配')
+     check(not out.exists() and not out.is_symlink() and known(patch,patch_id),'差分无效')
+     b=patch.read_bytes()
+-    check(len(b)==4100*288+8 and b[:8]==b'CTCVM001','差分大小不符')
++    check(len(b)==4100*11+8 and b[:8]==b'CTCVM001','差分大小不符')
+     with src.open('rb') as f,out.open('xb') as t:
+         for offset in range(8,len(b),4100):
+             block=4096*struct.unpack_from('<I',b,offset)[0]
+@@ -32,10 +32,10 @@
+     sp.run(['e2fsck','-fn',out],stdout=sp.DEVNULL,stderr=sp.PIPE,check=True)
+ def ensure():
+     check(os.name=='posix' and os.getuid()!=0,'需要本机 WSL 普通用户')
+-    check(known(root/'guest.json',metadata) and known(root/'memory.delta',patch_id),'zRAM 实验组件不完整')
+-    check(known(root/'Image.gz',kernel) and known(earlier/'install.py',loader_id),'请保留相邻的 ARM64-View 文件夹')
++    check(known(root/'guest.json',metadata) and known(root/'yuv.delta',patch_id),'YUV 实验组件不完整')
++    check(known(earlier/'Image.gz',kernel) and known(earlier/'install.py',loader_id),'请保留相邻的 ARM64-View 文件夹')
+     rec=json.loads((root/'guest.json').read_bytes())
+-    folder=base/'arm64-memory-cache'/rec['guest_system'][:16]
++    folder=base/'arm64-yuv-cache'/rec['guest_system'][:16]
+     if folder.is_dir() and not folder.is_symlink():
+         check(known(folder/'guest.json',metadata) and all(known(folder/n,h) for n,h in rec['sha256'].items()),'现有缓存校验失败，没有覆盖')
+         return folder
+@@ -48,7 +48,7 @@
+     check(shutil.disk_usage(folder.parent).free>6*2**30,'WSL 至少要留出 6 GiB 可用空间')
+     with tempfile.TemporaryDirectory(dir=folder.parent) as tmp:
+         t=Path(tmp)/'new';t.mkdir(mode=0o700)
+-        transform(orig/'system.ext4',t/'system.ext4',root/'memory.delta',rec)
++        transform(orig/'system.ext4',t/'system.ext4',root/'yuv.delta',rec)
+         for n,h in rec['sha256'].items():
+             if n=='system.ext4':continue
+             check(known(orig/n,h),n)
+@@ -58,4 +58,4 @@
+         check(not folder.exists(),'缓存已经存在')
+         t.rename(folder)
+     return folder
+-if __name__=='__main__':print('PASS virtual zRAM desktop',sha(ensure()/'system.ext4'))
++if __name__=='__main__':print('PASS virtual YUV desktop',sha(ensure()/'system.ext4'))

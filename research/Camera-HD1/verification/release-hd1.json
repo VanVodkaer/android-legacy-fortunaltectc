@@ -1,0 +1,96 @@
+{
+  "Magisk311": {
+    "boot": "b8a6c993d0b52aa111c28e3d9046e170a8885d3e28900cc0e1f092b893c4aa64",
+    "bytes": 7458379,
+    "changes": [
+      "boot"
+    ],
+    "entries": {
+      "META-INF/com/google/android/update-binary": {
+        "sha256": "303a7ba6d7d141b75e86284c414b20916525adac42ff4d0b7298c4b41a55648e",
+        "size": 554056
+      },
+      "META-INF/com/google/android/updater-script": {
+        "sha256": "80749f09070800296e25769c99661f7c84af719965e50bb5a9c9846cd4fb8e8b",
+        "size": 67
+      },
+      "boot.img": {
+        "sha256": "b8a6c993d0b52aa111c28e3d9046e170a8885d3e28900cc0e1f092b893c4aa64",
+        "size": 6903824
+      }
+    },
+    "installer": "303a7ba6d7d141b75e86284c414b20916525adac42ff4d0b7298c4b41a55648e",
+    "mode": "Magisk311",
+    "previous": "f3f003511f37f9ad88a912511aa766afa6c508ee74d5c1a26ec0d165bc093358",
+    "sha256": "09acdcd5445d56c0159360cb1365a4ca817569155cee668c84300c5f77a43e4b",
+    "system": "028b2efb46a06036258f23462aefc37e730cf8254f9d33005467504cfa5212fa",
+    "tests": 20,
+    "zip": "SM-G5309W-Rev11-Android12L-ARM32-C4.4-HD1-Lite-BootOnly-Magisk311.zip"
+  },
+  "NoRoot": {
+    "boot": "f3f003511f37f9ad88a912511aa766afa6c508ee74d5c1a26ec0d165bc093358",
+    "bytes": 7532107,
+    "changes": [
+      "boot"
+    ],
+    "entries": {
+      "META-INF/com/google/android/update-binary": {
+        "sha256": "72b34808916859d20f38a00f36927a06805f6b9a64553efba994d1391bd61049",
+        "size": 554056
+      },
+      "META-INF/com/google/android/updater-script": {
+        "sha256": "80749f09070800296e25769c99661f7c84af719965e50bb5a9c9846cd4fb8e8b",
+        "size": 67
+      },
+      "boot.img": {
+        "sha256": "f3f003511f37f9ad88a912511aa766afa6c508ee74d5c1a26ec0d165bc093358",
+        "size": 6977552
+      }
+    },
+    "installer": "72b34808916859d20f38a00f36927a06805f6b9a64553efba994d1391bd61049",
+    "mode": "NoRoot",
+    "previous": "b8a6c993d0b52aa111c28e3d9046e170a8885d3e28900cc0e1f092b893c4aa64",
+    "sha256": "60966e48de79f80964c3c3a8877543bae4b79706da1b1778b93de2596faa6de1",
+    "system": "028b2efb46a06036258f23462aefc37e730cf8254f9d33005467504cfa5212fa",
+    "tests": 20,
+    "zip": "SM-G5309W-Rev11-Android12L-ARM32-C4.4-HD1-Lite-BootOnly-NoRoot.zip"
+  },
+  "full": {
+    "abi": "armeabi-v7a",
+    "boot": "b8a6c993d0b52aa111c28e3d9046e170a8885d3e28900cc0e1f092b893c4aa64",
+    "bytes": 610444567,
+    "changes": [
+      "system",
+      "boot"
+    ],
+    "device_tested_by_this_script": false,
+    "entries": {
+      "META-INF/com/google/android/update-binary": {
+        "sha256": "535ed64e12a9584d3723b44106c9fa28a8694e2cc807ecffead699aae5d904de",
+        "size": 554056
+      },
+      "META-INF/com/google/android/updater-script": {
+        "sha256": "80749f09070800296e25769c99661f7c84af719965e50bb5a9c9846cd4fb8e8b",
+        "size": 67
+      },
+      "boot.img": {
+        "sha256": "b8a6c993d0b52aa111c28e3d9046e170a8885d3e28900cc0e1f092b893c4aa64",
+        "size": 6903824
+      },
+      "system.img": {
+        "sha256": "028b2efb46a06036258f23462aefc37e730cf8254f9d33005467504cfa5212fa",
+        "size": 1468006400
+      }
+    },
+    "installer": "535ed64e12a9584d3723b44106c9fa28a8694e2cc807ecffead699aae5d904de",
+    "kernel": "5b1215d3dedd46f994d40f74471d9e2a2a7285fba4a95083600abd445dff01bb",
+    "mode": "Magisk311",
+    "model": "SM-G5309W",
+    "sdk": 32,
+    "sha256": "e54923e27e3aed7605ae7e06824c6fda4dea89836ff40da3f00c58c1fc481e0f",
+    "system": "028b2efb46a06036258f23462aefc37e730cf8254f9d33005467504cfa5212fa",
+    "tests": 38,
+    "trial_timer": false,
+    "zip": "SM-G5309W-Rev11-Android12L-ARM32-C4.4-HD1-Lite-Magisk311.zip"
+  }
+}

@@ -1,0 +1,56 @@
+--- a/system/memory/lmkd/lmkd.cpp
++++ b/system/memory/lmkd/lmkd.cpp
+@@ -34,6 +34,7 @@
+ #include <sys/socket.h>
+ #include <sys/syscall.h>
+ #include <sys/sysinfo.h>
++#include <sys/utsname.h>
+ #include <sys/time.h>
+ #include <sys/types.h>
+ #include <time.h>
+@@ -1350,6 +1351,31 @@
+     return get_killcnt(params.min_oomadj, params.max_oomadj);
+ }
+ 
++// The 1 GiB legacy VM has an in-kernel LMK. Preserve the foreground,
++// visible and perceptible floors as well as all non-matching configurations.
++static bool ctc_cache_profile(int n, LMKD_CTRL_PACKET packet) {
++    if (n != 6 || !low_ram_device || !use_inkernel_interface ||
++        !has_inkernel_module || page_k != 4) return false;
++    static const int levels[] = {0, 100, 200, 250, 900, 950};
++    static const int pages[] = {18432, 23040, 27648, 32256, 55296, 80640};
++    for (int i = 0; i < n; ++i) {
++        struct lmk_target t;
++        lmkd_pack_get_target(packet, i, &t);
++        if (t.oom_adj_score != levels[i] || t.minfree != pages[i]) return false;
++    }
++    struct utsname kernel;
++    struct sysinfo info;
++    char dev[PROPERTY_VALUE_MAX], hw[PROPERTY_VALUE_MAX];
++    if (uname(&kernel) || sysinfo(&info) ||
++        strcmp(kernel.release, "3.10.28-ctc64-rev11-virt") ||
++        strcmp(kernel.machine, "aarch64")) return false;
++    uint64_t mem = (static_cast<uint64_t>(info.totalram) * info.mem_unit) >> 20;
++    if (mem < 896 || mem > 1024) return false;
++    property_get("ro.product.device", dev, "");
++    property_get("ro.hardware", hw, "");
++    return !strcmp(dev, "ctcvirt64") && !strcmp(hw, "ctcvirt");
++}
++
+ static void cmd_target(int ntargets, LMKD_CTRL_PACKET packet) {
+     int i;
+     struct lmk_target target;
+@@ -1378,9 +1404,13 @@
+     }
+ 
+     last_req_tm = curr_tm;
++    const bool ctc_tuned = ctc_cache_profile(ntargets, packet);
++    if (ctc_tuned) ALOGI("CTC_CACHE_TEST pages4K 46080 61440 adj=900,950");
+ 
+     for (i = 0; i < ntargets; i++) {
+         lmkd_pack_get_target(packet, i, &target);
++        if (ctc_tuned && i == 4) target.minfree = 46080;
++        if (ctc_tuned && i == 5) target.minfree = 61440;
+         lowmem_minfree[i] = target.minfree;
+         lowmem_adj[i] = target.oom_adj_score;
+ 

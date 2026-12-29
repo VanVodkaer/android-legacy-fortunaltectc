@@ -1,0 +1,231 @@
+--- a/system/vendor/etc/init/hw/init.qcom.rc
++++ b/system/vendor/etc/init/hw/init.qcom.rc
+@@ -52,7 +52,6 @@
+     setprop qcom.audio.init complete
+ 
+ on boot
+-    start vendor.rmt_storage
+     chown bluetooth bluetooth /sys/module/bluetooth_power/parameters/power
+     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/type
+     chown bluetooth bluetooth /sys/class/rfkill/rfkill0/state
+@@ -112,15 +111,10 @@
+     chown system system /data/touchkeyfake/enabledfake
+ 
+     # for BT MAC address
+-    mkdir /efs/bluetooth 0775 radio system
+     # if already exist
+-    chown radio system /efs/bluetooth
+-    chmod 0775 /efs/bluetooth
+ 
+     # fix bt_addr file group permission on some devices
+-    chown radio bluetooth /efs/bluetooth/bt_addr
+     # set bt_addr file permission value to 640 as on some devices is set at an higher value
+-    chmod 0640 /efs/bluetooth/bt_addr
+ 
+     #Create QMUX deamon socket area
+     mkdir /dev/socket/qmux_radio 0770 radio radio
+@@ -138,9 +132,6 @@
+     chown radio radio /sys/devices/virtual/hsicctl/hsicctl0/modem_wait
+     chmod 666 /sys/devices/virtual/hsicctl/hsicctl0/modem_wait
+ 
+-    mkdir /persist/drm 0770 system system
+-    mkdir /persist/misc 0770 system system
+-    mkdir /persist/alarm 0770 system system
+ 
+     #Create NETMGR daemon socket area
+     mkdir /dev/socket/netmgr 0750 radio radio
+@@ -348,7 +339,6 @@
+     chown system radio /sys/class/sensors/sensor_dev/flush
+ 
+ # Permissions for Charging
+-    mkdir /efs/Battery 0775 radio system
+     chown system radio /sys/class/power_supply/battery/batt_reset_soc
+     chown system radio /sys/class/power_supply/battery/update
+     chown system radio /sys/class/power_supply/battery/factory_mode
+@@ -388,10 +378,6 @@
+ 
+     mount_all /vendor/etc/fstab.qcom --early
+ 
+-    chown system radio /efs
+-    chmod 0771 /efs
+-    rm "-rf /efs/dmverity"
+-    restorecon -R /efs
+ 
+ # fm_radio
+     chmod 0777 /dev/radio0
+@@ -428,8 +414,6 @@
+     mkdir /tombstones/lpass 0771 system system
+     mkdir /tombstones/wcnss 0771 system system
+     mkdir /tombstones/dsps 0771 system system
+-    mkdir /persist/data/sfs 0700 system system
+-    mkdir /persist/data/tz 0700 system system
+ 
+     # radio
+     mkdir /data/log 0660 radio radio
+@@ -438,7 +422,6 @@
+     mkdir /data/misc/qsee 0770 system system
+ 
+     # sec_efs_file
+-    mkdir /efs/sec_efs 0775 radio system
+ 
+     # we will remap this as /mnt/sdcard with the sdcard fuse tool
+     mkdir /data/misc/camera 0770 camera camera
+@@ -457,10 +440,6 @@
+     chown dhcp dhcp /data/misc/dhcp
+ 
+     # for WIFI MAC address
+-    mkdir /efs/wifi 0775 radio system
+-    chown system wifi /efs/wifi/.mac.info
+-    chmod 0660 /efs/wifi/.mac.info
+-    chmod 0660 /efs/wifi/.mac.cob
+ 
+     # for WIFI Version
+     write /data/.wifiver.info 0
+@@ -494,12 +473,9 @@
+ 
+     # Create directory used by display clients
+     mkdir /data/misc/display 0770 system graphics
+-    mkdir /persist/display 0770 system graphics
+ 
+     # Mounting of persist is moved to 'on emmc-fs' and 'on fs' sections
+     # We chown/chmod /persist again so because mount is run as root + defaults
+-    chown system system /persist
+-    chmod 0771 /persist
+     chmod 0664 /sys/devices/platform/msm_sdcc.1/polling
+     chmod 0664 /sys/devices/platform/msm_sdcc.2/polling
+     chmod 0664 /sys/devices/platform/msm_sdcc.3/polling
+@@ -549,14 +525,12 @@
+     chmod 2755 /data/misc/perfd
+     mkdir /data/system/perfd 0770 root system
+     chmod 2770 /data/system/perfd
+-    mkdir /persist/drm 0770 system system
+ 
+     # NFC local data and nfcee xml storage
+     mkdir /data/nfc 0770 nfc nfc
+     mkdir /data/nfc/param 0770 nfc nfc
+ 
+     # Sensor
+-    mkdir /persist/sensors 0770 system system
+ 
+     #Create FM dir for patchdownloader
+     mkdir /data/misc/fm 0770 system system
+@@ -611,7 +585,6 @@
+     chmod 0660 /sys/devices/virtual/misc/multipdp/waketime
+ 
+     # link  the telephony database
+-    start vendor.link_ril_db
+ 
+ #start camera server as daemon
+ service vendor.qcamerasvr /vendor/bin/mm-qcamera-daemon
+@@ -700,15 +673,7 @@
+ on property:bluetooth.isEnabled=true
+     write /sys/class/bluetooth/hci0/idle_timeout 7000
+ 
+-service vendor.qcom-c_main-sh /vendor/bin/init.class_main.sh
+-    class main
+-    user root
+-    oneshot
+-
+ on property:vold.decrypt=trigger_restart_framework
+-    start vendor.qcom-c_main-sh
+-    start vendor.config_bt_addr
+-    start wcnss-service
+ 
+ on property:persist.env.fastdorm.enabled=true
+     setprop persist.radio.data_no_toggle 1
+@@ -725,58 +690,14 @@
+     user root
+     oneshot
+ 
+-service vendor.rmt_storage /vendor/bin/rmt_storage
+-    class core
+-    user root
+-    group system wakelock
+-    disabled
+-
+-service vendor.config_bt_addr /vendor/bin/btnvtool -O
+-    class core
+-    user bluetooth
+-    group bluetooth radio
+-    oneshot
+-
+-service vendor.hciattach /vendor/bin/init.qcom.bt.sh
+-    class late_start
+-    user bluetooth
+-    group bluetooth net_bt_admin
+-    disabled
+-    oneshot
+-
+ on property:vendor.bluetooth.hciattach=true
+-    start vendor.hciattach
+ 
+ on property:vendor.bluetooth.hciattach=false
+     setprop vendor.bluetooth.status off
+ 
+ # QMUX must be in multiple groups to support external process connections
+-service vendor.qmuxd /vendor/bin/qmuxd
+-    class main
+-    user root
+-    group radio audio bluetooth gps nfc diag
+-
+-# Adjust socket buffer to enlarge TCP receive window for high bandwidth
+-# but only if ro.data.large_tcp_window_size property is set.
+ on property:ro.data.large_tcp_window_size=true
+     write /proc/sys/net/ipv4/tcp_adv_win_scale  2
+-
+-service vendor.link_ril_db /vendor/bin/init.link_ril_db.sh
+-    class main
+-    user root
+-    oneshot
+-
+-service vendor.loc_launcher /vendor/bin/loc_launcher
+-    #loc_launcher will start as root and set its uid to gps
+-    class late_start
+-    group gps inet net_raw diag net_admin wifi
+-
+-service vendor.fm /vendor/bin/init.qcom.fm.sh
+-    class late_start
+-    user system
+-    group system
+-    disabled
+-    oneshot
+ 
+ service vendor.qcom-sh /vendor/bin/init.qcom.sh
+     class late_start
+@@ -802,36 +723,15 @@
+     write /sys/class/touch_screen/control auto
+ 
+ # RIL for multi rild
+-service vendor.ril-daemon2 /vendor/bin/hw/rild -l /vendor/lib/libsec-ril-dsds.so -c 2
+-    class main
+-    user radio
+-    disabled
+-    group radio cache inet misc audio log readproc wakelock
+-    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+-
+-service vendor.usb_uicc_enable /vendor/bin/init.qcom.uicc.sh
+-    class late_start
+-    user root
+-    disabled
+-    oneshot
+-
+ on property:sys.usb_uicc.enabled=1
+-    start vendor.usb_uicc_enable
+ 
+ on property:sys.usb_uicc.enabled=0
+-    start vendor.usb_uicc_enable
+ 
+ service vendor.ssr_diag /vendor/bin/ssr_diag
+     class late_start
+     user system
+     group system
+     disabled
+-
+-service wcnss-service /vendor/bin/wcnss_service
+-    class main
+-    user system
+-    group system wifi radio
+-    oneshot
+ 
+ service charger /system/bin/charger
+     class charger

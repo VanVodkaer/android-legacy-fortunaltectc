@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.ctclab.route" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="32"/>
+    <application android:label="音频输出自检" android:allowBackup="false" android:hasCode="true" android:usesCleartextTraffic="false"/>
+    <instrumentation android:name="org.ctclab.route.Route" android:targetPackage="org.ctclab.route" android:label="虚拟机音频输出"/>
+</manifest>

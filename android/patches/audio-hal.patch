@@ -1,0 +1,216 @@
+--- a/hardware/qcom-caf/msm8916/audio/hal/audio_hw.c
++++ b/hardware/qcom-caf/msm8916/audio/hal/audio_hw.c
+@@ -4013,7 +4013,14 @@
+         return -ENOMEM;
+     }
+ 
+-    pthread_mutex_init(&adev->lock, (const pthread_mutexattr_t *) NULL);
++    int init_result = pthread_mutex_init(&adev->lock, NULL);
++    if (init_result != 0) {
++        free(adev);
++        adev = NULL;
++        *device = NULL;
++        pthread_mutex_unlock(&adev_init_lock);
++        return -init_result;
++    }
+ 
+     adev->device.common.tag = HARDWARE_DEVICE_TAG;
+     adev->device.common.version = AUDIO_DEVICE_API_VERSION_2_0;
+@@ -4047,6 +4054,14 @@
+     adev->acdb_settings = TTY_MODE_OFF;
+     /* adev->cur_hdmi_channels = 0;  by calloc() */
+     adev->snd_dev_ref_cnt = calloc(SND_DEVICE_MAX, sizeof(int));
++    if (!adev->snd_dev_ref_cnt) {
++        pthread_mutex_destroy(&adev->lock);
++        free(adev);
++        adev = NULL;
++        *device = NULL;
++        pthread_mutex_unlock(&adev_init_lock);
++        return -ENOMEM;
++    }
+     voice_init(adev);
+     list_init(&adev->usecase_list);
+     adev->cur_wfd_channels = 2;
+@@ -4056,13 +4071,14 @@
+     /* Loads platform specific libraries dynamically */
+     adev->platform = platform_init(adev);
+     if (!adev->platform) {
++        ALOGE("%s: audio platform not available", __func__);
+         free(adev->snd_dev_ref_cnt);
++        pthread_mutex_destroy(&adev->lock);
+         free(adev);
+-        ALOGE("%s: Failed to init platform data, aborting.", __func__);
++        adev = NULL;
+         *device = NULL;
+         pthread_mutex_unlock(&adev_init_lock);
+-        pthread_mutex_destroy(&adev->lock);
+-        return -EINVAL;
++        return -ENODEV;
+     }
+ 
+     if (access(VISUALIZER_LIBRARY_PATH, R_OK) == 0) {
+--- a/hardware/qcom-caf/msm8916/audio/hal/audio_extn/utils.c
++++ b/hardware/qcom-caf/msm8916/audio/hal/audio_extn/utils.c
+@@ -998,59 +998,38 @@
+ 
+ int audio_extn_utils_get_snd_card_num()
+ {
+-
+-    void *hw_info = NULL;
+-    struct mixer *mixer = NULL;
+-    int retry_num = 0;
+-    int snd_card_num = 0;
+-    char* snd_card_name = NULL;
+-
+-    while (snd_card_num < MAX_SND_CARD) {
+-        mixer = mixer_open(snd_card_num);
+-
+-        while (!mixer && retry_num < RETRY_NUMBER) {
++    int attempt, card;
++    int last_errno = 0;
++    int opened = 0;
++
++    for (attempt = 0; attempt <= RETRY_NUMBER; ++attempt) {
++        for (card = 0; card < MAX_SND_CARD; ++card) {
++            struct mixer *mixer;
++            errno = 0;
++            mixer = mixer_open(card);
++            if (!mixer) {
++                if (card == 0)
++                    last_errno = errno;
++                continue;
++            }
++
++            /* The name belongs to the mixer. Consume it before mixer_close. */
++            const char *name = mixer_get_name(mixer);
++            void *info = name && *name ? hw_info_init(name) : NULL;
++            opened = 1;
++            if (info) {
++                hw_info_deinit(info);
++                mixer_close(mixer);
++                ALOGI("%s: identified card %d on pass %d",
++                      __func__, card, attempt + 1);
++                return card;
++            }
++            mixer_close(mixer);
++        }
++        if (attempt < RETRY_NUMBER)
+             usleep(RETRY_US);
+-            mixer = mixer_open(snd_card_num);
+-            retry_num++;
+-        }
+-
+-        if (!mixer) {
+-            ALOGE("%s: Unable to open the mixer card: %d", __func__,
+-                   snd_card_num);
+-            retry_num = 0;
+-            snd_card_num++;
+-            continue;
+-        }
+-
+-        snd_card_name = strdup(mixer_get_name(mixer));
+-        if (!snd_card_name) {
+-            ALOGE("failed to allocate memory for snd_card_name\n");
+-            mixer_close(mixer);
+-            return -1;
+-        }
+-        ALOGD("%s: snd_card_name: %s", __func__, snd_card_name);
+-
+-        hw_info = hw_info_init(snd_card_name);
+-        if (hw_info) {
+-            ALOGD("%s: Opened sound card:%d", __func__, snd_card_num);
+-            break;
+-        }
+-        ALOGE("%s: Failed to init hardware info", __func__);
+-        retry_num = 0;
+-        snd_card_num++;
+-        free(snd_card_name);
+-        mixer_close(mixer);
+-    }
+-
+-    mixer_close(mixer);
+-    hw_info_deinit(hw_info);
+-    if (snd_card_name)
+-        free(snd_card_name);
+-
+-    if (snd_card_num >= MAX_SND_CARD) {
+-        ALOGE("%s: Unable to find correct sound card, aborting.", __func__);
+-        return -1;
+-    }
+-
+-    return snd_card_num;
+-}
++    }
++    ALOGE("%s: no supported card, opened=%d card0_errno=%d",
++          __func__, opened, last_errno);
++    return -1;
++}
+--- a/hardware/qcom-caf/msm8916/audio/hal/msm8916/platform.c
++++ b/hardware/qcom-caf/msm8916/audio/hal/msm8916/platform.c
+@@ -1538,12 +1538,6 @@
+     int idx;
+     int wsaCount =0;
+ 
+-    my_data = calloc(1, sizeof(struct platform_data));
+-    if (!my_data) {
+-        ALOGE("failed to allocate platform data");
+-        return NULL;
+-    }
+-
+     snd_card_num = audio_extn_utils_get_snd_card_num();
+     if(snd_card_num < 0) {
+         ALOGE("%s: Unable to find correct sound card", __func__);
+@@ -1561,12 +1555,19 @@
+     }
+ 
+     snd_card_name = mixer_get_name(adev->mixer);
++    if (!snd_card_name || !*snd_card_name) {
++        mixer_close(adev->mixer);
++        adev->mixer = NULL;
++        return NULL;
++    }
+     ALOGD("%s: snd_card_name: %s", __func__, snd_card_name);
+ 
+     my_data = calloc(1, sizeof(struct platform_data));
+ 
+     if (!my_data) {
+         ALOGE("failed to allocate platform data");
++        mixer_close(adev->mixer);
++        adev->mixer = NULL;
+         return NULL;
+     }
+ 
+@@ -1574,6 +1575,8 @@
+     if (!my_data->hw_info) {
+         ALOGE("%s: Failed to init hardware info", __func__);
+         free(my_data);
++        mixer_close(adev->mixer);
++        adev->mixer = NULL;
+         return NULL;
+     }
+ 
+@@ -1588,8 +1591,10 @@
+     if (!adev->audio_route) {
+         ALOGE("%s: Failed to init audio route controls, aborting.",
+                __func__);
++        hw_info_deinit(my_data->hw_info);
+         free(my_data);
+         mixer_close(adev->mixer);
++        adev->mixer = NULL;
+         return NULL;
+     }
+     update_codec_type(snd_card_name);
+--- a/hardware/qcom-caf/msm8916/audio/hal/msm8916/hw_info.c
++++ b/hardware/qcom-caf/msm8916/audio/hal/msm8916/hw_info.c
+@@ -231,10 +231,7 @@
+ 
+ void hw_info_deinit(void *hw_info)
+ {
+-    struct hardware_info *my_data = (struct hardware_info*) hw_info;
+-
+-    if(!my_data)
+-        free(my_data);
++    free(hw_info);
+ }
+ 
+ void hw_info_append_hw_type(void *hw_info, snd_device_t snd_device,
